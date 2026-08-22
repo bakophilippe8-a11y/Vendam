@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Règles de Gestion Exécutive - VENDAM Suite</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap');
+
+    @page {
+      size: A4;
+      margin: 20mm 18mm 22mm 18mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1E293B;
+      line-height: 1.6;
+      background-color: #FFFFFF;
+      font-size: 11pt;
+    }
+
+    /* En-tête de Document Exécutif */
+    .doc-header {
+      border-bottom: 3px solid #0F1423;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .logo-area {
+      flex-grow: 1;
+    }
+
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 26pt;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: #0F1423;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .brand-subtitle {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #D97706;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 5px;
+    }
+
+    .doc-meta {
+      text-align: right;
+      font-size: 9pt;
+      color: #475569;
+      line-height: 1.4;
+      border-left: 2px solid #E2E8F0;
+      padding-left: 15px;
+    }
+
+    .doc-meta strong {
+      color: #0F1423;
+      font-weight: 700;
+    }
+
+    .badge-status {
+      display: inline-block;
+      background-color: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+      font-weight: 800;
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 5px;
+    }
+
+    /* Titre Principal */
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20pt;
+      font-weight: 800;
+      color: #0F1423;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+
+    .lead-summary {
+      font-size: 11pt;
+      color: #334155;
+      background-color: #F8FAFC;
+      border-left: 4px solid #D97706;
+      padding: 14px 18px;
+      margin-bottom: 30px;
+      border-radius: 0 6px 6px 0;
+      text-align: justify;
+    }
+
+    /* Sections et Titres */
+    h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14pt;
+      font-weight: 800;
+      color: #0F1423;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 30px;
+      margin-bottom: 16px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 16px;
+      background-color: #D97706;
+      margin-right: 10px;
+      border-radius: 2px;
+    }
+
+    /* Tableau Synthétique de Paramètres */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background-color: #0F1423;
+      color: #FFFFFF;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 9pt;
+      letter-spacing: 0.5px;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th:first-child {
+      border-top-left-radius: 6px;
+    }
+    
+    th:last-child {
+      border-top-right-radius: 6px;
+      text-align: right;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #E2E8F0;
+      color: #334155;
+    }
+
+    tr:nth-child(even) {
+      background-color: #F8FAFC;
+    }
+
+    td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: #0F1423;
+      font-family: monospace;
+      font-size: 11pt;
+    }
+
+    .val-highlight {
+      color: #D97706;
+      font-weight: 800;
+    }
+
+    /* Cartes de Règles de Gestion */
+    .rule-card {
+      border: 1px solid #E2E8F0;
+      background-color: #FFFFFF;
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      page-break-inside: avoid;
+    }
+
+    .rule-card.critical {
+      border-color: #FECACA;
+      background-color: #FEF2F2;
+    }
+
+    .rule-card.economic {
+      border-color: #FDE68A;
+      background-color: #FFFbeb;
+    }
+
+    .rule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .rule-id {
+      font-weight: 800;
+      font-size: 9pt;
+      background-color: #0F1423;
+      color: #F8FAFC;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+
+    .rule-id.eco { background-color: #D97706; color: #FFF; }
+    .rule-id.crit { background-color: #DC2626; color: #FFF; }
+    .rule-id.sec { background-color: #2563EB; color: #FFF; }
+
+    .rule-title {
+      font-weight: 700;
+      font-size: 12pt;
+      color: #0F1423;
+      flex-grow: 1;
+      margin-left: 12px;
+    }
+
+    .rule-desc {
+      font-size: 10pt;
+      color: #475569;
+      margin-bottom: 8px;
+      text-align: justify;
+    }
+
+    .rule-specs {
+      font-size: 9.5pt;
+      background-color: rgba(255, 255, 255, 0.7);
+      border: 1px dashed #CBD5E1;
+      padding: 8px 12px;
+      border-radius: 4px;
+      color: #0F1423;
+    }
+
+    .rule-specs ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .rule-specs li::before {
+      content: "▪ ";
+      color: #D97706;
+      font-weight: bold;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    /* Pied de Page */
+    .doc-footer {
+      margin-top: 40px;
+      padding-top: 15px;
+      border-top: 1px solid #E2E8F0;
+      font-size: 8.5pt;
+      color: #64748B;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      page-break-inside: avoid;
+    }
+
+    .signature-box {
+      margin-top: 30px;
+      padding: 20px;
+      border: 2px solid #0F1423;
+      border-radius: 6px;
+      background-color: #F8FAFC;
+      display: flex;
+      justify-content: space-between;
+      page-break-inside: avoid;
+    }
+
+    .sig-text h4 {
+      color: #0F1423;
+      font-size: 11pt;
+      margin-bottom: 4px;
+    }
+    
+    .sig-text p {
+      font-size: 9.5pt;
+      color: #475569;
+    }
+
+    .sig-stamp {
+      font-family: 'Outfit', sans-serif;
+      border: 3px double #D97706;
+      color: #D97706;
+      font-weight: 900;
+      font-size: 12pt;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      transform: rotate(-3deg);
+      border-radius: 4px;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EN-TÊTE DU DOCUMENT -->
+  <div class="doc-header">
+    <div class="logo-area">
+      <div class="brand-title">VENDAM SUITE</div>
+      <div class="brand-subtitle">Direction des Opérations & Trésorerie</div>
+    </div>
+    <div class="doc-meta">
+      <div class="badge-status">Norme d&apos;Exploitation Active</div><br>
+      <strong>Réf :</strong> VDM-EXE-RG-2026-V1<br>
+      <strong>Applicabilité :</strong> Production Commerciale<br>
+      <strong>Date de vigueur :</strong> Août 2026
+    </div>
+  </div>
+
+  <!-- TITRE ET RÉSUMÉ EXÉCUTIF -->
+  <h1>Règles de Gestion & Architecture Opérationnelle du Back-Office</h1>
+  <div class="lead-summary">
+    <strong>Résumé Exécutif :</strong> Le présent document officiel codifie l&apos;intégralité des règles de gestion, protocoles financiers, critères anti-fraude et procédures d&apos;audit appliqués par la plateforme marchande <strong>VENDAM</strong>. Chaque transaction, demande de décaissement ou certification commerçant d&apos;entreprise obéit de manière stricte et inconditionnelle aux paramètres de sécurité et de rentabilité définis par la Direction Générale (Philippe / Bladers Team).
+  </div>
+
+  <!-- SECTION 1: TABLEAU DES PARAMÈTRES FINANCIERS -->
+  <h2>1. Référentiel des Seuils & Paramètres de Direction</h2>
+  <p style="font-size: 10pt; color: #475569; margin-bottom: 14px;">
+    Ces paramètres constituent le noyau financier du moteur VENDAM. Ils sont administrés à chaud depuis l&apos;espace de Direction et s&apos;appliquent immédiatement sur toutes les boutiques actives.
+  </p>
+  
+  <table>
+    <thead>
+      <tr>
+        <th>Paramètre de Gestion</th>
+        <th>Module Concerné</th>
+        <th>Fréquence d&apos;Application</th>
+        <th>Valeur en Vigueur</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Commission Vendeur Standard (Offre Gratuite)</td>
+        <td>Modèle Économique & Ventes</td>
+        <td>Sur chaque commande payée</td>
+        <td>15,0 %</td>
+      </tr>
+      <tr>
+        <td>Commission Vendeur Certifié (Offre Pro / Premium)</td>
+        <td>Modèle Économique & Ventes</td>
+        <td>Sur chaque commande payée</td>
+        <td class="val-highlight">10,0 %</td>
+      </tr>
+      <tr>
+        <td>Redevance Mensuelle d&apos;Abonnement Premium</td>
+        <td>Revenus Fixes / Marchands</td>
+        <td>Prélèvement mensuel</td>
+        <td>15 000 FCFA</td>
+      </tr>
+      <tr>
+        <td>Seuil Plancher de Retrait Marchand</td>
+        <td>Retraits & Trésorerie</td>
+        <td>Par demande de décaissement</td>
+        <td>2 000 FCFA</td>
+      </tr>
+      <tr>
+        <td>Seuil d&apos;Application de la Taxe de Direction (5%)</td>
+        <td>Retraits & Trésorerie</td>
+        <td>Sur tout retrait dépassé</td>
+        <td class="val-highlight">&gt; 100 000 FCFA</td>
+      </tr>
+      <tr>
+        <td>Seuil Critique d&apos;Alerte de Sécurité & Anti-Fraude</td>
+        <td>Surveillance Exécutive</td>
+        <td>Contrôle en temps réel</td>
+        <td style="color: #DC2626; font-weight: 900;">&ge; 250 000 FCFA</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 2: MODÈLE ÉCONOMIQUE & REVENUS -->
+  <h2>2. Modèle Économique & Monetisation de la Marketplace</h2>
+  
+  <div class="rule-card economic">
+    <div class="rule-header">
+      <span class="rule-id eco">ECO-01</span>
+      <span class="rule-title">Structure des Commissions Transactionnelles</span>
+    </div>
+    <div class="rule-desc">
+      Lors de chaque encaissement client sur la passerelle CinetPay / Mobile Money (Orange Money, Moov Money), le moteur effectue une ventilation automatique et irréversible entre le compte séquestre du marchand et les revenus propres à la trésorerie VENDAM.
+    </div>
+    <div class="rule-specs">
+      <ul>
+        <li><strong>Vendeurs Standard (Sans abonnement) :</strong> Prélèvement d&apos;une commission de <strong>15 %</strong> par transaction (Reversement net au marchand : 85 %).</li>
+        <li><strong>Vendeurs Premium (Abonnement Actif) :</strong> Prélèvement réduit à <strong>10 %</strong> par transaction (Reversement net au marchand : 90 %).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule-card economic">
+    <div class="rule-header">
+      <span class="rule-id eco">ECO-02</span>
+      <span class="rule-title">Suivi des Abonnements & Conversion Premium</span>
+    </div>
+    <div class="rule-desc">
+      Le statut Premium constitue un levier de rentabilité fixe. L&apos;abonnement au tarif unique de <strong>15 000 FCFA par mois</strong> débloque simultanément le taux préférentiel de 10 %, des outils statistiques avancés, et la priorité dans la file des reversements. Le taux de conversion du parc marchand est monitoré en direct par la Direction sur le tableau de bord consolidé.
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 3: PROTOCOLES DE RETRAIT & ANTI-FRAUDE -->
+  <h2>3. Règles de Trésorerie, Décaissements & Anti-Fraude</h2>
+  
+  <div class="rule-card">
+    <div class="rule-header">
+      <span class="rule-id">FIN-01</span>
+      <span class="rule-title">Contrôle de Montant Minimal (Plancher de 2 000 FCFA)</span>
+    </div>
+    <div class="rule-desc">
+      Afin d&apos;éviter la congestion du réseau Mobile Money et d&apos;optimiser les coûts opérationnels de transfert de la plateforme, aucune demande de versement vers Orange Money ou Moov Money n&apos;est autorisée si le solde sollicité est inférieur au plancher exécutivement stipulé à <strong>2 000 FCFA</strong>.
+    </div>
+  </div>
+
+  <div class="rule-card economic">
+    <div class="rule-header">
+      <span class="rule-id eco">FIN-02</span>
+      <span class="rule-title">Taxe Automatique sur Décaissement Supérieur à 100 000 FCFA</span>
+    </div>
+    <div class="rule-desc">
+      Toute demande de reversement de fonds par un marchand dont le montant dépasse strictement <strong>100 000 FCFA</strong> déclenche l&apos;application immédiate et automatique d&apos;une <strong>taxe de direction de 5 %</strong> sur le montant total sollicité.
+    </div>
+    <div class="rule-specs">
+      <ul>
+        <li><strong>Formule de Calcul :</strong> Si Montant &le; 100 000 FCFA &rarr; Taxe = 0 FCFA.</li>
+        <li><strong>Formule de Calcul :</strong> Si Montant &gt; 100 000 FCFA &rarr; Taxe = Montant &times; 5 %. Net à virer = Montant &minus; Taxe.</li>
+        <li><strong>Destination des Fonds :</strong> Le produit intégral de cette taxe de 5 % est instantanément reversé au compte de trésorerie net de la plateforme VENDAM.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule-card critical">
+    <div class="rule-header">
+      <span class="rule-id crit">FIN-03</span>
+      <span class="rule-title">Seuil d&apos;Alerte Rouge de Sécurité & Surveillance (&ge; 250 000 FCFA)</span>
+    </div>
+    <div class="rule-desc">
+      Tout retrait de fonds égal ou supérieur à <strong>250 000 FCFA</strong> est automatiquement classé comme <em>« Opération Sensible de Niveau Direction »</em>. Cette règle protège la plateforme contre les risques de piratage de comptes marchands, de fraude par carte ou de fuite anormale de capitaux.
+    </div>
+    <div class="rule-specs">
+      <ul>
+        <li><strong>Déclenchement Visuel :</strong> Mise en surbrillance rouge clignotante et notification d&apos;alerte urgente dans le module <em>Retraits & Anti-fraude</em> de la Direction.</li>
+        <li><strong>Blocage Conservatoire :</strong> Obligation pour l&apos;administrateur de vérifier la provenance légitime des commandes de la boutique avant toute levée de fonds.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-header">
+      <span class="rule-id">FIN-04</span>
+      <span class="rule-title">Approbation Exécutive 100 % Manuelle des Virements</span>
+    </div>
+    <div class="rule-desc">
+      Conformément aux exigences de souveraineté financière du Fondateur, <strong>aucun décaissement de trésorerie n&apos;est exécuté de façon automatique</strong>. L&apos;administrateur procède à un contrôle visuel de la file d&apos;attente, vérifie les calculs de taxe, puis clique explicitement sur le bouton <em>« Valider le Virement »</em> pour officialiser l&apos;ordre de transfert électronique par Mobile Money.
+    </div>
+  </div>
+
+  <!-- SECTION 4: CONFORMITÉ KYC & CERTIFICATION MARCHAND -->
+  <h2>4. Conformité Légal & Certification KYC</h2>
+  
+  <div class="rule-card">
+    <div class="rule-header">
+      <span class="rule-id sec">KYC-01</span>
+      <span class="rule-title">Exigence des Identifiants Commerciaux (RCCM & IFU)</span>
+    </div>
+    <div class="rule-desc">
+      Pour prétendre à l&apos;obtention du statut d&apos;entreprise certifiée et lever les limites d&apos;encaissement, les commerçants personnes morales sont impérativement tenus d&apos;enregistrer leur numéro de <strong>Registre du Commerce et du Crédit Immobilier (RCCM)</strong> ainsi que leur <strong>Identifiant Fiscal Unique (IFU)</strong> en joignant la copie numérisée officielle (PDF) du certificat légal au sein de leur dossier vendeur.
+    </div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-header">
+      <span class="rule-id sec">KYC-02</span>
+      <span class="rule-title">Attribution du Badge Vendeur Certifié</span>
+    </div>
+    <div class="rule-desc">
+      Seul un administrateur disposant des privilèges d&apos;audit peut valider un dossier KYC en attente. La validation en base de données met instantanément à jour le profil de la boutique, affichant le badge de confiance auprès des consommateurs et garantissant l&apos;authenticité de l&apos;entreprise marchande dans l&apos;écosystème VENDAM.
+    </div>
+  </div>
+
+  <!-- SECTION 5: SÉCURITÉ DE DIRECTION & TRAÇABILITÉ -->
+  <h2>5. Sécurité Exécutive & Traçabilité Infalsifiable</h2>
+
+  <div class="rule-card">
+    <div class="rule-header">
+      <span class="rule-id sec">AUD-01</span>
+      <span class="rule-title">Hiérarchie d&apos;Accès & Contrôle des Rôles (RBAC)</span>
+    </div>
+    <div class="rule-desc">
+      Le back-office fait une distinction stricte entre les rôles de <em>Super Admin (Fondateur Tout Pouvoir)</em> et les rôles de supervision (Support, Finances). Seul le Super Admin (ex: compte <em>Philippe</em>) dispose du pouvoir exclusif d&apos;altérer les seuils financiers de taxation et d&apos;accorder ou de révoquer des privilèges administratifs au sein de l&apos;équipe.
+    </div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-header">
+      <span class="rule-id sec">AUD-02</span>
+      <span class="rule-title">Journal d&apos;Audit Cryptographique ("Qui a fait quoi et quand")</span>
+    </div>
+    <div class="rule-desc">
+      Chaque action exécutive effectuée au sein du Back-Office (modification d&apos;un seuil d&apos;alerte, changement de taux de taxe de 5%, validation d&apos;un décaissement vers Orange/Moov Money, réintégration d&apos;un solde ou résolution d&apos;un litige) génère obligatoirement un enregistrement d&apos;audit avec horodatage milliseconde dans une table dédiée. Cet historique est garanti sans suppression possible afin d&apos;assurer une transparence et une auditabilité totales pour la Direction.
+    </div>
+  </div>
+
+  <!-- BLOC DE SIGNATURE ET CERTIFICATION -->
+  <div class="signature-box">
+    <div class="sig-text">
+      <h4>Approbation & Mise en Application Officielle</h4>
+      <p> Document validé pour l&apos;exploitation en production commerciale sur le marché.<br>
+          <strong>Plateforme :</strong> VENDAM Marketplace &bull; <strong>Système de Base :</strong> Supabase Cloud PostgreSQL<br>
+          <strong>Direction :</strong> Philippe &bull; Bladers Team
+      </p>
+    </div>
+    <div class="sig-stamp">
+      CERTIFIÉ PRO<br>VENDAM SUITE
+    </div>
+  </div>
+
+  <!-- PIED DE PAGE -->
+  <div class="doc-footer">
+    <span>VENDAM Suite Exécutive &bull; Normes d&apos;Exploitation & Trésorerie</span>
+    <span>Document d&apos;Audit Exécutif &bull; Tous droits réservés &copy; 2026</span>
+    <span>Page 2 / 2</span>
+  </div>
+
+</body>
+</html>
