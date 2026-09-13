@@ -15,6 +15,7 @@ export default function AffiliationDashboardPage() {
   const [notification, setNotification] = useState<string | null>(null);
 
   const [parrainageInfo, setParrainageInfo] = useState({
+    nom_complet: "",
     code_parrainage: "",
     solde_parrainage: 0,
     bonus_attente: 0,
@@ -32,10 +33,10 @@ export default function AffiliationDashboardPage() {
       return;
     }
 
-    // Récupérer le solde et code
+    // Récupérer le nom, solde et code
     const { data: userData } = await supabase
       .from("utilisateurs")
-      .select("code_parrainage, solde_parrainage")
+      .select("nom_complet, code_parrainage, solde_parrainage")
       .eq("id", user.id)
       .single();
 
@@ -57,6 +58,7 @@ export default function AffiliationDashboardPage() {
     const filleuls = txs.filter((tx: any) => tx.type === "inscription_parrain").length;
 
     setParrainageInfo({
+      nom_complet: userData?.nom_complet || "",
       code_parrainage: userData?.code_parrainage || "",
       solde_parrainage: userData?.solde_parrainage || 0,
       bonus_attente: bonusAttente,
@@ -72,7 +74,7 @@ export default function AffiliationDashboardPage() {
   }, [loadData]);
 
   const handleCopyLink = () => {
-    const link = `https://vendam.bf/register?ref=${parrainageInfo.code_parrainage}`;
+    const link = `https://vendam-taupe.vercel.app/register?ref=${parrainageInfo.code_parrainage}`;
     navigator.clipboard.writeText(link);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -173,16 +175,26 @@ export default function AffiliationDashboardPage() {
       {/* Section Lien de partage */}
       <div className="bg-white p-6 rounded-3xl shadow-sm border border-gray-200 mb-8">
         <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-          <Gift size={20} className="text-orange-600" /> Votre lien de parrainage
+          <Gift size={20} className="text-orange-600" /> Votre lien de parrainage unique
         </h3>
+        <div className="flex flex-wrap items-center gap-2 mb-2">
+          <span className="text-sm text-gray-700 font-semibold">Parrain :</span>
+          <span className="text-sm font-bold text-[#1A1730] bg-orange-50 text-orange-800 border border-orange-200 px-3 py-0.5 rounded-full">
+            👤 {parrainageInfo.nom_complet || "Commerçant"}
+          </span>
+          <span className="text-xs text-gray-400">|</span>
+          <span className="text-sm text-gray-500">
+            Code parrainage : <strong className="text-[#1A1730] font-mono bg-gray-100 px-2 py-0.5 rounded">{parrainageInfo.code_parrainage}</strong>
+          </span>
+        </div>
         <p className="text-sm text-gray-500 mb-4">
-          Partagez ce lien. Vous gagnerez <strong className="text-orange-600">200 FCFA</strong> dès l'inscription de votre filleul, puis <strong className="text-orange-600">200 FCFA</strong> sur sa première commande, et <strong className="text-orange-600">100 FCFA</strong> sur toutes les suivantes !
+          Partagez ce lien personnalisé. Vous gagnerez <strong className="text-orange-600">200 FCFA</strong> dès l'inscription de votre filleul, puis <strong className="text-orange-600">200 FCFA</strong> sur sa première commande, et <strong className="text-orange-600">100 FCFA</strong> sur toutes les suivantes !
         </p>
         
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 flex items-center overflow-hidden">
             <code className="text-sm font-bold text-gray-700 truncate w-full">
-              https://vendam.bf/register?ref={parrainageInfo.code_parrainage}
+              https://vendam-taupe.vercel.app/register?ref={parrainageInfo.code_parrainage}
             </code>
           </div>
           <button 

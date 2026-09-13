@@ -128,7 +128,29 @@ export default function MessagesPage() {
                   ))}
                 </div>
 
-                <form onSubmit={handleSend} className="p-4 border-t border-gray-100 flex items-center gap-3 bg-white">
+                <div className="px-4 pt-3 border-t border-gray-100 bg-white">
+                  <p className="text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wider">Réponses rapides</p>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      "Bonjour ! Merci de votre intérêt 😊",
+                      "Le produit est disponible ✅",
+                      "Livraison sous 24–48h 🚚",
+                      "Commandez directement sur notre boutique 🛒",
+                      "Paiement Mobile Money accepté 💳",
+                      "Je reviens vers vous très vite ⏳",
+                    ].map((reply) => (
+                      <button
+                        key={reply}
+                        type="button"
+                        onClick={() => setMessageText(reply)}
+                        className="text-xs px-3 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 font-medium hover:bg-orange-100 transition-colors cursor-pointer"
+                      >
+                        {reply}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <form onSubmit={handleSend} className="p-4 flex items-center gap-3 bg-white">
                   <input
                     type="text"
                     value={messageText}

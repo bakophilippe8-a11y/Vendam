@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { 
   CheckCircle2, Sparkles, ShieldCheck, Zap, 
-  TrendingUp, ArrowLeft, Loader2, Award, Smartphone, Lock, Globe
+  TrendingUp, ArrowLeft, Loader2, Award, Smartphone, Lock
 } from "lucide-react";
 import { paymentGateway } from "@/lib/payment/aggregator";
 
@@ -90,102 +90,99 @@ export default function PremiumPage() {
   }
 
   return (
-    <div className="space-y-14 max-w-7xl w-full mx-auto pb-24">
-      {/* Navigation */}
+    <div className="space-y-8 max-w-5xl w-full mx-auto pb-16">
+      {/* Navigation & Header */}
       <div>
         <button 
           onClick={() => router.back()} 
-          className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-orange-600 font-bold mb-4 bg-transparent border-0 cursor-pointer p-0 active:scale-95 transition-all"
+          className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-orange-600 font-bold mb-4 bg-transparent border-0 cursor-pointer p-0 active:scale-95 transition-all"
         >
-          <ArrowLeft size={16} /> Retour à la vue précédente
+          <ArrowLeft size={16} /> Retour
         </button>
-        <div className="border-b border-gray-200/60 pb-8 flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
+        <div className="border-b border-gray-200/60 pb-6 flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-3">
-              <span className="badge badge-gold px-4 py-1.5 text-xs font-black tracking-wider uppercase inline-flex items-center gap-1.5 shadow-sm">
-                <Sparkles size={14} /> Plan Pro & VIP
-              </span>
-              <span className="badge bg-green-500/10 text-green-700 border border-green-500/20 px-3 py-1.5 text-xs font-extrabold inline-flex items-center gap-1">
-                <Globe size={13} /> Architecture Agrégateur Prête
+            <div className="flex items-center gap-2 mb-2">
+              <span className="badge badge-gold px-3.5 py-1 text-xs font-black tracking-wider uppercase inline-flex items-center gap-1.5 shadow-sm">
+                <Sparkles size={14} /> Statut VIP
               </span>
             </div>
-            <h1 style={{ fontFamily: "var(--font-syne)" }} className="text-3xl md:text-5xl font-black text-[#1A1730] tracking-tight">
-              Passez à Vendam Premium
+            <h1 style={{ fontFamily: "var(--font-syne)" }} className="text-3xl md:text-4xl font-black text-[#1A1730] tracking-tight">
+              Devenir Vendeur VIP
             </h1>
-            <p className="text-gray-500 text-lg md:text-xl mt-3 max-w-3xl">
-              Multipliez vos ventes en ligne avec le pack d'outils exclusifs réservés à nos marchands professionnels performants
+            <p className="text-gray-600 text-base mt-2 max-w-2xl font-medium">
+              Multipliez vos ventes avec le pack d'outils exclusifs réservé à nos commerçants partenaires.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Benefits grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="p-6 rounded-3xl bg-white border border-gray-200/80 shadow-sm hover:shadow-md transition-all">
-          <div className="w-12 h-12 rounded-2xl bg-orange-500/10 flex items-center justify-center text-orange-600 font-bold text-2xl mb-4">
+      {/* Benefits grid — Clair, concis et aéré */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
+        <div className="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-xl font-bold mb-3">
             🚀
           </div>
-          <h3 style={{ fontFamily: "var(--font-syne)" }} className="text-lg font-bold text-[#1A1730] mb-1.5">
+          <h3 style={{ fontFamily: "var(--font-syne)" }} className="text-base font-bold text-[#1A1730] mb-1">
             Produits & Stock Illimités
           </h3>
           <p className="text-gray-600 text-sm leading-relaxed">
-            Mettez en vente un nombre illimité d'articles sans aucune restriction d'affichage ou de catalogue.
+            Ajoutez autant d'articles que vous souhaitez sans aucune limite de catalogue.
           </p>
         </div>
 
-        <div className="p-6 rounded-3xl bg-white border border-gray-200/80 shadow-sm hover:shadow-md transition-all">
-          <div className="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-600 font-bold text-2xl mb-4">
+        <div className="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl font-bold mb-3">
             ⭐
           </div>
-          <h3 style={{ fontFamily: "var(--font-syne)" }} className="text-lg font-bold text-[#1A1730] mb-1.5">
+          <h3 style={{ fontFamily: "var(--font-syne)" }} className="text-base font-bold text-[#1A1730] mb-1">
             Badge de Confiance Doré
           </h3>
           <p className="text-gray-600 text-sm leading-relaxed">
-            Votre boutique affiche le sceau officiel <strong>✓ Certifié Premium</strong>, doublant le taux de confiance et de conversion de vos clients.
+            Votre boutique affiche le badge officiel <strong>✓ Certifié VIP</strong> pour rassurer vos clients.
           </p>
         </div>
 
-        <div className="p-6 rounded-3xl bg-white border border-gray-200/80 shadow-sm hover:shadow-md transition-all">
-          <div className="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-600 font-bold text-2xl mb-4">
+        <div className="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl font-bold mb-3">
             🤖
           </div>
-          <h3 style={{ fontFamily: "var(--font-syne)" }} className="text-lg font-bold text-[#1A1730] mb-1.5">
-            IA Marketing VIP (Inclus)
+          <h3 style={{ fontFamily: "var(--font-syne)" }} className="text-base font-bold text-[#1A1730] mb-1">
+            IA Marketing VIP
           </h3>
           <p className="text-gray-600 text-sm leading-relaxed">
-            Générez des affiches publicitaires professionnelles et des visuels réseaux sociaux d'un seul clic sans frais additionnels.
+            Générez des affiches et visuels promotionnels en 1 clic pour vos réseaux sociaux.
           </p>
         </div>
 
-        <div className="p-6 rounded-3xl bg-white border border-gray-200/80 shadow-sm hover:shadow-md transition-all">
-          <div className="w-12 h-12 rounded-2xl bg-green-500/10 flex items-center justify-center text-green-600 font-bold text-2xl mb-4">
+        <div className="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-xl font-bold mb-3">
             💸
           </div>
-          <h3 style={{ fontFamily: "var(--font-syne)" }} className="text-lg font-bold text-[#1A1730] mb-1.5">
+          <h3 style={{ fontFamily: "var(--font-syne)" }} className="text-base font-bold text-[#1A1730] mb-1">
             Commission Réduite à 10%
           </h3>
           <p className="text-gray-600 text-sm leading-relaxed">
-            Conservez 90% du montant de chaque vente au lieu de 85% avec le plan Standard, rentabilisant instantanément votre abonnement !
+            Conservez 90% du montant de chaque vente au lieu de 85% avec le plan gratuit.
           </p>
         </div>
       </div>
 
-      {/* Checkout Section */}
-      <div className="card p-8 rounded-3xl border border-gray-200 shadow-lg bg-[#1A1730] text-white relative overflow-hidden">
+      {/* Checkout Section avec contraste maximal */}
+      <div className="card p-6 md:p-8 rounded-3xl border border-gray-200 shadow-lg bg-[#1A1730] text-white relative overflow-hidden">
         <div className="absolute top-0 right-0 w-80 h-80 rounded-full opacity-10 pointer-events-none" style={{ background: "radial-gradient(circle, #F5A623, transparent)", transform: "translate(20%, -20%)" }} />
         
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-orange-400 block">Souscription 100% sécurisée</span>
-            <h2 style={{ fontFamily: "var(--font-syne)" }} className="text-3xl font-bold text-white leading-tight">
-              Activez votre statut pour 15 000 FCFA <span className="text-sm font-normal text-white/60">/ mois</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-amber-400 block">Paiement Mobile Money Sécurisé</span>
+            <h2 style={{ fontFamily: "var(--font-syne)" }} className="text-2xl md:text-3xl font-black text-white leading-tight">
+              Abonnement VIP : 15 000 FCFA <span className="text-sm font-normal text-gray-300">/ mois</span>
             </h2>
-            <p className="text-white/70 text-sm leading-relaxed">
-              Le montant sera débité en toute sécurité par notre partenaire de paiement. Sans engagement, résiliable à tout moment.
+            <p className="text-gray-200 text-sm leading-relaxed">
+              Paiement instantané par Mobile Money. Vos avantages VIP sont immédiatement débloqués.
             </p>
-            <div className="pt-2 flex items-center gap-4 text-xs text-white/50">
-              <span className="flex items-center gap-1.5"><Lock size={14} className="text-green-400" /> Chiffrement SSL 256-bit</span>
-              <span className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-amber-400" /> Garantie satisfait</span>
+            <div className="pt-2 flex items-center gap-4 text-xs text-gray-300">
+              <span className="flex items-center gap-1.5"><Lock size={14} className="text-green-400" /> Paiement sécurisé</span>
+              <span className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-amber-400" /> Activation immédiate</span>
             </div>
           </div>
 

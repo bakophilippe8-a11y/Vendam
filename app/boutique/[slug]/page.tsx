@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { Store, Star, MapPin, ShoppingBag, Phone, Mail, Award, ArrowLeft } from "lucide-react";
+import { Store, Star, MapPin, ShoppingBag, Phone, Mail, Award, ArrowLeft, Users, Check } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { formatPrix, getCategorieLabel } from "@/lib/constants";
 import PublicHeader from "@/components/layout/PublicHeader";
@@ -50,6 +50,9 @@ export default function PublicBoutiquePage() {
   const [galerie, setGalerie] = useState<GaleriePhoto[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<"produits" | "galerie" | "infos">("produits");
+  const [isSubscribed, setIsSubscribed] = useState(false);
+  const [subCount, setSubCount] = useState(0);
+  const [subLoading, setSubLoading] = useState(false);
 
   const loadBoutiqueData = useCallback(async () => {
     const supabase = createClient();
@@ -96,6 +99,25 @@ export default function PublicBoutiquePage() {
 
     setBoutique(mappedBoutique);
 
+    // Fetch subscriber count
+    const { count: subscriberCount } = await supabase
+      .from("abonnements_boutique")
+      .select("*", { count: "exact", head: true })
+      .eq("boutique_id", boutiqueData.id);
+    setSubCount(subscriberCount || 0);
+
+    // Check if current user is subscribed
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) {
+      const { data: sub } = await supabase
+        .from("abonnements_boutique")
+        .select("id")
+        .eq("boutique_id", boutiqueData.id)
+        .eq("utilisateur_id", user.id)
+        .maybeSingle();
+      setIsSubscribed(!!sub);
+    }
+
     // 2. Fetch products
     const { data: productsData } = await supabase
       .from("produits")
@@ -116,6 +138,34 @@ export default function PublicBoutiquePage() {
     setGalerie((galleryData as GaleriePhoto[]) ?? []);
     setLoading(false);
   }, [slug]);
+
+  const handleSubscribe = async () => {
+    if (!boutique) return;
+    const supabase = createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      window.location.href = `/login?redirect=/boutique/${slug}`;
+      return;
+    }
+
+    setSubLoading(true);
+    if (isSubscribed) {
+      setIsSubscribed(false);
+      setSubCount((c) => Math.max(0, c - 1));
+      await supabase
+        .from("abonnements_boutique")
+        .delete()
+        .eq("boutique_id", boutique.id)
+        .eq("utilisateur_id", user.id);
+    } else {
+      setIsSubscribed(true);
+      setSubCount((c) => c + 1);
+      await supabase
+        .from("abonnements_boutique")
+        .insert({ boutique_id: boutique.id, utilisateur_id: user.id });
+    }
+    setSubLoading(false);
+  };
 
   useEffect(() => {
     if (slug) {
@@ -169,15 +219,34 @@ export default function PublicBoutiquePage() {
           </div>
 
           {/* Details */}
-          <div className="flex-1 space-y-3">
-            <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="text-2xl md:text-3xl font-extrabold text-[#1A1730]" style={{ fontFamily: "var(--font-syne)" }}>
-                {boutique.nom}
-              </h1>
-              {boutique.est_verifiee && (
-                <span className="badge badge-green text-xs">✓ Boutique Vérifiée</span>
-              )}
-              <span className="badge badge-orange text-xs">{getCategorieLabel(boutique.categorie)}</span>
+          <div className="flex-1 space-y-3 w-full">
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+              <div className="flex items-center gap-3 flex-wrap">
+                <h1 className="text-2xl md:text-3xl font-extrabold text-[#1A1730]" style={{ fontFamily: "var(--font-syne)" }}>
+                  {boutique.nom}
+                </h1>
+                {boutique.est_verifiee && (
+                  <span className="badge badge-green text-xs">✓ Boutique Vérifiée</span>
+                )}
+                <span className="badge badge-orange text-xs">{getCategorieLabel(boutique.categorie)}</span>
+              </div>
+
+              {/* Bouton S'abonner interactif connecté à la base réelle */}
+              <button
+                onClick={handleSubscribe}
+                disabled={subLoading}
+                className={`px-5 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 cursor-pointer shadow-sm ${
+                  isSubscribed
+                    ? "bg-gray-100 text-gray-700 hover:bg-red-50 hover:text-red-600 border border-gray-200"
+                    : "bg-[#E8541A] text-white hover:bg-orange-600 active:scale-95"
+                }`}
+              >
+                {isSubscribed ? <Check size={16} /> : <Users size={16} />}
+                <span>{isSubscribed ? "Abonné(e)" : "S'abonner"}</span>
+                <span className={`text-xs px-2 py-0.5 rounded-full ${isSubscribed ? "bg-gray-200 text-gray-700" : "bg-white/20 text-white"}`}>
+                  {subCount}
+                </span>
+              </button>
             </div>
 
             <p className="text-gray-500 text-sm md:text-base leading-relaxed max-w-2xl">

@@ -194,7 +194,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#FAFAF7] flex flex-col md:flex-row w-full overflow-hidden">
+    <div className="min-h-screen bg-[#FAFAF7] flex flex-col md:flex-row w-full">
       {/* Mobile Header */}
       <div className="md:hidden flex items-center justify-between p-4 bg-[#FAFAF7] text-[#1A1730] border-b border-[#E8E6DF] z-40 sticky top-0">
         <Link href="/" className="flex items-center gap-2 no-underline">
@@ -219,7 +219,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div className={`
         fixed inset-y-0 left-0 z-50 w-[280px] transform transition-transform duration-300 ease-in-out bg-[#FAFAF7] border-r border-[#E8E6DF]
         ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full"}
-        md:relative md:translate-x-0 md:flex-shrink-0
+        md:relative md:translate-x-0 md:flex-shrink-0 md:h-screen md:sticky md:top-0 md:overflow-y-auto
       `}>
         <Sidebar boutique={boutique} isPremium={isPremium} />
       </div>
@@ -232,8 +232,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         />
       )}
 
-      {/* Main content */}
-      <main className="flex-1 w-full max-w-full overflow-x-hidden p-4 md:p-8 lg:p-12 overflow-y-auto h-[calc(100vh-64px)] md:h-screen">
+      {/* Main content — scroll naturel de la page entière, sans conflit */}
+      <main className="flex-1 w-full max-w-full overflow-x-hidden p-4 md:p-8 lg:p-12">
         {children}
       </main>
     </div>

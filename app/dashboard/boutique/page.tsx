@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import Link from "next/link";
 import {
   Store, Loader2, Upload, MapPin, CheckCircle,
-  AlertCircle, Image as ImageIcon, Trash2, Plus
+  AlertCircle, Image as ImageIcon, Trash2, Plus, ExternalLink, Pencil, ChevronUp, ChevronDown
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { CATEGORIES, getCategorieLabel } from "@/lib/constants";
@@ -31,6 +32,7 @@ export default function BoutiqueManagementPage() {
   const [boutique, setBoutique] = useState<Boutique | null>(null);
   const [galerie, setGalerie] = useState<PhotoGalerie[]>([]);
   const [loading, setLoading] = useState(true);
+  const [showEditForm, setShowEditForm] = useState(false);
 
   // Form states
   const [nom, setNom] = useState("");
@@ -176,13 +178,33 @@ export default function BoutiqueManagementPage() {
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-gray-200/60 pb-6">
-        <h1 style={{ fontFamily: "var(--font-syne)" }} className="text-3xl font-extrabold text-[#1A1730] tracking-tight">
-          Ma Boutique
-        </h1>
-        <p className="text-gray-500 text-base mt-1.5">
-          Configurez l'aspect visuel, la localisation et la galerie de votre commerce en ligne
-        </p>
+      <div className="border-b border-gray-200/60 pb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 style={{ fontFamily: "var(--font-syne)" }} className="text-3xl font-extrabold text-[#1A1730] tracking-tight">
+            Ma Boutique
+          </h1>
+          <p className="text-gray-500 text-base mt-1.5">
+            Configurez l'aspect visuel, la localisation et la galerie de votre commerce en ligne
+          </p>
+        </div>
+        <div className="flex items-center gap-3 flex-shrink-0">
+          <Link
+            href={`/boutique/${boutique.slug}`}
+            target="_blank"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-sm font-bold text-[#1A1730] hover:bg-gray-50 shadow-sm transition-all no-underline"
+          >
+            <ExternalLink size={16} />
+            Voir ma boutique
+          </Link>
+          <button
+            onClick={() => setShowEditForm((v) => !v)}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E8541A] text-white text-sm font-bold hover:bg-orange-600 shadow-md transition-all"
+          >
+            <Pencil size={16} />
+            {showEditForm ? "Fermer" : "Modifier"}
+            {showEditForm ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+          </button>
+        </div>
       </div>
 
         {success && (
@@ -197,8 +219,10 @@ export default function BoutiqueManagementPage() {
           </div>
         )}
 
+        {/* Formulaire d'édition — accordéon, masqué par défaut */}
+        {showEditForm && (
         <div className="grid lg:grid-cols-3 gap-8 items-start">
-          
+
           {/* Main settings form */}
           <div className="lg:col-span-2 card p-6 md:p-8 bg-white shadow-sm">
             <form onSubmit={handleSave} className="space-y-5">
@@ -392,6 +416,7 @@ export default function BoutiqueManagementPage() {
           </div>
 
         </div>
+        )}
     </div>
   );
 }

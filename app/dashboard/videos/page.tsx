@@ -16,6 +16,7 @@ export default function VideosDashboardPage() {
   const [stats, setStats] = useState({ abonnés: 0, likes: 0, vues: 0 });
   const [activities, setActivities] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [showActivity, setShowActivity] = useState(false);
 
   useEffect(() => {
     fetchVideos();
@@ -29,12 +30,19 @@ export default function VideosDashboardPage() {
 
       const { data: commercant } = await supabase
         .from("commercants")
-        .select("id, boutiques (id)")
+        .select("id")
         .eq("utilisateur_id", userData.user.id)
-        .single();
+        .maybeSingle();
 
-      if (!commercant || !commercant.boutiques || commercant.boutiques.length === 0) return;
-      const boutiqueId = commercant.boutiques[0]?.id;
+      if (!commercant) return;
+
+      const { data: boutiqueData } = await supabase
+        .from("boutiques")
+        .select("id")
+        .eq("commercant_id", commercant.id)
+        .maybeSingle();
+
+      const boutiqueId = boutiqueData?.id;
 
       // 1. Get Videos
       const { data: videosData, error } = await supabase
@@ -110,7 +118,7 @@ export default function VideosDashboardPage() {
         const { data: subs } = await supabase
           .from("abonnements_boutique")
           .select(`
-            id, created_at,
+            id, created_at, utilisateur_id,
             utilisateurs ( nom_complet )
           `)
           .eq("boutique_id", boutiqueId)
@@ -124,6 +132,7 @@ export default function VideosDashboardPage() {
             titre: "Nouvel abonné !",
             description: `${(s.utilisateurs as any)?.nom_complet || "Un utilisateur"} s'est abonné à votre boutique.`,
             date: s.created_at,
+            utilisateur_id: s.utilisateur_id,
             icon: <Users size={16} className="text-green-500" />
           }));
           recentActivities.push(...formattedSubs);
@@ -203,27 +212,52 @@ export default function VideosDashboardPage() {
         </div>
       </div>
 
-      {/* Flux d'Activités Récentes */}
+      {/* Activité Récente — masquée par défaut, révélée au clic */}
       {!loading && activities.length > 0 && (
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
-          <div className="flex items-center gap-2 mb-4">
-            <Activity size={20} className="text-orange-500" />
-            <h2 className="text-xl font-bold text-[#1A1730]">Activité Récente</h2>
-          </div>
-          <div className="space-y-4">
-            {activities.map((act) => (
-              <div key={act.id} className="flex items-start gap-4 p-3 hover:bg-gray-50 rounded-xl transition-colors">
-                <div className="mt-1 w-10 h-10 rounded-full bg-gray-100 flex flex-shrink-0 items-center justify-center">
-                  {act.icon}
-                </div>
-                <div>
-                  <p className="font-semibold text-gray-900">{act.titre}</p>
-                  <p className="text-sm text-gray-600">{act.description}</p>
-                  <p className="text-xs text-gray-400 mt-1">{formatDistanceToNow(new Date(act.date), { addSuffix: true, locale: fr })}</p>
-                </div>
+        <div>
+          <button
+            onClick={() => setShowActivity((v) => !v)}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-gray-200 shadow-sm text-sm font-bold text-[#1A1730] hover:bg-gray-50 transition-all"
+          >
+            <Activity size={18} className="text-orange-500" />
+            {showActivity ? "Masquer l'activité récente" : `Voir l'activité récente (${activities.length})`}
+          </button>
+
+          {showActivity && (
+            <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm mt-4">
+              <div className="flex items-center gap-2 mb-4">
+                <Activity size={20} className="text-orange-500" />
+                <h2 className="text-xl font-bold text-[#1A1730]">Activité Récente</h2>
               </div>
-            ))}
-          </div>
+              <div className="space-y-4">
+                {activities.map((act) => {
+                  const isSubscriber = act.type === "subscribe" && act.utilisateur_id;
+                  const content = (
+                    <>
+                      <div className="mt-1 w-10 h-10 rounded-full bg-gray-100 flex flex-shrink-0 items-center justify-center">
+                        {act.icon}
+                      </div>
+                      <div>
+                        <p className="font-semibold text-gray-900">{act.titre}</p>
+                        <p className="text-sm text-gray-600">{act.description}</p>
+                        <p className="text-xs text-gray-400 mt-1">{formatDistanceToNow(new Date(act.date), { addSuffix: true, locale: fr })}</p>
+                        {isSubscriber && <span className="text-xs text-orange-600 font-semibold mt-0.5 inline-block">Voir le profil →</span>}
+                      </div>
+                    </>
+                  );
+                  return isSubscriber ? (
+                    <Link key={act.id} href={`/utilisateur/${act.utilisateur_id}`} className="flex items-start gap-4 p-3 hover:bg-orange-50 rounded-xl transition-colors no-underline">
+                      {content}
+                    </Link>
+                  ) : (
+                    <div key={act.id} className="flex items-start gap-4 p-3 hover:bg-gray-50 rounded-xl transition-colors">
+                      {content}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
