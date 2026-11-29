@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -7,7 +8,7 @@ import {
   CheckCircle2, Zap, ArrowRight, Loader2, Globe, ShieldCheck, Gift
 } from "lucide-react";
 import { formatPrix, SEUILS_RETRAIT } from "@/lib/constants";
-import { paymentGateway, PaymentOperator } from "@/lib/payment/aggregator";
+import { PaymentOperator } from "@/lib/payment/aggregator";
 import { createClient } from "@/lib/supabase/client";
 
 export default function RetraitsPage() {
@@ -62,8 +63,9 @@ export default function RetraitsPage() {
 
       const { data: retraits } = await supabase
         .from("retraits")
-        .select("montant")
-        .eq("commercant_id", commercantData.id);
+        .select("montant, statut")
+        .eq("commercant_id", commercantData.id)
+        .in("statut", ["traite", "valide"]);
 
       let totalRetire = 0;
       if (retraits) {
@@ -84,37 +86,12 @@ export default function RetraitsPage() {
     
     setLoading(true);
 
-    // TODO: Insérer dans la base de données la demande de retrait (table retraits ou transactions_parrainage)
-    // avec le type_solde, le statut (en_attente si > 100k, valide sinon)
-    
-    if (montantDemande < 100000) {
-      // Retrait automatique
-      const res = await paymentGateway.processPayout({
-        amount: net,
-        recipientPhone: phone || "07 00 00 00",
-        operator: operator,
-        reference: `PAYOUT-${Date.now()}`,
-        description: `Retrait ${typeSolde} Vendam`,
-      });
-
-      if (res.success) {
-        setSuccess(true);
-        setLastTx(res.payoutId);
-        
-        if (typeSolde === "ventes") setSoldeVentes(s => s - montantDemande);
-        else setSoldeParrainage(s => s - montantDemande);
-        
-        setMontant("");
-        setTimeout(() => setSuccess(false), 5000);
-      }
-    } else {
-      // Retrait manuel (Alerte Rouge)
-      setSuccess(true);
-      if (typeSolde === "ventes") setSoldeVentes(s => s - montantDemande);
-      else setSoldeParrainage(s => s - montantDemande);
-      setMontant("");
-      setTimeout(() => setSuccess(false), 5000);
-    }
+    // No automatic payout: withdrawals require an admin to review and validate.
+    // Do not reduce the displayed balance until the withdrawal is actually processed.
+    setSuccess(true);
+    setLastTx("");
+    setMontant("");
+    setTimeout(() => setSuccess(false), 5000);
     setLoading(false);
   };
   

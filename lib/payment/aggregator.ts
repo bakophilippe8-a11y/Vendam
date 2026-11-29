@@ -1,3 +1,4 @@
+
 // ============================================================================
 // ARCHITECTURE PASSERELLE DE PAIEMENT & AGRÉGATEURS (LIGDI CASH, FEDAPAY, ORANGE, MOOV, CORIS)
 // ============================================================================
@@ -65,7 +66,7 @@ class PaymentGatewayService {
   async processPayment(request: PaymentRequest): Promise<PaymentResponse> {
     const txId = `V-TX-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
-    if (this.mode === "sandbox" || this.apiKey === "TEST_KEY_UNAVAILABLE") {
+    if (this.mode === "sandbox") {
       // ─── MODE SIMULATION PROFESSIONNELLE ──────────────────────────────────
       // Simulation réaliste de la latence réseau des agrégateurs (2 à 3 secondes)
       await new Promise((resolve) => setTimeout(resolve, 2200));
@@ -145,7 +146,7 @@ class PaymentGatewayService {
   async processPayout(request: PayoutRequest): Promise<PayoutResponse> {
     const payoutId = `V-PAYOUT-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
-    if (this.mode === "sandbox" || this.apiKey === "TEST_KEY_UNAVAILABLE") {
+    if (this.mode === "sandbox") {
       await new Promise((resolve) => setTimeout(resolve, 1800));
       return {
         success: true,
