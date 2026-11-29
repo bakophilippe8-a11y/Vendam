@@ -1,5 +1,6 @@
 
 
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -86,12 +87,9 @@ export default function RetraitsPage() {
     
     setLoading(true);
 
-    // No automatic payout: withdrawals require an admin to review and validate.
+    // No automatic payout and no success state: withdrawals require a persisted request + admin validation.
     // Do not reduce the displayed balance until the withdrawal is actually processed.
-    setSuccess(true);
-    setLastTx("");
-    setMontant("");
-    setTimeout(() => setSuccess(false), 5000);
+    setSuccess(false);
     setLoading(false);
   };
   
