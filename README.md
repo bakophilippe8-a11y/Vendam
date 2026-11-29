@@ -1,41 +1,56 @@
-<<<<<<< HEAD
+# Vendam
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+**Marketplace e-commerce pour les entrepreneurs africains**, principalement au Burkina Faso et en Afrique de l'Ouest.
 
-## Getting Started
+Les commerçants peuvent créer une boutique, gérer leurs produits, recevoir des commandes, vérifier leur identité KYC, faire du marketing, publier des vidéos courtes, gérer les retraits et accéder à un back-office. Les clients peuvent découvrir des boutiques, rechercher des produits, acheter et contacter les commerçants.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 App Router + React 19 + TypeScript
+- Tailwind CSS 4
+- Supabase Auth + PostgreSQL + RLS
+- Google Gemini pour la génération de contenu marketing
+- Supabase pour les données
+
+> **Important :** certaines parties paiement/marketing/admin restent en simulation ou démo. Voir le code et les règles métier avant production. Paiements réels, webhooks, RLS admin et tests nécessitent une validation dédiée.
+
+## Développement
+
+```bash
+npm install
+npm run dev
+```
+
+Ouvre [http://localhost:3000](http://localhost:3000).
+
+Scripts :
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run start
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Pas de script `test` dans `package.json`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Ne committe pas de secrets. `.env*` est ignoré. Configurer au minimum selon les fonctionnalités utilisées :
 
-## Learn More
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `GEMINI_API_KEY`
+- paiement/marketing selon intégrations réelles ; voir `lib/payment/aggregator.ts`, `.env`/`.env.local` local
 
-To learn more about Next.js, take a look at the following resources:
+## Base de données
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Appliquer `supabase/schema.sql`, puis les migrations/compléments du dossier `supabase/` dans l'ordre voulu. **Valider les RLS Supabase** avant production.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Agent
 
-## Deploy on Vercel
+Ce projet contient `AGENTS.md` : lire la doc Next.js 16 dans `node_modules/next/dist/docs/` avant d'écrire du code et respecter les dépréciations.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Règles métier
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-=======
-# Vendam
->>>>>>> origin/main
+Voir `regles_de_gestion_vendam.html` et `Regles_de_Gestion_VENDAM_Suite_Executive.pdf`. Le script `generate-pdf.js` régénère le PDF des règles depuis le HTML avec Microsoft Edge + Puppeteer Core.

@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS boutiques (
     'restauration_food',
     'mode & vetements',
     'maison & decoration',
-    'location de voiture'
+    'location de voiture',
     'autre'
   )),
   adresse TEXT,
