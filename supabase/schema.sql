@@ -1,3 +1,4 @@
+
 -- ============================================================
 -- VENDAM — Schema PostgreSQL complet
 -- ============================================================
@@ -180,6 +181,23 @@ CREATE TABLE IF NOT EXISTS avis (
   CONSTRAINT avis_target CHECK (boutique_id IS NOT NULL OR produit_id IS NOT NULL)
 );
 
+-- Avis : lecture publique, insertion réservée aux acheteurs livrés et vérifiés.
+ALTER TABLE avis ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "avis_select_public" ON avis FOR SELECT USING (TRUE);
+CREATE POLICY "avis_insert_verified_buyer" ON avis
+  FOR INSERT WITH CHECK (
+    client_id = auth.uid()
+    AND produit_id IS NOT NULL
+    AND EXISTS (
+      SELECT 1
+      FROM commande_items ci
+      JOIN commandes c ON c.id = ci.commande_id
+      WHERE ci.produit_id = avis.produit_id
+        AND c.client_id = auth.uid()
+        AND c.statut = 'livree'
+    )
+  );
+
 -- ============================================================
 -- MESSAGERIE INTERNE
 -- ============================================================
@@ -289,9 +307,87 @@ CREATE POLICY "produits_manage_own" ON produits
     )
   );
 
--- Commandes : lecture par le client ou le commerçant concerné
+-- Commandes : insertion par le client, lecture par le client ou le commerçant concerné
+CREATE POLICY "commandes_insert_own" ON commandes
+  FOR INSERT WITH CHECK (client_id = auth.uid());
 CREATE POLICY "commandes_select_own" ON commandes
   FOR SELECT USING (client_id = auth.uid());
+CREATE POLICY "commandes_select_merchant" ON commandes
+  FOR SELECT USING (
+    EXISTS (
+      SELECT 1
+      FROM commande_items ci
+      JOIN boutiques b ON b.id = ci.boutique_id
+      JOIN commercants c ON c.id = b.commercant_id
+      WHERE ci.commande_id = commandes.id
+        AND c.utilisateur_id = auth.uid()
+    )
+  );
+-- Le commerçant peut mettre à jour les commandes qui le concernent (ex. statut).
+-- En production, préférer une route serveur/service_role pour restreindre les colonnes modifiables.
+CREATE POLICY "commandes_update_merchant" ON commandes
+  FOR UPDATE USING (
+    EXISTS (
+      SELECT 1
+      FROM commande_items ci
+      JOIN boutiques b ON b.id = ci.boutique_id
+      JOIN commercants c ON c.id = b.commercant_id
+      WHERE ci.commande_id = commandes.id
+        AND c.utilisateur_id = auth.uid()
+    )
+  ) WITH CHECK (
+    EXISTS (
+      SELECT 1
+      FROM commande_items ci
+      JOIN boutiques b ON b.id = ci.boutique_id
+      JOIN commercants c ON c.id = b.commercant_id
+      WHERE ci.commande_id = commandes.id
+        AND c.utilisateur_id = auth.uid()
+    )
+  );
+
+-- Lignes de commande : RLS activée.
+ALTER TABLE commande_items ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "commande_items_insert_own_order" ON commande_items
+  FOR INSERT WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM commandes c
+      WHERE c.id = commande_id AND c.client_id = auth.uid()
+    )
+  );
+CREATE POLICY "commande_items_select_own_order" ON commande_items
+  FOR SELECT USING (
+    EXISTS (
+      SELECT 1 FROM commandes c
+      WHERE c.id = commande_id AND c.client_id = auth.uid()
+    )
+  );
+CREATE POLICY "commande_items_select_merchant" ON commande_items
+  FOR SELECT USING (
+    EXISTS (
+      SELECT 1
+      FROM boutiques b
+      JOIN commercants c ON c.id = b.commercant_id
+      WHERE b.id = commande_items.boutique_id AND c.utilisateur_id = auth.uid()
+    )
+  );
+
+-- Transactions paiement : RLS activée. Une vraie intégration provider doit utiliser une route serveur/service_role + webhooks.
+ALTER TABLE transactions ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "transactions_insert_own_order" ON transactions
+  FOR INSERT WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM commandes c
+      WHERE c.id = commande_id AND c.client_id = auth.uid()
+    )
+  );
+CREATE POLICY "transactions_select_own_order" ON transactions
+  FOR SELECT USING (
+    EXISTS (
+      SELECT 1 FROM commandes c
+      WHERE c.id = commande_id AND c.client_id = auth.uid()
+    )
+  );
 
 -- Messages : lecture par expéditeur ou destinataire
 CREATE POLICY "messages_select_own" ON messages
@@ -410,9 +506,26 @@ ALTER TABLE parametres_admin ENABLE ROW LEVEL SECURITY;
 ALTER TABLE litiges ENABLE ROW LEVEL SECURITY;
 ALTER TABLE journal_audit ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "admin_all_access_parametres" ON parametres_admin FOR ALL USING (TRUE);
-CREATE POLICY "admin_all_access_litiges" ON litiges FOR ALL USING (TRUE);
-CREATE POLICY "admin_all_access_audit" ON journal_audit FOR ALL USING (TRUE);
+CREATE OR REPLACE FUNCTION public.is_admin()
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $
+  SELECT EXISTS (
+    SELECT 1
+    FROM public.utilisateurs
+    WHERE id = auth.uid()
+      AND role = 'admin'
+      AND statut_compte = 'actif'
+  );
+$;
+
+-- Admin : accès réservé aux administrateurs actifs, pas USING (TRUE).
+CREATE POLICY "admin_all_access_parametres" ON parametres_admin FOR ALL USING (public.is_admin()) WITH CHECK (public.is_admin());
+CREATE POLICY "admin_all_access_litiges" ON litiges FOR ALL USING (public.is_admin()) WITH CHECK (public.is_admin());
+CREATE POLICY "admin_all_access_audit" ON journal_audit FOR ALL USING (public.is_admin()) WITH CHECK (public.is_admin());
 
 -- ============================================================
 -- MODULE VIDÉOS COURTES (TikTok / Reels Style)
