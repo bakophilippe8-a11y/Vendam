@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -43,7 +44,6 @@ export default function PremiumPage() {
         setTxInfo({ id: result.transactionId, message: result.message });
         setActivated(true);
         if (typeof window !== "undefined") {
-          localStorage.setItem("vendam_premium", "true");
           localStorage.setItem("vendam_last_tx", result.transactionId);
           window.dispatchEvent(new Event("storage"));
         }

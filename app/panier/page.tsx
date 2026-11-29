@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -123,10 +124,20 @@ export default function CartPage() {
         .from("commandes")
         .insert({
           client_id: userId,
+          statut: "en_attente",
+          statut_paiement: "en_attente",
           montant_total: subtotal,
           commission_vendam: commission,
-          adresse_livraison: `${form.ville}, ${form.adresse}`,
-          notes: form.notes,
+          adresse_livraison: [
+            form.nomComplet,
+            form.telephone,
+            form.email,
+            `${form.ville}, ${form.adresse}`,
+          ].filter(Boolean).join("\n"),
+          notes: [
+            `Contact: ${form.nomComplet} | ${form.telephone} | ${form.email}`,
+            form.notes,
+          ].filter(Boolean).join("\n"),
         })
         .select("id")
         .single();
@@ -142,7 +153,7 @@ export default function CartPage() {
         boutique_id: item.boutiqueId,
         quantite: item.quantity,
         prix_unitaire: item.prix,
-        montant_commercant: Math.round(item.prix * 0.90), // 90% of price goes to seller
+        montant_commercant: Math.round(item.prix * item.quantity * 0.90), // seller share on total item amount
       }));
 
       const { error: itemsErr } = await supabase.from("commande_items").insert(orderItems);
@@ -151,14 +162,18 @@ export default function CartPage() {
         throw new Error(itemsErr.message);
       }
 
-      // 3. Create simulated transaction
-      await supabase.from("transactions").insert({
+      // 3. Record a pending transaction only; real payment confirmation must happen server-side via provider webhook.
+      const { error: txErr } = await supabase.from("transactions").insert({
         commande_id: order.id,
-        provider: "cinetpay",
-        reference_externe: moyenPaiement, // orange_money ou moov_money
-        statut: "complete",
+        provider: "test",
+        reference_externe: order.id,
+        statut: "en_attente",
         montant: subtotal,
       });
+
+      if (txErr) {
+        throw new Error(txErr.message);
+      }
 
       // Clear cart
       localStorage.removeItem("vendam_cart");

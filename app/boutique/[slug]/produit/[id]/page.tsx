@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
@@ -122,12 +123,15 @@ export default function ProductDetailPage() {
     setSubmittingReview(true);
     const supabase = createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user || !product) return;
+    if (!user || !product) {
+      setSubmittingReview(false);
+      return;
+    }
 
     const { error } = await supabase.from("avis").insert({
       produit_id: product.id,
       boutique_id: product.boutique_id,
-      utilisateur_id: user.id,
+      client_id: user.id,
       note,
       commentaire: comment,
     });

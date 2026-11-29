@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
@@ -22,7 +23,7 @@ type CommandeItem = {
 
 type Commande = {
   id: string;
-  statut: "en_attente" | "confirmee" | "en_preparation" | "expediee" | "livree" | "annulee" | "litige";
+  statut: "en_attente" | "confirmee" | "en_preparation" | "expediee" | "livree" | "annulee" | "remboursee" | "litige";
   montant_total: number;
   adresse_livraison: string;
   notes: string | null;

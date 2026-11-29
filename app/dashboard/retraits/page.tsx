@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -62,8 +63,7 @@ export default function RetraitsPage() {
       const { data: retraits } = await supabase
         .from("retraits")
         .select("montant")
-        .eq("commercant_id", commercantData.id)
-        .eq("type_solde", "ventes"); // Ne déduire que les retraits de type ventes pour ce calcul (ou tous si non différencié)
+        .eq("commercant_id", commercantData.id);
 
       let totalRetire = 0;
       if (retraits) {
@@ -121,7 +121,7 @@ export default function RetraitsPage() {
   const montantNum = Number(montant);
   // Frais d'administration de 5% uniquement sur la tranche > 100 000 FCFA
   const fraisAdmin = montantNum > SEUILS_RETRAIT.RETRAIT_MANUEL_ALERTE 
-    ? (montantNum - SEUILS_RETRAIT.RETRAIT_MANUEL_ALERTE) * 0.05 
+    ? montantNum * 0.05 
     : 0;
   
   // Frais express optionnels
