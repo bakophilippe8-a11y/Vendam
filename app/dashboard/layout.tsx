@@ -23,7 +23,7 @@ function Sidebar({ boutique, isPremium }: { boutique: { nom: string; logo_url?: 
     { href: "/dashboard/affiliation", icon: <Users size={20} />, label: "Affiliation" },
     { href: "/dashboard/messages", icon: <MessageSquare size={20} />, label: "Messages" },
     { href: "/dashboard/boutique", icon: <Store size={20} />, label: "Ma Boutique" },
-    { href: "/dashboard/premium", icon: <Award size={20} />, label: isPremium ? "â­ Mon Statut VIP" : "ðŸ”¥ Devenir VIP (15 000 FCFA)", isSpecial: true },
+    { href: "/dashboard/premium", icon: <Award size={20} />, label: isPremium ? "⭐ Mon Statut VIP" : "🔥 Devenir VIP (15 000 FCFA)", isSpecial: true },
     { href: "/dashboard/parametres", icon: <Settings size={20} />, label: "Paramètres" },
   ];
 
@@ -57,7 +57,7 @@ function Sidebar({ boutique, isPremium }: { boutique: { nom: string; logo_url?: 
               }`}>
                 {boutique.logo_url ? (
                   <img loading="lazy" decoding="async" src={boutique.logo_url} alt="" className="w-full h-full object-cover rounded-xl" />
-                ) : (isPremium ? "ðŸ‘‘" : "ðŸª")}
+                ) : (isPremium ? "👑" : "🏪")}
               </div>
               <div className="overflow-hidden">
                 <div className="text-[#1A1730] text-sm font-bold truncate flex items-center gap-1.5">

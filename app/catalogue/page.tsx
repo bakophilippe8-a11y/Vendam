@@ -341,8 +341,8 @@ function CatalogueContent() {
                     onChange={(e) => setNoteMin(e.target.value)}
                   >
                     <option value="">Tous les vendeurs</option>
-                    <option value="4">â˜…â˜…â˜…â˜… 4â˜… et plus (Excellence)</option>
-                    <option value="3">â˜…â˜…â˜… 3â˜… et plus</option>
+                    <option value="4">★★★★ 4★ et plus (Excellence)</option>
+                    <option value="3">★★★ 3★ et plus</option>
                   </select>
                 </div>
               )}
@@ -371,7 +371,7 @@ function CatalogueContent() {
                 Réinitialiser les filtres
               </button>
               <button onClick={fetchData} className="btn btn-primary btn-sm px-6 py-2 rounded-xl text-xs font-bold shadow-md">
-                âœ“ Appliquer les critères
+                ✓ Appliquer les critères
               </button>
             </div>
           </div>
@@ -398,7 +398,7 @@ function CatalogueContent() {
           <>
             {produits.length === 0 ? (
               <div className="text-center py-20">
-                <div className="text-5xl mb-4">ðŸ”</div>
+                <div className="text-5xl mb-4">🔍</div>
                 <h3 style={{ fontFamily: "var(--font-syne)" }} className="text-xl font-bold text-[#1A1730] mb-2">
                   Aucun produit trouvé
                 </h3>
@@ -419,7 +419,7 @@ function CatalogueContent() {
                       {prod.photos[0] ? (
                         <img loading="lazy" decoding="async" src={prod.photos[0]} alt={prod.titre} className="w-full h-full object-cover transition-transform duration-300 hover:scale-105" />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-4xl">ðŸ“¦</div>
+                        <div className="w-full h-full flex items-center justify-center text-4xl">📦</div>
                       )}
                       {prod.prix_promo && (
                         <span className="absolute top-2 left-2 badge badge-orange text-xs">Promo</span>
@@ -430,7 +430,7 @@ function CatalogueContent() {
                         <div className="product-card-boutique">
                           <Store size={11} />
                           {prod.boutiques.nom}
-                          {prod.boutiques.est_verifiee && <span className="text-green-500 text-xs">âœ“</span>}
+                          {prod.boutiques.est_verifiee && <span className="text-green-500 text-xs">✓</span>}
                         </div>
                       )}
                       <div className="product-card-title">{prod.titre}</div>
@@ -454,7 +454,7 @@ function CatalogueContent() {
           <>
             {boutiques.length === 0 ? (
               <div className="text-center py-20">
-                <div className="text-5xl mb-4">ðŸª</div>
+                <div className="text-5xl mb-4">🏪</div>
                 <h3 style={{ fontFamily: "var(--font-syne)" }} className="text-xl font-bold text-[#1A1730] mb-2">
                   Aucune boutique dans cette catégorie
                 </h3>
@@ -496,7 +496,7 @@ function CatalogueContent() {
                           <div className="shop-card-category">{getCategorieLabel(bout.categorie)}</div>
                         </div>
                         {bout.est_verifiee && (
-                          <span className="badge badge-green text-xs flex-shrink-0">âœ“ Vérifié</span>
+                          <span className="badge badge-green text-xs flex-shrink-0">✓ Vérifié</span>
                         )}
                       </div>
 

@@ -196,7 +196,7 @@ export default function CartPage() {
             Votre commande numéro <strong className="text-gray-800 font-mono">#{successOrder.slice(0, 8)}</strong> a bien été enregistrée.
           </p>
           <div className="p-4 bg-orange-50 border border-orange-100 rounded-xl text-left text-xs text-orange-800 leading-relaxed mb-6">
-            ðŸ’¡ <strong>Prochaine étape :</strong> Le commerçant a été notifié de votre commande. Vous serez contacté(e) sous peu au numéro <strong>{form.telephone}</strong> pour organiser la livraison.
+            💡 <strong>Prochaine étape :</strong> Le commerçant a été notifié de votre commande. Vous serez contacté(e) sous peu au numéro <strong>{form.telephone}</strong> pour organiser la livraison.
           </div>
           <div className="flex flex-col gap-2 w-full">
             <Link href="/catalogue" className="btn btn-primary no-underline justify-center">Retourner aux achats</Link>
@@ -230,7 +230,7 @@ export default function CartPage() {
                   <div className="w-20 h-20 bg-gray-100 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center text-2xl">
                     {item.photo ? (
                       <img loading="lazy" decoding="async" src={item.photo} alt={item.titre} className="w-full h-full object-cover" />
-                    ) : "ðŸ“¦"}
+                    ) : "📦"}
                   </div>
 
                   {/* Details */}

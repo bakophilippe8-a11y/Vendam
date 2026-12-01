@@ -206,7 +206,7 @@ export default function MarketingPage() {
         <div className="p-6 rounded-3xl bg-gradient-to-r from-[#1A1730] via-slate-900 to-[#1A1730] text-white border-2 border-amber-400/50 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center font-extrabold text-2xl flex-shrink-0 border border-amber-400/30 shadow-inner">
-              ðŸ‘‘
+              👑
             </div>
             <div>
               <div className="text-amber-400 font-extrabold text-xs tracking-wider uppercase flex items-center gap-1 mb-1">
@@ -217,13 +217,13 @@ export default function MarketingPage() {
               </div>
             </div>
           </div>
-          <span className="badge badge-gold font-black text-xs px-4 py-2 uppercase tracking-wider shadow-sm flex-shrink-0">âœ“ Avantage VIP Actif</span>
+          <span className="badge badge-gold font-black text-xs px-4 py-2 uppercase tracking-wider shadow-sm flex-shrink-0">✓ Avantage VIP Actif</span>
         </div>
       ) : (
         <div className="p-6 rounded-3xl bg-orange-50 border border-orange-200 flex flex-col md:flex-row items-center justify-between gap-4 text-gray-800 shadow-sm">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-orange-500/20 text-orange-600 flex items-center justify-center text-2xl flex-shrink-0">
-              ðŸ¤–
+              🤖
             </div>
             <div>
               <div className="text-orange-600 font-extrabold text-xs uppercase tracking-wider mb-0.5">Plan Standard (Mode restreint)</div>
@@ -313,7 +313,7 @@ export default function MarketingPage() {
                           {selectedProduct.photos[0] ? (
                             <img loading="lazy" decoding="async" src={selectedProduct.photos[0]} alt="" className="w-full h-full object-cover rounded-xl" />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-4xl">ðŸ“¦</div>
+                            <div className="w-full h-full flex items-center justify-center text-4xl">📦</div>
                           )}
                         </div>
                         <div className="flex justify-between items-end text-white border-t border-white/20 pt-3">

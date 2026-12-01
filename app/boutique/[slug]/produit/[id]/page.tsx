@@ -133,7 +133,7 @@ export default function ProductDetailPage() {
     });
 
     if (!error) {
-      setReviewMsg("âœ“ Votre avis certifié a été publié avec succès !");
+      setReviewMsg("✓ Votre avis certifié a été publié avec succès !");
       setComment("");
       // Refresh list
       const { data: avisData } = await supabase
@@ -218,7 +218,7 @@ export default function ProductDetailPage() {
               {selectedPhoto ? (
                 <img loading="lazy" decoding="async" src={selectedPhoto} alt={product.titre} className="w-full h-full object-contain p-4" />
               ) : (
-                <div className="text-6xl">ðŸ“¦</div>
+                <div className="text-6xl">📦</div>
               )}
             </div>
 
@@ -251,7 +251,7 @@ export default function ProductDetailPage() {
               >
                 <Store size={14} />
                 <span>{product.boutiques.nom}</span>
-                {product.boutiques.est_verifiee && <span>âœ“</span>}
+                {product.boutiques.est_verifiee && <span>✓</span>}
               </Link>
 
               <h1 className="text-2xl md:text-3xl font-extrabold text-[#1A1730]" style={{ fontFamily: "var(--font-syne)" }}>
@@ -390,7 +390,7 @@ export default function ProductDetailPage() {
                           onClick={() => setNote(n)} 
                           className={`w-8 h-8 rounded-lg font-black text-xs transition-transform active:scale-90 ${n <= note ? "bg-amber-500 text-white shadow-sm" : "bg-gray-200 text-gray-500"}`}
                         >
-                          {n}â˜…
+                          {n}★
                         </button>
                       ))}
                     </div>
@@ -405,14 +405,14 @@ export default function ProductDetailPage() {
                   ></textarea>
                   {reviewMsg && <p className="text-xs font-bold text-green-600">{reviewMsg}</p>}
                   <button type="submit" disabled={submittingReview} className="btn btn-primary btn-sm px-6 rounded-xl text-xs font-extrabold shadow-md">
-                    {submittingReview ? "Publication..." : "âœ“ Publier mon avis certifié"}
+                    {submittingReview ? "Publication..." : "✓ Publier mon avis certifié"}
                   </button>
                 </form>
               ) : (
                 <div className="p-5 rounded-2xl bg-amber-50/60 border border-amber-200/80 flex items-start gap-3 text-amber-950 text-xs shadow-sm">
                   <ShieldCheck size={22} className="text-amber-600 flex-shrink-0 mt-0.5" />
                   <div>
-                    <h5 className="font-bold text-sm text-amber-950 mb-1">â­ Avis 100% Certifiés par Vendam</h5>
+                    <h5 className="font-bold text-sm text-amber-950 mb-1">⭐ Avis 100% Certifiés par Vendam</h5>
                     <p className="leading-relaxed text-amber-900/90">
                       Conformément à notre charte de protection anti-fraude, <strong>seuls les acheteurs ayant une commande livrée et validée</strong> pour cet article peuvent laisser un commentaire. Aucun avis factice de complaisance n&apos;est toléré.
                     </p>
@@ -433,11 +433,11 @@ export default function ProductDetailPage() {
                             {av.utilisateurs?.nom_complet || "Client Vendam"}
                           </span>
                           <span className="text-[10px] bg-green-100 text-green-700 border border-green-200/80 px-2 py-0.5 rounded-md font-extrabold inline-flex items-center gap-1 shadow-xs">
-                            âœ“ Achat Vérifié
+                            ✓ Achat Vérifié
                           </span>
                         </div>
                         <div className="flex items-center text-amber-500 text-xs font-bold">
-                          {"â˜…".repeat(av.note)}
+                          {"★".repeat(av.note)}
                         </div>
                       </div>
                       <p className="text-xs text-gray-600 leading-relaxed">{av.commentaire}</p>

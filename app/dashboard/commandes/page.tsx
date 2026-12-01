@@ -169,7 +169,7 @@ export default function DashboardCommandesPage() {
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-gray-400">Total Commandes</span>
             <div className="text-3xl font-extrabold text-[#1A1730] mt-2" style={{ fontFamily: "var(--font-syne)" }}>{commandes.length}</div>
-            <span className="text-xs text-green-600 font-semibold mt-1 inline-block">âœ“ Flux transactionnel</span>
+            <span className="text-xs text-green-600 font-semibold mt-1 inline-block">✓ Flux transactionnel</span>
           </div>
           <div className="w-14 h-14 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center font-bold text-xl shadow-inner flex-shrink-0">
             <ShoppingBag size={28} />
@@ -182,7 +182,7 @@ export default function DashboardCommandesPage() {
             <div className="text-3xl font-extrabold text-[#1A1730] mt-2" style={{ fontFamily: "var(--font-syne)" }}>
               {commandes.filter(c => c.statut === "en_attente" || c.statut === "confirmee" || c.statut === "en_preparation").length}
             </div>
-            <span className="text-xs text-orange-500 font-semibold mt-1 inline-block">â³ Action requise</span>
+            <span className="text-xs text-orange-500 font-semibold mt-1 inline-block">⏳ Action requise</span>
           </div>
           <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-xl shadow-inner flex-shrink-0">
             <Clock size={28} />
@@ -195,10 +195,10 @@ export default function DashboardCommandesPage() {
             <div className="text-3xl font-extrabold text-[#1A1730] mt-2" style={{ fontFamily: "var(--font-syne)" }}>
               {formatPrix(commandes.reduce((acc, c) => acc + c.montant_total, 0))}
             </div>
-            <span className="text-xs text-blue-600 font-semibold mt-1 inline-block">ðŸ’³ Total transactions</span>
+            <span className="text-xs text-blue-600 font-semibold mt-1 inline-block">💳 Total transactions</span>
           </div>
           <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xl shadow-inner flex-shrink-0">
-            ðŸ’µ
+            💵
           </div>
         </div>
       </div>
@@ -246,7 +246,7 @@ export default function DashboardCommandesPage() {
                   href="/dashboard/boutique" 
                   className="btn btn-primary px-8 py-4 rounded-2xl font-bold shadow-lg inline-flex items-center gap-2 active:scale-95 transition-all"
                 >
-                  ðŸŒ Visiter et partager mon lien de boutique
+                  🌐 Visiter et partager mon lien de boutique
                 </Link>
               </div>
             )}
@@ -323,7 +323,7 @@ export default function DashboardCommandesPage() {
                         <div className="w-12 h-12 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center text-xl">
                           {item.produits.photos[0] ? (
                             <img loading="lazy" decoding="async" src={item.produits.photos[0]} alt="" className="w-full h-full object-cover" />
-                          ) : "ðŸ“¦"}
+                          ) : "📦"}
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="text-sm font-bold text-[#1A1730] truncate">{item.produits.titre}</div>
@@ -357,7 +357,7 @@ export default function DashboardCommandesPage() {
 
                     {cmd.notes && (
                       <div className="text-xs p-2 rounded-lg bg-white border border-orange-100 text-orange-900 leading-relaxed">
-                        ðŸ“ <strong>Notes :</strong> {cmd.notes}
+                        📝 <strong>Notes :</strong> {cmd.notes}
                       </div>
                     )}
                   </div>

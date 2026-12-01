@@ -340,7 +340,7 @@ export default function BoutiqueManagementPage() {
                 <span className="form-label text-xs">Logo / Photo de profil</span>
                 <div className="flex items-center gap-4 mt-2">
                   <div className="w-16 h-16 rounded-xl border border-gray-200 bg-gray-50 overflow-hidden flex items-center justify-center text-2xl flex-shrink-0">
-                    {boutique.logo_url ? <img loading="lazy" decoding="async" src={boutique.logo_url} alt="" className="w-full h-full object-cover" /> : "ðŸª"}
+                    {boutique.logo_url ? <img loading="lazy" decoding="async" src={boutique.logo_url} alt="" className="w-full h-full object-cover" /> : "🏪"}
                   </div>
                   <button
                     onClick={() => logoRef.current?.click()}

@@ -363,7 +363,7 @@ export default function ProduitsPage() {
             <div className="text-3xl font-extrabold text-[#1A1730] mt-2" style={{ fontFamily: "var(--font-syne)" }}>{produits.length}</div>
             {isPremium && (
               <span className="text-xs text-amber-700 font-bold mt-1 inline-flex items-center gap-1">
-                â­ Sceau Certifié Or actif sur vos fiches
+                ⭐ Sceau Certifié Or actif sur vos fiches
               </span>
             )}
           </div>
@@ -381,7 +381,7 @@ export default function ProduitsPage() {
             <span className="text-xs text-gray-400 font-medium mt-1 inline-block">Valeur marchande brute</span>
           </div>
           <div className="w-14 h-14 rounded-2xl bg-green-50 text-green-600 flex items-center justify-center font-bold text-xl shadow-inner flex-shrink-0">
-            ðŸ’°
+            💰
           </div>
         </div>
 
@@ -391,10 +391,10 @@ export default function ProduitsPage() {
             <div className="text-3xl font-extrabold text-[#1A1730] mt-2" style={{ fontFamily: "var(--font-syne)" }}>
               {produits.filter(p => p.prix_promo !== null).length}
             </div>
-            <span className="text-xs text-orange-500 font-semibold mt-1 inline-block">ðŸ”¥ Attire +40% de conversion</span>
+            <span className="text-xs text-orange-500 font-semibold mt-1 inline-block">🔥 Attire +40% de conversion</span>
           </div>
           <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-xl shadow-inner flex-shrink-0">
-            â­
+            ⭐
           </div>
         </div>
       </div>
@@ -428,7 +428,7 @@ export default function ProduitsPage() {
 
             <div className="space-y-3">
               <span className="badge bg-orange-100 text-[#E8541A] border border-orange-200 font-extrabold uppercase tracking-wider px-4 py-1.5 text-xs inline-block shadow-sm">
-                ðŸš€ INTÉGRATION MARCHAND VENDAM
+                🚀 INTÉGRATION MARCHAND VENDAM
               </span>
               <h2 style={{ fontFamily: "var(--font-syne)" }} className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">
                 Votre vitrine professionnelle est prête pour le lancement
@@ -440,15 +440,15 @@ export default function ProduitsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-white/10 text-left">
               <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-                <div className="text-orange-400 font-bold text-lg mb-1 flex items-center gap-2"><span>ðŸ“¸</span> Photos HD</div>
+                <div className="text-orange-400 font-bold text-lg mb-1 flex items-center gap-2"><span>📸</span> Photos HD</div>
                 <p className="text-sm text-white/60 leading-relaxed">Présentation visuelle valorisante en haute définition sur chaque appareil client.</p>
               </div>
               <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-                <div className="text-amber-400 font-bold text-lg mb-1 flex items-center gap-2"><span>âš¡</span> IA Marketing</div>
+                <div className="text-amber-400 font-bold text-lg mb-1 flex items-center gap-2"><span>⚡</span> IA Marketing</div>
                 <p className="text-sm text-white/60 leading-relaxed">Génération automatique d'arguments de vente persuasifs par intelligence artificielle.</p>
               </div>
               <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-                <div className="text-green-400 font-bold text-lg mb-1 flex items-center gap-2"><span>ðŸ’³</span> Encaissement Direct</div>
+                <div className="text-green-400 font-bold text-lg mb-1 flex items-center gap-2"><span>💳</span> Encaissement Direct</div>
                 <p className="text-sm text-white/60 leading-relaxed">Paiement instantané par Mobile Money (Orange, Moov, Coris Bank) & WhatsApp.</p>
               </div>
             </div>

@@ -215,7 +215,7 @@ export default function PublicBoutiquePage() {
           <div className="w-24 h-24 md:w-32 md:h-32 rounded-2xl border-4 border-white shadow-md bg-white overflow-hidden flex-shrink-0 flex items-center justify-center text-4xl">
             {boutique.logo_url ? (
               <img loading="lazy" decoding="async" src={boutique.logo_url} alt="" className="w-full h-full object-cover" />
-            ) : "ðŸª"}
+            ) : "🏪"}
           </div>
 
           {/* Details */}
@@ -226,7 +226,7 @@ export default function PublicBoutiquePage() {
                   {boutique.nom}
                 </h1>
                 {boutique.est_verifiee && (
-                  <span className="badge badge-green text-xs">âœ“ Boutique Vérifiée</span>
+                  <span className="badge badge-green text-xs">✓ Boutique Vérifiée</span>
                 )}
                 <span className="badge badge-orange text-xs">{getCategorieLabel(boutique.categorie)}</span>
               </div>
@@ -328,7 +328,7 @@ export default function PublicBoutiquePage() {
                       {prod.photos[0] ? (
                         <img loading="lazy" decoding="async" src={prod.photos[0]} alt={prod.titre} className="w-full h-full object-cover transition-transform hover:scale-105 duration-300" />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-3xl">ðŸ“¦</div>
+                        <div className="w-full h-full flex items-center justify-center text-3xl">📦</div>
                       )}
                       {prod.prix_promo && (
                         <span className="absolute top-2 left-2 badge badge-orange text-xs">Promo</span>
@@ -353,7 +353,7 @@ export default function PublicBoutiquePage() {
           <div>
             {galerie.length === 0 ? (
               <div className="card p-12 text-center">
-                <div className="text-4xl mb-3">ðŸ–¼ï¸</div>
+                <div className="text-4xl mb-3">🖼️</div>
                 <h3 className="text-lg font-bold text-[#1A1730] mb-1" style={{ fontFamily: "var(--font-syne)" }}>Galerie vide</h3>
                 <p className="text-gray-400 text-sm">Le commerçant n'a pas encore ajouté de photos libres de son atelier ou magasin.</p>
               </div>

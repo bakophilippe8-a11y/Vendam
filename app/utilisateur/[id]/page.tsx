@@ -133,7 +133,7 @@ export default function PublicUserProfilePage() {
                   ? "bg-orange-100 text-orange-700 border border-orange-200" 
                   : "bg-blue-100 text-blue-700 border border-blue-200"
               }`}>
-                {userData.role === "commercant" ? "ðŸª Commerçant" : "ðŸ›’ Client Acheteur"}
+                {userData.role === "commercant" ? "🏪 Commerçant" : "🛒 Client Acheteur"}
               </span>
               <span className="text-xs px-3 py-1 rounded-full bg-green-50 text-green-700 border border-green-200 font-semibold inline-flex items-center gap-1">
                 <CheckCircle2 size={12} /> Vérifié
@@ -157,7 +157,7 @@ export default function PublicUserProfilePage() {
               <div className="mt-8 p-4 rounded-2xl bg-orange-50/60 border border-orange-200 flex items-center justify-between gap-4 text-left">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-xl bg-white border border-orange-200 flex items-center justify-center text-xl overflow-hidden flex-shrink-0">
-                    {boutique.logo_url ? <img loading="lazy" decoding="async" src={boutique.logo_url} alt="" className="w-full h-full object-cover" /> : "ðŸª"}
+                    {boutique.logo_url ? <img loading="lazy" decoding="async" src={boutique.logo_url} alt="" className="w-full h-full object-cover" /> : "🏪"}
                   </div>
                   <div>
                     <h3 className="font-bold text-sm text-[#1A1730]">{boutique.nom}</h3>

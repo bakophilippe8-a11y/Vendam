@@ -273,7 +273,7 @@ function StepBack({ onBack, label = "Retour" }: { onBack: () => void; label?: st
         }}
         className="inline-flex items-center gap-2 rounded-2xl font-extrabold text-sm hover:scale-105 transition-all cursor-pointer shadow-sm active:scale-95 border-none"
       >
-        <span className="text-base font-black">â†</span> {label}
+        <span className="text-base font-black">←</span> {label}
       </button>
     </div>
   );
@@ -489,7 +489,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
       return "Limite d'inscriptions par heure atteinte. Veuillez réessayer dans quelques minutes.";
     }
     if (str === "{}" || !str.trim()) return "Erreur technique. Vérifiez que l'inscription par email est active dans Supabase.";
-    if (str.includes("Email signups are disabled") || str.includes("disabled")) return "âš ï¸ Les inscriptions par Email sont désactivées dans Supabase. Activez-les dans Authentication > Providers > Email.";
+    if (str.includes("Email signups are disabled") || str.includes("disabled")) return "⚠️ Les inscriptions par Email sont désactivées dans Supabase. Activez-les dans Authentication > Providers > Email.";
     if (str.includes("User already registered") || str.includes("already exists")) return "Cette adresse email est déjà associée à un compte Vendam.";
     if (str.includes("Password should be at least") || str.includes("least 6 characters")) return "Le mot de passe doit contenir au moins 6 caractères.";
     return str;
@@ -513,7 +513,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
       const authErrMsg = typeof authErr?.message === "string" ? authErr.message.toLowerCase() : "";
       const errStr = JSON.stringify(authErr || {}) + " " + authErrMsg;
       if (errStr.includes("rate_limit") || errStr.includes("429")) {
-        setError("âš ï¸ Quota d'inscriptions par heure atteint. Veuillez réessayer plus tard.");
+        setError("⚠️ Quota d'inscriptions par heure atteint. Veuillez réessayer plus tard.");
         setLoading(false); return;
       }
       const { data: loginData, error: loginErr } = await supabase.auth.signInWithPassword({ email: form.email, password: form.password });
@@ -607,7 +607,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
       <div>{error}</div>
       {error.includes("déjà") && (
         <button onClick={onSwitchToLogin} className="mt-2 text-orange-600 font-extrabold hover:underline text-sm bg-transparent border-none p-0 cursor-pointer">
-          ðŸ‘‰ Se connecter avec ce compte
+          👉 Se connecter avec ce compte
         </button>
       )}
     </div>
@@ -628,8 +628,8 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
       <div style={{ marginTop: "32px" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
           {[
-            { value: "client", label: "Acheteur", desc: "Parcourez et achetez des produits", emoji: "ðŸ›’" },
-            { value: "commercant", label: "Commerçant", desc: "Ouvrez votre boutique et vendez en ligne", emoji: "ðŸª" },
+            { value: "client", label: "Acheteur", desc: "Parcourez et achetez des produits", emoji: "🛒" },
+            { value: "commercant", label: "Commerçant", desc: "Ouvrez votre boutique et vendez en ligne", emoji: "🏪" },
           ].map((opt) => (
             <button
               key={opt.value}
@@ -695,8 +695,8 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
       />
       <div className="space-y-8 md:space-y-10 mt-8 md:mt-10">
         {[
-          { value: "solo", label: "Entrepreneur individuel", desc: "Artisan, vendeur solo, indépendant", emoji: "ðŸ‘¤" },
-          { value: "entreprise", label: "Entreprise / Société", desc: "Société enregistrée, PME, SARL...", emoji: "ðŸ¢" },
+          { value: "solo", label: "Entrepreneur individuel", desc: "Artisan, vendeur solo, indépendant", emoji: "👤" },
+          { value: "entreprise", label: "Entreprise / Société", desc: "Société enregistrée, PME, SARL...", emoji: "🏢" },
         ].map((opt) => (
           <button
             key={opt.value}
@@ -863,7 +863,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
                 <Camera className="w-6 h-6 text-[#E8541A] mb-1.5 group-hover:scale-110 transition-transform" />
               )}
               <span className="text-xs font-extrabold text-[#E8541A]">Prendre une photo</span>
-              <span className="text-[10px] font-semibold text-orange-600 mt-0.5">ðŸ“¸ Appareil Photo</span>
+              <span className="text-[10px] font-semibold text-orange-600 mt-0.5">📸 Appareil Photo</span>
             </button>
 
             {/* Fallback natif caché */}
@@ -973,7 +973,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
                   <span>Document Authentifié ({docAnalysis.score}%)</span>
                 </div>
                 <span className="px-2.5 py-0.5 rounded-full bg-green-200 text-green-800 font-extrabold text-[11px]">
-                  âœ“ Conforme
+                  ✓ Conforme
                 </span>
               </div>
 
@@ -1045,7 +1045,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
             {/* Guide de cadrage de la carte */}
             <div className="absolute inset-5 border-2 border-dashed border-[#E8541A] rounded-2xl pointer-events-none flex flex-col justify-between p-3">
               <span className="text-[11px] font-bold text-white bg-[#E8541A] px-2.5 py-1 rounded-lg self-start shadow-sm">
-                ðŸ“· Placez la pièce d'identité dans ce cadre
+                📷 Placez la pièce d'identité dans ce cadre
               </span>
             </div>
           </div>
