@@ -92,7 +92,7 @@ export default function ProductDetailPage() {
       setSelectedPhoto(mappedProduct.photos[0]);
     }
 
-    // VÃ©rification de l'Ã©ligibilitÃ© "Achat VÃ©rifiÃ© & LivrÃ©" de l'utilisateur connectÃ©
+    // Vérification de l'éligibilité "Achat Vérifié & Livré" de l'utilisateur connecté
     const { data: { user } } = await supabase.auth.getUser();
     if (user) {
       const { data: cmdItems } = await supabase
@@ -106,7 +106,7 @@ export default function ProductDetailPage() {
       }
     }
 
-    // Chargement des avis certifiÃ©s de ce produit
+    // Chargement des avis certifiés de ce produit
     const { data: avisData } = await supabase
       .from("avis")
       .select("id, note, commentaire, created_at, utilisateurs(nom_complet)")
@@ -133,7 +133,7 @@ export default function ProductDetailPage() {
     });
 
     if (!error) {
-      setReviewMsg("âœ“ Votre avis certifiÃ© a Ã©tÃ© publiÃ© avec succÃ¨s !");
+      setReviewMsg("âœ“ Votre avis certifié a été publié avec succès !");
       setComment("");
       // Refresh list
       const { data: avisData } = await supabase
@@ -143,7 +143,7 @@ export default function ProductDetailPage() {
         .order("created_at", { ascending: false });
       if (avisData) setReviews(avisData);
     } else {
-      setReviewMsg("Impossible de publier votre avis. VÃ©rifiez votre connexion.");
+      setReviewMsg("Impossible de publier votre avis. Vérifiez votre connexion.");
     }
     setSubmittingReview(false);
   };
@@ -199,8 +199,8 @@ export default function ProductDetailPage() {
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#FFFBF8] p-4 text-center">
         <AlertCircle size={64} className="text-red-300 mb-4" />
         <h1 className="text-2xl font-bold text-[#1A1730] mb-2" style={{ fontFamily: "var(--font-syne)" }}>Produit introuvable</h1>
-        <p className="text-gray-400 max-w-sm mb-6">Ce produit n'est plus en vente ou a Ã©tÃ© supprimÃ© par le vendeur.</p>
-        <Link href={`/boutique/${slug}`} className="btn btn-primary no-underline">Retourner Ã  la boutique</Link>
+        <p className="text-gray-400 max-w-sm mb-6">Ce produit n'est plus en vente ou a été supprimé par le vendeur.</p>
+        <Link href={`/boutique/${slug}`} className="btn btn-primary no-underline">Retourner à la boutique</Link>
       </div>
     );
   }
@@ -284,7 +284,7 @@ export default function ProductDetailPage() {
               {/* Quantity */}
               {product.stock > 0 && (
                 <div className="flex items-center gap-4">
-                  <span className="text-sm font-semibold text-gray-500">QuantitÃ© :</span>
+                  <span className="text-sm font-semibold text-gray-500">Quantité :</span>
                   <div className="flex border border-gray-200 rounded-xl overflow-hidden">
                     <button
                       onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -307,7 +307,7 @@ export default function ProductDetailPage() {
                     className="btn btn-primary flex-1 justify-center py-3.5 relative overflow-hidden"
                   >
                     <ShoppingCart size={18} />
-                    {addedToCart ? "AjoutÃ© avec succÃ¨s !" : "Ajouter au Panier"}
+                    {addedToCart ? "Ajouté avec succès !" : "Ajouter au Panier"}
                   </button>
                 ) : (
                   <button disabled className="btn btn-ghost flex-1 justify-center py-3.5" style={{ cursor: "not-allowed" }}>
@@ -316,7 +316,7 @@ export default function ProductDetailPage() {
                 )}
 
                 <a
-                  href={`https://wa.me/226?text=${encodeURIComponent(`Bonjour, je suis intÃ©ressÃ© par votre produit "${product.titre}" en vente sur Vendam.`)}`}
+                  href={`https://wa.me/226?text=${encodeURIComponent(`Bonjour, je suis intéressé par votre produit "${product.titre}" en vente sur Vendam.`)}`}
                   target="_blank"
                   className="btn btn-secondary flex-shrink-0 justify-center py-3.5 text-orange-600 no-underline"
                 >
@@ -345,24 +345,24 @@ export default function ProductDetailPage() {
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-[#1A1730] mb-0.5" style={{ fontFamily: "var(--font-syne)" }}>
-                    Lieu de retrait / expÃ©dition
+                    Lieu de retrait / expédition
                   </h4>
                   <p className="text-gray-400 text-xs leading-relaxed">
-                    Ce produit est vendu et expÃ©diÃ© depuis : {product.boutiques.adresse}
+                    Ce produit est vendu et expédié depuis : {product.boutiques.adresse}
                   </p>
                 </div>
               </div>
             )}
 
-            {/* Avis & RÃ©putation de confiance */}
+            {/* Avis & Réputation de confiance */}
             <div className="card p-8 bg-white border border-gray-100 shadow-md rounded-3xl space-y-6">
               <div className="flex items-center justify-between border-b border-gray-100 pb-4">
                 <div>
                   <h3 className="text-xl font-extrabold text-[#1A1730] flex items-center gap-2" style={{ fontFamily: "var(--font-syne)" }}>
-                    <span>Avis Clients CertifiÃ©s</span>
+                    <span>Avis Clients Certifiés</span>
                     <span className="text-sm px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-600 font-black">{reviews.length}</span>
                   </h3>
-                  <p className="text-xs text-gray-400 mt-1">L&apos;authenticitÃ© des avis est rigoureusement contrÃ´lÃ©e par Vendam.</p>
+                  <p className="text-xs text-gray-400 mt-1">L&apos;authenticité des avis est rigoureusement contrôlée par Vendam.</p>
                 </div>
                 <div className="flex items-center gap-1 text-amber-500 font-black text-lg">
                   <Star fill="currentColor" size={20} />
@@ -374,11 +374,11 @@ export default function ProductDetailPage() {
                 </div>
               </div>
 
-              {/* Formulaire ou encart Achat VÃ©rifiÃ© obligatoire */}
+              {/* Formulaire ou encart Achat Vérifié obligatoire */}
               {canReview ? (
                 <form onSubmit={handleAddReview} className="p-5 rounded-2xl bg-orange-50/50 border border-orange-100 space-y-4">
                   <h5 className="text-xs font-black uppercase tracking-wide text-orange-700 flex items-center gap-1.5">
-                    <CheckCircle2 size={15} className="text-green-600" /> Votre Achat VÃ©rifiÃ© est confirmÃ© ! Ã‰valuez cet article :
+                    <CheckCircle2 size={15} className="text-green-600" /> Votre Achat Vérifié est confirmé ! Évaluez cet article :
                   </h5>
                   <div className="flex items-center gap-3">
                     <span className="text-xs font-bold text-gray-600">Votre note :</span>
@@ -398,23 +398,23 @@ export default function ProductDetailPage() {
                   <textarea
                     required
                     rows={2}
-                    placeholder="Partagez votre expÃ©rience avec la communautÃ© (qualitÃ© du tissu, conformitÃ© de la livraison...)"
+                    placeholder="Partagez votre expérience avec la communauté (qualité du tissu, conformité de la livraison...)"
                     value={comment}
                     onChange={e => setComment(e.target.value)}
                     className="form-input text-xs rounded-xl w-full"
                   ></textarea>
                   {reviewMsg && <p className="text-xs font-bold text-green-600">{reviewMsg}</p>}
                   <button type="submit" disabled={submittingReview} className="btn btn-primary btn-sm px-6 rounded-xl text-xs font-extrabold shadow-md">
-                    {submittingReview ? "Publication..." : "âœ“ Publier mon avis certifiÃ©"}
+                    {submittingReview ? "Publication..." : "âœ“ Publier mon avis certifié"}
                   </button>
                 </form>
               ) : (
                 <div className="p-5 rounded-2xl bg-amber-50/60 border border-amber-200/80 flex items-start gap-3 text-amber-950 text-xs shadow-sm">
                   <ShieldCheck size={22} className="text-amber-600 flex-shrink-0 mt-0.5" />
                   <div>
-                    <h5 className="font-bold text-sm text-amber-950 mb-1">â­ Avis 100% CertifiÃ©s par Vendam</h5>
+                    <h5 className="font-bold text-sm text-amber-950 mb-1">â­ Avis 100% Certifiés par Vendam</h5>
                     <p className="leading-relaxed text-amber-900/90">
-                      ConformÃ©ment Ã  notre charte de protection anti-fraude, <strong>seuls les acheteurs ayant une commande livrÃ©e et validÃ©e</strong> pour cet article peuvent laisser un commentaire. Aucun avis factice de complaisance n&apos;est tolÃ©rÃ©.
+                      Conformément à notre charte de protection anti-fraude, <strong>seuls les acheteurs ayant une commande livrée et validée</strong> pour cet article peuvent laisser un commentaire. Aucun avis factice de complaisance n&apos;est toléré.
                     </p>
                   </div>
                 </div>
@@ -423,7 +423,7 @@ export default function ProductDetailPage() {
               {/* Liste des avis */}
               <div className="divide-y divide-gray-100 space-y-4 pt-2">
                 {reviews.length === 0 ? (
-                  <p className="text-xs text-gray-400 italic text-center py-4">Aucun avis publiÃ© sur cet article pour le moment.</p>
+                  <p className="text-xs text-gray-400 italic text-center py-4">Aucun avis publié sur cet article pour le moment.</p>
                 ) : (
                   reviews.map(av => (
                     <div key={av.id} className="pt-4 first:pt-0 space-y-2">
@@ -433,7 +433,7 @@ export default function ProductDetailPage() {
                             {av.utilisateurs?.nom_complet || "Client Vendam"}
                           </span>
                           <span className="text-[10px] bg-green-100 text-green-700 border border-green-200/80 px-2 py-0.5 rounded-md font-extrabold inline-flex items-center gap-1 shadow-xs">
-                            âœ“ Achat VÃ©rifiÃ©
+                            âœ“ Achat Vérifié
                           </span>
                         </div>
                         <div className="flex items-center text-amber-500 text-xs font-bold">
@@ -442,7 +442,7 @@ export default function ProductDetailPage() {
                       </div>
                       <p className="text-xs text-gray-600 leading-relaxed">{av.commentaire}</p>
                       <span className="text-[10px] text-gray-400 block font-medium">
-                        PostÃ© le {new Date(av.created_at).toLocaleDateString("fr-BF", { day: "numeric", month: "long", year: "numeric" })}
+                        Posté le {new Date(av.created_at).toLocaleDateString("fr-BF", { day: "numeric", month: "long", year: "numeric" })}
                       </span>
                     </div>
                   ))

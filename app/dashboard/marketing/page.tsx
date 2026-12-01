@@ -93,7 +93,7 @@ export default function MarketingPage() {
       if (data.whatsapp) setWhatsappMsg(data.whatsapp);
       if (data.social) setSocialCaption(data.social);
     } catch {
-      alert("Erreur lors de la gÃ©nÃ©ration IA.");
+      alert("Erreur lors de la génération IA.");
     } finally {
       setGenerating(false);
     }
@@ -128,7 +128,7 @@ export default function MarketingPage() {
         alert("Erreur lors de l'enregistrement de la campagne");
       }
     } catch {
-      alert("Erreur rÃ©seau");
+      alert("Erreur réseau");
     } finally {
       setLaunchingAd(false);
     }
@@ -156,7 +156,7 @@ export default function MarketingPage() {
         alert("Erreur lors de la publication");
       }
     } catch {
-      alert("Erreur rÃ©seau");
+      alert("Erreur réseau");
     } finally {
       setPublishing(false);
     }
@@ -173,7 +173,7 @@ export default function MarketingPage() {
   const GRADIENTS = [
     { name: "Orange Chaud", value: "linear-gradient(135deg, #E8541A 0%, #F5A623 100%)" },
     { name: "Violet Royal", value: "linear-gradient(135deg, #6366F1 0%, #A855F7 100%)" },
-    { name: "FoncÃ© Minimal", value: "linear-gradient(135deg, #1E293B 0%, #0F172A 100%)" },
+    { name: "Foncé Minimal", value: "linear-gradient(135deg, #1E293B 0%, #0F172A 100%)" },
   ];
 
   const FRAIS_GESTION = Number(budget) * (isPremium ? 0.05 : 0.15);
@@ -194,10 +194,10 @@ export default function MarketingPage() {
           )}
         </div>
         <h1 style={{ fontFamily: "var(--font-syne)" }} className="text-3xl md:text-4xl font-black text-[#1A1730] tracking-tight">
-          Marketing & PublicitÃ©s IA
+          Marketing & Publicités IA
         </h1>
         <p className="text-gray-500 text-base md:text-lg mt-1.5">
-          Boostez vos ventes avec nos outils de gÃ©nÃ©ration d'affiches IA Google Gemini et de diffusion sur rÃ©seaux sociaux
+          Boostez vos ventes avec nos outils de génération d'affiches IA Google Gemini et de diffusion sur réseaux sociaux
         </p>
       </div>
 
@@ -210,10 +210,10 @@ export default function MarketingPage() {
             </div>
             <div>
               <div className="text-amber-400 font-extrabold text-xs tracking-wider uppercase flex items-center gap-1 mb-1">
-                <Sparkles size={13} /> Moteur Google Gemini VIP DÃ©verrouillÃ©
+                <Sparkles size={13} /> Moteur Google Gemini VIP Déverrouillé
               </div>
               <div className="text-white font-bold text-base md:text-lg" style={{ fontFamily: "var(--font-syne)" }}>
-                GÃ©nÃ©ration illimitÃ©e â€¢ Frais publicitaires VIP rÃ©duits Ã  5%
+                Génération illimitée • Frais publicitaires VIP réduits à 5%
               </div>
             </div>
           </div>
@@ -227,7 +227,7 @@ export default function MarketingPage() {
             </div>
             <div>
               <div className="text-orange-600 font-extrabold text-xs uppercase tracking-wider mb-0.5">Plan Standard (Mode restreint)</div>
-              <div className="text-gray-900 font-bold text-base" style={{ fontFamily: "var(--font-syne)" }}>Passez Ã  Vendam Premium pour dÃ©bloquer la suite complÃ¨te IA Google Gemini et rÃ©duire vos frais !</div>
+              <div className="text-gray-900 font-bold text-base" style={{ fontFamily: "var(--font-syne)" }}>Passez à Vendam Premium pour débloquer la suite complète IA Google Gemini et réduire vos frais !</div>
             </div>
           </div>
           <a href="/dashboard/premium" className="btn bg-gradient-to-r from-amber-500 to-orange-500 text-white font-extrabold px-6 py-3.5 rounded-2xl no-underline text-xs flex items-center gap-1.5 flex-shrink-0 shadow-md hover:scale-105 transition-all">
@@ -282,9 +282,9 @@ export default function MarketingPage() {
                     className="btn btn-primary w-full justify-center"
                   >
                     {generating ? (
-                      <><Loader2 size={16} className="animate-spin" /> GÃ©nÃ©ration IA...</>
+                      <><Loader2 size={16} className="animate-spin" /> Génération IA...</>
                     ) : (
-                      <><Sparkles size={16} /> GÃ©nÃ©rer Affiche & Textes avec Gemini</>
+                      <><Sparkles size={16} /> Générer Affiche & Textes avec Gemini</>
                     )}
                   </button>
 
@@ -323,7 +323,7 @@ export default function MarketingPage() {
                           </div>
                         </div>
                       </div>
-                      <button className="btn btn-ghost w-full justify-center text-sm"><Download size={14} /> TÃ©lÃ©charger l'affiche</button>
+                      <button className="btn btn-ghost w-full justify-center text-sm"><Download size={14} /> Télécharger l'affiche</button>
                     </div>
                   )}
 
@@ -358,25 +358,25 @@ export default function MarketingPage() {
                     disabled={publishing}
                     className="btn btn-dark w-full justify-center"
                   >
-                    {publishing ? <><Loader2 size={16} className="animate-spin" /> Publication...</> : "Publier automatiquement sur mes rÃ©seaux"}
+                    {publishing ? <><Loader2 size={16} className="animate-spin" /> Publication...</> : "Publier automatiquement sur mes réseaux"}
                   </button>
 
                   {publishSuccess && (
                     <div className="bg-green-50 text-green-700 p-3 rounded-lg text-sm flex items-center justify-center gap-2 font-medium">
                       <CheckCircle2 size={16} />
-                      Publication enregistrÃ©e avec succÃ¨s !
+                      Publication enregistrée avec succès !
                     </div>
                   )}
                 </div>
               </div>
             </div>
 
-            {/* COLONNE 2 : SPONSORISÃ‰ */}
+            {/* COLONNE 2 : SPONSORISÉ */}
             <div className="space-y-6">
               <div className="card p-6 bg-white shadow-sm border-t-4 border-t-blue-500">
                 <div className="flex items-center justify-between mb-6">
                   <h2 className="text-lg font-bold text-[#1A1730] flex items-center gap-2" style={{ fontFamily: "var(--font-syne)" }}>
-                    <TrendingUp size={20} className="text-blue-500" /> PublicitÃ© SponsorisÃ©e
+                    <TrendingUp size={20} className="text-blue-500" /> Publicité Sponsorisée
                   </h2>
                   <span className="badge badge-blue bg-blue-50 text-blue-700 border border-blue-200">Mode Test</span>
                 </div>
@@ -384,12 +384,12 @@ export default function MarketingPage() {
                 <div className="bg-blue-50/50 border border-blue-100 p-3 rounded-xl mb-6">
                   <p className="text-xs text-blue-600 font-semibold flex gap-2">
                     <AlertCircle size={14} className="flex-shrink-0 mt-0.5" />
-                    Mode simulation actif. Tant que votre API Meta n'est pas branchÃ©e (Phase 8), les campagnes sont enregistrÃ©es en brouillon et aucun dÃ©bit rÃ©el ne sera effectuÃ©.
+                    Mode simulation actif. Tant que votre API Meta n'est pas branchée (Phase 8), les campagnes sont enregistrées en brouillon et aucun débit réel ne sera effectué.
                   </p>
                 </div>
 
                 <p className="text-sm text-gray-500 mb-6">
-                  Boostez la visibilitÃ© de <strong>{selectedProduct?.titre}</strong> en lanÃ§ant une campagne test sponsorisÃ©e.
+                  Boostez la visibilité de <strong>{selectedProduct?.titre}</strong> en lançant une campagne test sponsorisée.
                 </p>
 
                 <form onSubmit={handleLaunchAd} className="space-y-5">
@@ -431,7 +431,7 @@ export default function MarketingPage() {
                       <span className="font-medium">{formatPrix(FRAIS_GESTION || 0)}</span>
                     </div>
                     <div className="border-t border-gray-200 pt-3 mt-3 flex justify-between font-bold text-lg">
-                      <span>Total Ã  payer</span>
+                      <span>Total à payer</span>
                       <span className="text-[#1A1730]">{formatPrix(TOTAL_AD || 0)}</span>
                     </div>
                   </div>
@@ -442,13 +442,13 @@ export default function MarketingPage() {
                     className="btn btn-primary w-full justify-center text-base py-3"
                     style={{ background: "linear-gradient(135deg, #2563EB, #4F46E5)", border: "none" }}
                   >
-                    {launchingAd ? <><Loader2 size={18} className="animate-spin mr-2" /> PrÃ©paration...</> : "Lancer la campagne publicitaire"}
+                    {launchingAd ? <><Loader2 size={18} className="animate-spin mr-2" /> Préparation...</> : "Lancer la campagne publicitaire"}
                   </button>
 
                   {adSuccess && (
                     <div className="bg-green-50 text-green-700 p-3 rounded-lg text-sm flex items-center justify-center gap-2 font-medium">
                       <CheckCircle2 size={16} />
-                      Test de campagne soumis en brouillon avec succÃ¨s !
+                      Test de campagne soumis en brouillon avec succès !
                     </div>
                   )}
                 </form>

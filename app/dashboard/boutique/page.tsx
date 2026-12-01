@@ -116,7 +116,7 @@ export default function BoutiqueManagementPage() {
       await supabase.from("boutiques").update({ banniere_url: publicUrl }).eq("id", boutique.id);
       setBoutique((p) => p ? { ...p, banniere_url: publicUrl } : null);
     } else if (folder === "galerie") {
-      const legende = prompt("Entrez une lÃ©gende optionnelle pour cette photo :");
+      const legende = prompt("Entrez une légende optionnelle pour cette photo :");
       const { data: newPhoto } = await supabase
         .from("galerie_boutique")
         .insert({ boutique_id: boutique.id, url_photo: publicUrl, legende })
@@ -209,7 +209,7 @@ export default function BoutiqueManagementPage() {
 
         {success && (
           <div className="alert alert-success mb-6">
-            <CheckCircle size={18} /> Boutique mise Ã  jour avec succÃ¨s !
+            <CheckCircle size={18} /> Boutique mise à jour avec succès !
           </div>
         )}
 
@@ -219,7 +219,7 @@ export default function BoutiqueManagementPage() {
           </div>
         )}
 
-        {/* Formulaire d'Ã©dition â€” accordÃ©on, masquÃ© par dÃ©faut */}
+        {/* Formulaire d'édition — accordéon, masqué par défaut */}
         {showEditForm && (
         <div className="grid lg:grid-cols-3 gap-8 items-start">
 
@@ -239,7 +239,7 @@ export default function BoutiqueManagementPage() {
               </div>
 
               <div className="form-group mb-0">
-                <label className="form-label">CatÃ©gorie d'activitÃ© *</label>
+                <label className="form-label">Catégorie d'activité *</label>
                 <select
                   className="form-input form-select"
                   value={categorie}
@@ -253,11 +253,11 @@ export default function BoutiqueManagementPage() {
               </div>
 
               <div className="form-group mb-0">
-                <label className="form-label">Description / PrÃ©sentation</label>
+                <label className="form-label">Description / Présentation</label>
                 <textarea
                   className="form-input form-textarea"
                   style={{ minHeight: 120 }}
-                  placeholder="DÃ©crivez votre boutique, vos valeurs, vos horaires..."
+                  placeholder="Décrivez votre boutique, vos valeurs, vos horaires..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                 />
@@ -268,18 +268,18 @@ export default function BoutiqueManagementPage() {
                 <input
                   type="text"
                   className="form-input"
-                  placeholder="Ex: Rue 15.42, Ã  cÃ´tÃ© du grand marchÃ©, Ouagadougou"
+                  placeholder="Ex: Rue 15.42, à côté du grand marché, Ouagadougou"
                   value={adresse}
                   onChange={(e) => setAdresse(e.target.value)}
                 />
               </div>
 
               <div className="form-group mb-0">
-                <label className="form-label">Zones & DÃ©lais de livraison</label>
+                <label className="form-label">Zones & Délais de livraison</label>
                 <input
                   type="text"
                   className="form-input"
-                  placeholder="Ex: Ouagadougou sous 24h (1500 FCFA), ExpÃ©ditions en province..."
+                  placeholder="Ex: Ouagadougou sous 24h (1500 FCFA), Expéditions en province..."
                   value={zoneLivraison}
                   onChange={(e) => setZoneLivraison(e.target.value)}
                 />
@@ -307,7 +307,7 @@ export default function BoutiqueManagementPage() {
 
               {/* Banner */}
               <div>
-                <span className="form-label text-xs">BanniÃ¨re (format large)</span>
+                <span className="form-label text-xs">Bannière (format large)</span>
                 <div
                   className="h-28 rounded-xl bg-gray-100 relative overflow-hidden mt-1.5 flex items-center justify-center border border-gray-200"
                   style={{
@@ -320,7 +320,7 @@ export default function BoutiqueManagementPage() {
                     className="btn btn-dark btn-sm gap-1 bg-black/50 border-0 hover:bg-black/70 absolute inset-0 w-full h-full flex flex-col justify-center items-center rounded-xl"
                   >
                     {uploadingBanner ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
-                    <span className="text-[11px] font-bold">Uploader une banniÃ¨re</span>
+                    <span className="text-[11px] font-bold">Uploader une bannière</span>
                   </button>
                   <input
                     ref={bannerRef}
@@ -393,7 +393,7 @@ export default function BoutiqueManagementPage() {
                 <div className="p-6 text-center border-2 border-dashed border-gray-100 rounded-xl">
                   <ImageIcon size={28} className="text-gray-300 mx-auto mb-2" />
                   <p className="text-gray-400 text-xs leading-relaxed">
-                    Ajoutez des photos de votre magasin, atelier, restaurant ou Ã©quipe pour rassurer vos clients.
+                    Ajoutez des photos de votre magasin, atelier, restaurant ou équipe pour rassurer vos clients.
                   </p>
                 </div>
               ) : (
@@ -405,7 +405,7 @@ export default function BoutiqueManagementPage() {
                         onClick={() => deletePhoto(photo.id)}
                         className="absolute top-1 right-1 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-white text-xs opacity-0 group-hover:opacity-100 transition-opacity shadow-md"
                       >
-                        Ã—
+                        ×
                       </button>
                     </div>
                   ))}

@@ -36,7 +36,7 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   
-  // Ã‰tats d'interactions
+  // États d'interactions
   const [userId, setUserId] = useState<string | null>(null);
   const [likesCount, setLikesCount] = useState(0);
   const [isLiked, setIsLiked] = useState(false);
@@ -45,7 +45,7 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
   const [commentsCount, setCommentsCount] = useState(0);
   const [isSubscribed, setIsSubscribed] = useState(false);
   
-  // Ã‰tats du panneau de commentaires
+  // États du panneau de commentaires
   const [showComments, setShowComments] = useState(false);
   const [comments, setComments] = useState<any[]>([]);
   const [newComment, setNewComment] = useState("");
@@ -203,8 +203,8 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `VidÃ©o de ${video.boutiques.nom}`,
-          text: video.legende || "DÃ©couvrez ce produit sur Vendam !",
+          title: `Vidéo de ${video.boutiques.nom}`,
+          text: video.legende || "Découvrez ce produit sur Vendam !",
           url: url,
         });
       } catch (err) {
@@ -213,7 +213,7 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
     } else {
       // Fallback
       navigator.clipboard.writeText(url);
-      alert("Lien copiÃ© dans le presse-papier !");
+      alert("Lien copié dans le presse-papier !");
     }
   };
 
@@ -283,11 +283,11 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
               isSubscribed ? "bg-white/20 text-white border border-white/40" : "bg-orange-500 text-white"
             }`}
           >
-            {isSubscribed ? "AbonnÃ©" : "S'abonner"}
+            {isSubscribed ? "Abonné" : "S'abonner"}
           </button>
         </div>
 
-        {/* LÃ©gende */}
+        {/* Légende */}
         {video.legende && (
           <p className="text-white text-sm drop-shadow-md line-clamp-3">
             {video.legende}
@@ -387,7 +387,7 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
           {loadingComments ? (
             <div className="text-center text-gray-500 text-sm py-4">Chargement des commentaires...</div>
           ) : comments.length === 0 ? (
-            <div className="text-center text-gray-500 text-sm py-8">Soyez le premier Ã  commenter !</div>
+            <div className="text-center text-gray-500 text-sm py-8">Soyez le premier à commenter !</div>
           ) : (
             comments.map((comment) => (
               <div key={comment.id} className="flex gap-3">

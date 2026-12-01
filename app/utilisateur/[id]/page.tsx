@@ -40,7 +40,7 @@ export default function PublicUserProfilePage() {
       if (user) {
         setUserData(user);
 
-        // Si l'utilisateur est commerÃ§ant, charger sa boutique
+        // Si l'utilisateur est commerçant, charger sa boutique
         if (user.role === "commercant") {
           const { data: com } = await supabase
             .from("commercants")
@@ -81,7 +81,7 @@ export default function PublicUserProfilePage() {
           Utilisateur introuvable
         </h1>
         <p className="text-gray-500 mb-6 max-w-sm">
-          Ce profil n'existe pas ou a Ã©tÃ© dÃ©sactivÃ©.
+          Ce profil n'existe pas ou a été désactivé.
         </p>
         <button
           onClick={() => router.back()}
@@ -95,7 +95,7 @@ export default function PublicUserProfilePage() {
 
   const memberDate = userData.created_at
     ? new Date(userData.created_at).toLocaleDateString("fr-FR", { month: "long", year: "numeric" })
-    : "RÃ©cemment";
+    : "Récemment";
 
   return (
     <div className="min-h-screen bg-[#F5F5F7] py-10 px-4">
@@ -122,7 +122,7 @@ export default function PublicUserProfilePage() {
               )}
             </div>
 
-            {/* Nom & RÃ´le */}
+            {/* Nom & Rôle */}
             <h1 style={{ fontFamily: "var(--font-syne)" }} className="text-2xl font-black text-[#1A1730] mt-4">
               {userData.nom_complet || "Utilisateur Vendam"}
             </h1>
@@ -133,14 +133,14 @@ export default function PublicUserProfilePage() {
                   ? "bg-orange-100 text-orange-700 border border-orange-200" 
                   : "bg-blue-100 text-blue-700 border border-blue-200"
               }`}>
-                {userData.role === "commercant" ? "ðŸª CommerÃ§ant" : "ðŸ›’ Client Acheteur"}
+                {userData.role === "commercant" ? "ðŸª Commerçant" : "ðŸ›’ Client Acheteur"}
               </span>
               <span className="text-xs px-3 py-1 rounded-full bg-green-50 text-green-700 border border-green-200 font-semibold inline-flex items-center gap-1">
-                <CheckCircle2 size={12} /> VÃ©rifiÃ©
+                <CheckCircle2 size={12} /> Vérifié
               </span>
             </div>
 
-            {/* DÃ©tails : Ville & Date d'inscription */}
+            {/* Détails : Ville & Date d'inscription */}
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-500 mt-6 pt-6 border-t border-gray-100">
               <div className="flex items-center gap-1.5">
                 <MapPin size={16} className="text-orange-600" />
@@ -152,7 +152,7 @@ export default function PublicUserProfilePage() {
               </div>
             </div>
 
-            {/* Si commerÃ§ant : lien vers sa boutique */}
+            {/* Si commerçant : lien vers sa boutique */}
             {boutique && (
               <div className="mt-8 p-4 rounded-2xl bg-orange-50/60 border border-orange-200 flex items-center justify-between gap-4 text-left">
                 <div className="flex items-center gap-3">

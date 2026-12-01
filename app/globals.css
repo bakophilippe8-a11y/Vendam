@@ -21,9 +21,9 @@
   --vendam-border:    rgba(255,255,255,0.12);
   --vendam-border-light: #E8E0D8;
 
-  /* Typographie : pile système (aucune requête réseau au build ni à l'affichage) */
-  --font-jakarta: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-syne: 'Outfit', 'Syne', 'Segoe UI', system-ui, sans-serif;
+  /* Typographie : police système standard, lisible et sans requête réseau. */
+  --font-jakarta: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-syne: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   --font-display: var(--font-syne);
   --font-body: var(--font-jakarta);
 

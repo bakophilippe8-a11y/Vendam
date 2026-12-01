@@ -135,12 +135,12 @@ export default function DashboardCommandesPage() {
   const STATUTS = [
     { id: "tous", label: "Toutes les commandes", color: "bg-gray-100 text-gray-700" },
     { id: "en_attente", label: "En attente", color: "bg-amber-100 text-amber-700" },
-    { id: "confirmee", label: "ConfirmÃ©es", color: "bg-blue-100 text-blue-700" },
-    { id: "en_preparation", label: "En prÃ©paration", color: "bg-orange-100 text-orange-700" },
-    { id: "expediee", label: "ExpÃ©diÃ©es (SÃ©questre)", color: "bg-indigo-100 text-indigo-700" },
-    { id: "livree", label: "LivrÃ©es & ValidÃ©es", color: "bg-green-100 text-green-700" },
+    { id: "confirmee", label: "Confirmées", color: "bg-blue-100 text-blue-700" },
+    { id: "en_preparation", label: "En préparation", color: "bg-orange-100 text-orange-700" },
+    { id: "expediee", label: "Expédiées (Séquestre)", color: "bg-indigo-100 text-indigo-700" },
+    { id: "livree", label: "Livrées & Validées", color: "bg-green-100 text-green-700" },
     { id: "litige", label: "En litige", color: "bg-red-100 text-red-700" },
-    { id: "annulee", label: "AnnulÃ©es", color: "bg-gray-100 text-gray-700" },
+    { id: "annulee", label: "Annulées", color: "bg-gray-100 text-gray-700" },
   ];
 
   if (loading) {
@@ -156,10 +156,10 @@ export default function DashboardCommandesPage() {
       {/* Header */}
       <div className="border-b border-gray-200/60 pb-8">
         <h1 style={{ fontFamily: "var(--font-syne)" }} className="text-3xl md:text-4xl font-extrabold text-[#1A1730] tracking-tight">
-          Commandes reÃ§ues
+          Commandes reçues
         </h1>
         <p className="text-gray-500 text-base md:text-lg mt-2">
-          Suivez vos encaissements en temps rÃ©el, validez les paiements Mobile Money et pilotez vos expÃ©ditions
+          Suivez vos encaissements en temps réel, validez les paiements Mobile Money et pilotez vos expéditions
         </p>
       </div>
 
@@ -191,7 +191,7 @@ export default function DashboardCommandesPage() {
 
         <div className="card p-8 bg-white border border-gray-200/80 shadow-sm flex items-center justify-between hover:shadow-md transition-all">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-gray-400">Volume EncadrÃ©</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-gray-400">Volume Encadré</span>
             <div className="text-3xl font-extrabold text-[#1A1730] mt-2" style={{ fontFamily: "var(--font-syne)" }}>
               {formatPrix(commandes.reduce((acc, c) => acc + c.montant_total, 0))}
             </div>
@@ -230,14 +230,14 @@ export default function DashboardCommandesPage() {
             
             <h3 style={{ fontFamily: "var(--font-syne)" }} className="text-2xl md:text-3xl font-extrabold text-[#1A1730]">
               {filterStatut === "tous"
-                ? "Aucune commande enregistrÃ©e pour l'instant"
+                ? "Aucune commande enregistrée pour l'instant"
                 : `Aucune commande sous le statut "${STATUTS.find(s => s.id === filterStatut)?.label}"`}
             </h3>
             
             <p className="text-white/70 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
               {filterStatut === "tous"
-                ? "DÃ¨s qu'un acheteur passe commande sur votre vitrine web ou via votre lien de paiement WhatsApp, sa transaction s'affichera instantanÃ©ment ici en temps rÃ©el."
-                : "SÃ©lectionnez un autre filtre ci-dessus pour consulter vos autres flux logistiques."}
+                ? "Dès qu'un acheteur passe commande sur votre vitrine web ou via votre lien de paiement WhatsApp, sa transaction s'affichera instantanément ici en temps réel."
+                : "Sélectionnez un autre filtre ci-dessus pour consulter vos autres flux logistiques."}
             </p>
             
             {filterStatut === "tous" && (
@@ -262,7 +262,7 @@ export default function DashboardCommandesPage() {
                     <span className="text-xs text-gray-400 font-semibold uppercase">Commande</span>
                     <h3 className="font-mono text-sm text-gray-800 font-semibold">#{cmd.id.slice(0, 8)}</h3>
                     <p className="text-gray-400 text-xs mt-1">
-                      ReÃ§ue le {new Date(cmd.created_at).toLocaleDateString("fr-BF")} Ã {" "}
+                      Reçue le {new Date(cmd.created_at).toLocaleDateString("fr-BF")} à{" "}
                       {new Date(cmd.created_at).toLocaleTimeString("fr-BF", { hour: "2-digit", minute: "2-digit" })}
                     </p>
                   </div>
@@ -271,7 +271,7 @@ export default function DashboardCommandesPage() {
                   <div className="flex items-center gap-2 flex-wrap">
                     {updatingId === cmd.id ? (
                       <span className="text-xs text-gray-400 flex items-center gap-1">
-                        <Loader2 size={12} className="animate-spin" /> Mise Ã  jour...
+                        <Loader2 size={12} className="animate-spin" /> Mise à jour...
                       </span>
                     ) : (
                       <>
@@ -282,17 +282,17 @@ export default function DashboardCommandesPage() {
                         )}
                         {cmd.statut === "confirmee" && (
                           <button onClick={() => updateStatut(cmd.id, "en_preparation")} className="btn btn-secondary btn-sm bg-orange-50 text-orange-600 border-orange-100 hover:bg-orange-100 font-bold gap-1 text-xs">
-                            <RefreshCw size={12} /> PrÃ©parer
+                            <RefreshCw size={12} /> Préparer
                           </button>
                         )}
                         {cmd.statut === "en_preparation" && (
                           <button onClick={() => updateStatut(cmd.id, "expediee")} className="btn btn-secondary btn-sm bg-indigo-50 text-indigo-600 border-indigo-100 hover:bg-indigo-100 font-bold gap-1 text-xs">
-                            <Truck size={12} /> ExpÃ©dier
+                            <Truck size={12} /> Expédier
                           </button>
                         )}
                         {cmd.statut === "expediee" && (
                           <span className="badge bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold px-3 py-1.5 flex items-center gap-1.5 shadow-sm">
-                            <Clock size={13} className="text-indigo-600 animate-pulse" /> En attente de confirmation par l&apos;acheteur (ou dÃ©blocage auto 7j)
+                            <Clock size={13} className="text-indigo-600 animate-pulse" /> En attente de confirmation par l&apos;acheteur (ou déblocage auto 7j)
                           </span>
                         )}
                         {(cmd.statut === "en_attente" || cmd.statut === "confirmee" || cmd.statut === "en_preparation") && (
@@ -317,7 +317,7 @@ export default function DashboardCommandesPage() {
                 <div className="grid md:grid-cols-3 gap-6">
                   {/* Items */}
                   <div className="md:col-span-2 space-y-3">
-                    <h4 className="text-xs font-bold uppercase text-gray-400 mb-2">Produits commandÃ©s</h4>
+                    <h4 className="text-xs font-bold uppercase text-gray-400 mb-2">Produits commandés</h4>
                     {cmd.commande_items.map((item) => (
                       <div key={item.id} className="flex gap-3 items-center">
                         <div className="w-12 h-12 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center text-xl">
@@ -328,7 +328,7 @@ export default function DashboardCommandesPage() {
                         <div className="min-w-0 flex-1">
                           <div className="text-sm font-bold text-[#1A1730] truncate">{item.produits.titre}</div>
                           <div className="text-xs text-gray-400 mt-0.5">
-                            {formatPrix(item.prix_unitaire)} Ã— {item.quantite}
+                            {formatPrix(item.prix_unitaire)} × {item.quantite}
                           </div>
                         </div>
                         <div className="text-sm font-extrabold text-[#1A1730] font-display">
@@ -342,7 +342,7 @@ export default function DashboardCommandesPage() {
                   <div className="p-4 rounded-xl bg-orange-50/20 border border-orange-50 space-y-3 text-sm">
                     <h4 className="text-xs font-bold uppercase text-orange-500 mb-2">Infos client</h4>
                     <div>
-                      <div className="font-bold text-[#1A1730]">{cmd.utilisateurs?.nom_complet || "Client invitÃ©"}</div>
+                      <div className="font-bold text-[#1A1730]">{cmd.utilisateurs?.nom_complet || "Client invité"}</div>
                       {cmd.utilisateurs?.telephone && (
                         <a href={`tel:${cmd.utilisateurs.telephone}`} className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-orange-500 mt-1 no-underline font-semibold">
                           <Phone size={12} /> {cmd.utilisateurs.telephone}

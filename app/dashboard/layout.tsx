@@ -18,13 +18,13 @@ function Sidebar({ boutique, isPremium }: { boutique: { nom: string; logo_url?: 
     { href: "/dashboard/produits", icon: <Package size={20} />, label: "Mes Produits" },
     { href: "/dashboard/commandes", icon: <ShoppingBag size={20} />, label: "Commandes" },
     { href: "/dashboard/marketing", icon: <Megaphone size={20} />, label: "IA Marketing" },
-    { href: "/dashboard/videos", icon: <Video size={20} />, label: "VidÃ©os & Reels" },
+    { href: "/dashboard/videos", icon: <Video size={20} />, label: "Vidéos & Reels" },
     { href: "/dashboard/retraits", icon: <DollarSign size={20} />, label: "Retraits" },
     { href: "/dashboard/affiliation", icon: <Users size={20} />, label: "Affiliation" },
     { href: "/dashboard/messages", icon: <MessageSquare size={20} />, label: "Messages" },
     { href: "/dashboard/boutique", icon: <Store size={20} />, label: "Ma Boutique" },
     { href: "/dashboard/premium", icon: <Award size={20} />, label: isPremium ? "â­ Mon Statut VIP" : "ðŸ”¥ Devenir VIP (15 000 FCFA)", isSpecial: true },
-    { href: "/dashboard/parametres", icon: <Settings size={20} />, label: "ParamÃ¨tres" },
+    { href: "/dashboard/parametres", icon: <Settings size={20} />, label: "Paramètres" },
   ];
 
   const handleLogout = async () => {
@@ -44,7 +44,7 @@ function Sidebar({ boutique, isPremium }: { boutique: { nom: string; logo_url?: 
           <span className="text-xl font-bold text-[#1A1730] tracking-wide" style={{ fontFamily: "var(--font-syne)" }}>Vendam</span>
         </Link>
 
-        {/* Infos boutique adaptÃ©es selon le Plan Standard ou VIP Premium */}
+        {/* Infos boutique adaptées selon le Plan Standard ou VIP Premium */}
         {boutique && (
           <div className={`mt-5 p-4 rounded-2xl transition-all ${
             isPremium 
@@ -65,7 +65,7 @@ function Sidebar({ boutique, isPremium }: { boutique: { nom: string; logo_url?: 
                 </div>
                 {isPremium ? (
                   <div className="text-amber-600 text-xs font-extrabold tracking-wide flex items-center gap-1 mt-0.5 animate-pulse">
-                    <Sparkles size={12} /> CERTIFIÃ‰ VIP
+                    <Sparkles size={12} /> CERTIFIÉ VIP
                   </div>
                 ) : (
                   <div className="text-gray-500 text-xs font-medium">Plan Gratuit</div>
@@ -132,7 +132,7 @@ function Sidebar({ boutique, isPremium }: { boutique: { nom: string; logo_url?: 
           className="sidebar-item w-full text-red-600 hover:bg-red-50 py-3"
         >
           <LogOut size={20} />
-          <span>DÃ©connexion</span>
+          <span>Déconnexion</span>
         </button>
       </div>
     </aside>
@@ -164,7 +164,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         .single();
 
       if (commercant) {
-        // Seule la base de donnÃ©es fait foi pour le statut Premium.
+        // Seule la base de données fait foi pour le statut Premium.
         setIsPremium(
           commercant.type_abonnement === "premium" &&
             Boolean(commercant.date_expiration_premium) &&
@@ -221,7 +221,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         />
       )}
 
-      {/* Main content â€” scroll naturel de la page entiÃ¨re, sans conflit */}
+      {/* Main content — scroll naturel de la page entière, sans conflit */}
       <main className="flex-1 w-full max-w-full overflow-x-hidden p-4 md:p-8 lg:p-12">
         {children}
       </main>

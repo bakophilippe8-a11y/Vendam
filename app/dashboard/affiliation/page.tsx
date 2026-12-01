@@ -13,6 +13,7 @@ export default function AffiliationDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
   const [notification, setNotification] = useState<string | null>(null);
+  const [siteUrl, setSiteUrl] = useState("");
 
   const [parrainageInfo, setParrainageInfo] = useState({
     nom_complet: "",
@@ -71,10 +72,12 @@ export default function AffiliationDashboardPage() {
 
   useEffect(() => {
     loadData();
+    setSiteUrl(process.env.NEXT_PUBLIC_SITE_URL || window.location.origin);
   }, [loadData]);
 
   const handleCopyLink = () => {
-    const link = `https://vendam-taupe.vercel.app/register?ref=${parrainageInfo.code_parrainage}`;
+    const origin = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
+    const link = `${origin}/register?ref=${parrainageInfo.code_parrainage}`;
     navigator.clipboard.writeText(link);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -194,7 +197,7 @@ export default function AffiliationDashboardPage() {
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 flex items-center overflow-hidden">
             <code className="text-sm font-bold text-gray-700 truncate w-full">
-              https://vendam-taupe.vercel.app/register?ref={parrainageInfo.code_parrainage}
+              {siteUrl}/register?ref={parrainageInfo.code_parrainage}
             </code>
           </div>
           <button 

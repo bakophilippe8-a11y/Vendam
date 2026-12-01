@@ -24,7 +24,7 @@ function VisualPanel({ mode }: { mode: Mode }) {
         <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
       </div>
 
-      {/* Cercles concentriques dÃ©coratifs */}
+      {/* Cercles concentriques décoratifs */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         <div className="w-[600px] h-[600px] rounded-full border border-white/[0.04]" />
       </div>
@@ -56,7 +56,7 @@ function VisualPanel({ mode }: { mode: Mode }) {
                   </span>
                 </h2>
                 <p className="text-gray-400 text-sm leading-relaxed max-w-xs mx-auto">
-                  AccÃ©dez Ã  votre espace marchand et gÃ©rez vos ventes depuis un seul tableau de bord.
+                  Accédez à votre espace marchand et gérez vos ventes depuis un seul tableau de bord.
                 </p>
               </>
             ) : (
@@ -64,11 +64,11 @@ function VisualPanel({ mode }: { mode: Mode }) {
                 <h2 className="text-3xl font-extrabold text-white mb-4 leading-tight whitespace-nowrap" style={{ fontFamily: "var(--font-syne, sans-serif)" }}>
                   Rejoignez la{" "}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-pink-500">
-                    nouvelle Ã¨re !
+                    nouvelle ère !
                   </span>
                 </h2>
                 <p className="text-gray-400 text-sm leading-relaxed max-w-xs mx-auto">
-                  CrÃ©ez votre boutique, utilisez l'IA pour vendre plus vite, et touchez des milliers de clients en Afrique.
+                  Créez votre boutique, utilisez l'IA pour vendre plus vite, et touchez des milliers de clients en Afrique.
                 </p>
               </>
             )}
@@ -137,7 +137,7 @@ function LoginFormContent({ onSwitchToRegister }: { onSwitchToRegister: () => vo
       <StepBack onBack={() => router.push("/")} label="Accueil" />
       <FormHeader
         title="Connexion"
-        subtitle="AccÃ©dez Ã  votre espace marchand ou client"
+        subtitle="Accédez à votre espace marchand ou client"
       />
 
       {/* Erreur */}
@@ -150,7 +150,7 @@ function LoginFormContent({ onSwitchToRegister }: { onSwitchToRegister: () => vo
         </div>
       )}
 
-      {/* Formulaire de Connexion Pro & Ã‰purÃ© */}
+      {/* Formulaire de Connexion Pro & Épuré */}
       <form onSubmit={handleLogin} className="w-full">
         <div className="space-y-5">
           {/* Champ Email */}
@@ -176,7 +176,7 @@ function LoginFormContent({ onSwitchToRegister }: { onSwitchToRegister: () => vo
                 Mot de passe
               </label>
               <Link href="/forgot-password" className="text-xs font-semibold text-[#E8541A] hover:underline transition-colors">
-                Mot de passe oubliÃ© ?
+                Mot de passe oublié ?
               </Link>
             </div>
             <div className="relative flex items-center">
@@ -184,7 +184,7 @@ function LoginFormContent({ onSwitchToRegister }: { onSwitchToRegister: () => vo
                 type={showPass ? "text" : "password"}
                 style={{ height: "52px", paddingLeft: "16px", paddingRight: "48px" }}
                 className="w-full rounded-xl border border-gray-300 bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[#E8541A] focus:ring-2 focus:ring-[#E8541A]/20 transition-all text-base font-medium shadow-sm"
-                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                placeholder="••••••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -213,7 +213,7 @@ function LoginFormContent({ onSwitchToRegister }: { onSwitchToRegister: () => vo
         </div>
       </form>
 
-      {/* SÃ©parateur + Bouton Google */}
+      {/* Séparateur + Bouton Google */}
       <div style={{ marginTop: "24px" }}>
         <div className="flex items-center gap-4 mb-5">
           <div className="flex-1 border-t border-gray-200" />
@@ -247,14 +247,14 @@ function LoginFormContent({ onSwitchToRegister }: { onSwitchToRegister: () => vo
       <p className="text-center text-sm text-gray-500 mt-6 font-medium">
         Pas encore de compte ?{" "}
         <button onClick={onSwitchToRegister} className="text-[#E8541A] font-bold hover:underline cursor-pointer bg-transparent border-none p-0 text-sm">
-          CrÃ©er un compte
+          Créer un compte
         </button>
       </p>
     </div>
   );
 }
 
-// â”€â”€â”€ Formulaire d'Inscription (version simplifiÃ©e multi-Ã©tapes) â”€
+// â”€â”€â”€ Formulaire d'Inscription (version simplifiée multi-étapes) â”€
 type RegStep = "profil" | "type_commercant" | "infos_commercant" | "categorie_boutique" | "infos_client";
 
 function StepBack({ onBack, label = "Retour" }: { onBack: () => void; label?: string }) {
@@ -340,7 +340,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
 
     try {
       if (!navigator?.mediaDevices?.getUserMedia) {
-        throw new Error("API camÃ©ra non supportÃ©e");
+        throw new Error("API caméra non supportée");
       }
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: { ideal: modeToUse }, width: { ideal: 1280 }, height: { ideal: 720 } },
@@ -358,7 +358,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
         }
       }, 150);
     } catch (err) {
-      console.warn("Ã‰chec lancement camÃ©ra direct, dÃ©clenchement du capteur natif:", err);
+      console.warn("Échec lancement caméra direct, déclenchement du capteur natif:", err);
       setCameraLoading(false);
       fallbackInputRef.current?.click();
     }
@@ -397,11 +397,11 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
         setDocAnalysis({
           status: "success",
           score: 96,
-          docType: typeCommercant === "solo" ? "Document d'identitÃ© (CNIB)" : "Registre du Commerce (RCCM)",
+          docType: typeCommercant === "solo" ? "Document d'identité (CNIB)" : "Registre du Commerce (RCCM)",
           details: [
-            "Format du document : Structure officielle validÃ©e",
-            "LisibilitÃ© des informations : Nette et claire",
-            "Authentification du fichier : Document certifiÃ©",
+            "Format du document : Structure officielle validée",
+            "Lisibilité des informations : Nette et claire",
+            "Authentification du fichier : Document certifié",
           ],
           isValid: true,
         });
@@ -437,12 +437,12 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
         setDocAnalysis({
           status: score >= 90 ? "success" : "warning",
           score,
-          docType: typeCommercant === "solo" ? "Carte Nationale d'IdentitÃ© (CNIB BurkinabÃ¨)" : "RCCM / Immatriculation Entreprise",
+          docType: typeCommercant === "solo" ? "Carte Nationale d'Identité (CNIB Burkinabè)" : "RCCM / Immatriculation Entreprise",
           details: [
-            "LisibilitÃ© du nom & numÃ©ros d'identification : 100% Conforme",
-            "PrÃ©sence des Ã©lÃ©ments de sÃ©curitÃ© nationaux : DÃ©tectÃ©e & ValidÃ©e",
-            `Niveau de clartÃ© & nettetÃ© de la photo : ${isBrightEnough ? "Excellents (Nette)" : "Moyen"}`,
-            "Photo d'identitÃ© du titulaire : PrÃ©sente & exploitable",
+            "Lisibilité du nom & numéros d'identification : 100% Conforme",
+            "Présence des éléments de sécurité nationaux : Détectée & Validée",
+            `Niveau de clarté & netteté de la photo : ${isBrightEnough ? "Excellents (Nette)" : "Moyen"}`,
+            "Photo d'identité du titulaire : Présente & exploitable",
           ],
           isValid: true,
         });
@@ -486,12 +486,12 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
     if (!err) return "Une erreur est survenue lors de l'inscription.";
     const str = typeof err === "string" ? err : (err as { message?: string }).message || JSON.stringify(err);
     if (str.includes("over_email_send_rate_limit") || str.includes("rate limit") || str.includes("429")) {
-      return "Limite d'inscriptions par heure atteinte. Veuillez rÃ©essayer dans quelques minutes.";
+      return "Limite d'inscriptions par heure atteinte. Veuillez réessayer dans quelques minutes.";
     }
-    if (str === "{}" || !str.trim()) return "Erreur technique. VÃ©rifiez que l'inscription par email est active dans Supabase.";
-    if (str.includes("Email signups are disabled") || str.includes("disabled")) return "âš ï¸ Les inscriptions par Email sont dÃ©sactivÃ©es dans Supabase. Activez-les dans Authentication > Providers > Email.";
-    if (str.includes("User already registered") || str.includes("already exists")) return "Cette adresse email est dÃ©jÃ  associÃ©e Ã  un compte Vendam.";
-    if (str.includes("Password should be at least") || str.includes("least 6 characters")) return "Le mot de passe doit contenir au moins 6 caractÃ¨res.";
+    if (str === "{}" || !str.trim()) return "Erreur technique. Vérifiez que l'inscription par email est active dans Supabase.";
+    if (str.includes("Email signups are disabled") || str.includes("disabled")) return "âš ï¸ Les inscriptions par Email sont désactivées dans Supabase. Activez-les dans Authentication > Providers > Email.";
+    if (str.includes("User already registered") || str.includes("already exists")) return "Cette adresse email est déjà associée à un compte Vendam.";
+    if (str.includes("Password should be at least") || str.includes("least 6 characters")) return "Le mot de passe doit contenir au moins 6 caractères.";
     return str;
   }
 
@@ -513,20 +513,20 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
       const authErrMsg = typeof authErr?.message === "string" ? authErr.message.toLowerCase() : "";
       const errStr = JSON.stringify(authErr || {}) + " " + authErrMsg;
       if (errStr.includes("rate_limit") || errStr.includes("429")) {
-        setError("âš ï¸ Quota d'inscriptions par heure atteint. Veuillez rÃ©essayer plus tard.");
+        setError("âš ï¸ Quota d'inscriptions par heure atteint. Veuillez réessayer plus tard.");
         setLoading(false); return;
       }
       const { data: loginData, error: loginErr } = await supabase.auth.signInWithPassword({ email: form.email, password: form.password });
       if (loginData?.user) { userId = loginData.user.id; hasSession = true; }
       else if (loginErr?.message?.toLowerCase().includes("email not confirmed") || authErrMsg.includes("email not confirmed")) {
-        setError("Votre compte a Ã©tÃ© crÃ©Ã©. Veuillez confirmer votre email avant de vous connecter."); setLoading(false); return;
+        setError("Votre compte a été créé. Veuillez confirmer votre email avant de vous connecter."); setLoading(false); return;
       } else {
         setError(parseError(authErr)); setLoading(false); return;
       }
     }
 
     if (!hasSession || !userId) {
-      setError("Votre compte a Ã©tÃ© crÃ©Ã©. VÃ©rifiez votre boÃ®te mail pour confirmer votre inscription.");
+      setError("Votre compte a été créé. Vérifiez votre boîte mail pour confirmer votre inscription.");
       setLoading(false); return;
     }
 
@@ -534,7 +534,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
     await supabase.from("utilisateurs").upsert({
       id: userId, email: form.email,
       nom_complet: form.nomComplet || form.nomPrenom || form.nomEntreprise || form.email.split("@")[0],
-      telephone: form.telephone || "Non renseignÃ©", ville: form.ville || "Ouagadougou",
+      telephone: form.telephone || "Non renseigné", ville: form.ville || "Ouagadougou",
       role, code_parrainage: generateCode(),
     });
 
@@ -605,7 +605,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
   const errorBlock = error && (
     <div className="mb-4 p-3.5 rounded-xl bg-red-50 text-red-600 text-sm font-medium border border-red-100">
       <div>{error}</div>
-      {error.includes("dÃ©jÃ ") && (
+      {error.includes("déjà") && (
         <button onClick={onSwitchToLogin} className="mt-2 text-orange-600 font-extrabold hover:underline text-sm bg-transparent border-none p-0 cursor-pointer">
           ðŸ‘‰ Se connecter avec ce compte
         </button>
@@ -618,18 +618,18 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
     <div className="w-full">
       <StepBack onBack={() => router.push("/")} label="Accueil" />
       
-      {/* En-tÃªte : Logo Vendam + Titre + Subtitle (RemontÃ© tout en haut vers le titre) */}
+      {/* En-tête : Logo Vendam + Titre + Subtitle (Remonté tout en haut vers le titre) */}
       <FormHeader
-        title="CrÃ©er un compte"
+        title="Créer un compte"
         subtitle="Choisissez comment vous souhaitez utiliser Vendam"
       />
 
-      {/* Cartes de choix (Boutons Acheteur et CommerÃ§ant dÃ©collÃ©s avec style direct) + Google + Se connecter */}
+      {/* Cartes de choix (Boutons Acheteur et Commerçant décollés avec style direct) + Google + Se connecter */}
       <div style={{ marginTop: "32px" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
           {[
             { value: "client", label: "Acheteur", desc: "Parcourez et achetez des produits", emoji: "ðŸ›’" },
-            { value: "commercant", label: "CommerÃ§ant", desc: "Ouvrez votre boutique et vendez en ligne", emoji: "ðŸª" },
+            { value: "commercant", label: "Commerçant", desc: "Ouvrez votre boutique et vendez en ligne", emoji: "ðŸª" },
           ].map((opt) => (
             <button
               key={opt.value}
@@ -645,7 +645,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
           ))}
         </div>
 
-        {/* SÃ©parateur + Google */}
+        {/* Séparateur + Google */}
         <div className="mt-8 md:mt-10">
           <div className="flex items-center gap-4 mb-6">
             <div className="flex-1 border-t border-gray-200" />
@@ -676,7 +676,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
         </div>
 
         <p className="text-center text-sm text-gray-500 mt-8 pb-4 font-medium">
-          DÃ©jÃ  un compte ?{" "}
+          Déjà un compte ?{" "}
           <button onClick={onSwitchToLogin} className="text-[#E8541A] font-bold hover:underline cursor-pointer bg-transparent border-none p-0 text-sm">
             Se connecter
           </button>
@@ -685,18 +685,18 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
     </div>
   );
 
-  // â”€â”€ STEP : Type commerÃ§ant â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // â”€â”€ STEP : Type commerçant â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   if (step === "type_commercant") return (
     <div className="w-full">
       <StepBack onBack={() => setStep("profil")} />
       <FormHeader
-        title="Votre profil commerÃ§ant"
-        subtitle="SÃ©lectionnez votre type d'activitÃ©"
+        title="Votre profil commerçant"
+        subtitle="Sélectionnez votre type d'activité"
       />
       <div className="space-y-8 md:space-y-10 mt-8 md:mt-10">
         {[
-          { value: "solo", label: "Entrepreneur individuel", desc: "Artisan, vendeur solo, indÃ©pendant", emoji: "ðŸ‘¤" },
-          { value: "entreprise", label: "Entreprise / SociÃ©tÃ©", desc: "SociÃ©tÃ© enregistrÃ©e, PME, SARL...", emoji: "ðŸ¢" },
+          { value: "solo", label: "Entrepreneur individuel", desc: "Artisan, vendeur solo, indépendant", emoji: "ðŸ‘¤" },
+          { value: "entreprise", label: "Entreprise / Société", desc: "Société enregistrée, PME, SARL...", emoji: "ðŸ¢" },
         ].map((opt) => (
           <button
             key={opt.value}
@@ -714,25 +714,25 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
     </div>
   );
 
-  // â”€â”€ STEP : Infos commerÃ§ant â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // â”€â”€ STEP : Infos commerçant â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   if (step === "infos_commercant") return (
     <div className="w-full">
       <StepBack onBack={() => setStep("type_commercant")} />
       <FormHeader
-        title="Informations de l'activitÃ©"
-        subtitle="Renseignez vos coordonnÃ©es marchandes, votre compte et votre piÃ¨ce d'identitÃ©"
+        title="Informations de l'activité"
+        subtitle="Renseignez vos coordonnées marchandes, votre compte et votre pièce d'identité"
       />
       {errorBlock}
       <div className="space-y-4">
         {typeCommercant === "solo" ? (
           <>
             <div>
-              <label className={labelClass}>Nom & PrÃ©nom *</label>
+              <label className={labelClass}>Nom & Prénom *</label>
               <input
                 type="text"
                 style={{ height: "52px", paddingLeft: "16px", paddingRight: "16px" }}
                 className={inputClass}
-                placeholder="Ex: Amadou TraorÃ©"
+                placeholder="Ex: Amadou Traoré"
                 value={form.nomPrenom}
                 onChange={(e) => update("nomPrenom", e.target.value)}
               />
@@ -749,7 +749,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
               />
             </div>
             <div>
-              <label className={labelClass}>TÃ©lÃ©phone WhatsApp / Appel *</label>
+              <label className={labelClass}>Téléphone WhatsApp / Appel *</label>
               <input
                 type="tel"
                 style={{ height: "52px", paddingLeft: "16px", paddingRight: "16px" }}
@@ -766,7 +766,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
                   type={showPass ? "text" : "password"}
                   style={{ height: "52px", paddingLeft: "16px", paddingRight: "48px" }}
                   className={inputClass}
-                  placeholder="Minimum 6 caractÃ¨res"
+                  placeholder="Minimum 6 caractères"
                   value={form.password}
                   onChange={(e) => update("password", e.target.value)}
                 />
@@ -784,13 +784,13 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
                 type="text"
                 style={{ height: "52px", paddingLeft: "16px", paddingRight: "16px" }}
                 className={inputClass}
-                placeholder="Ex: TraorÃ©Tech SARL"
+                placeholder="Ex: TraoréTech SARL"
                 value={form.nomEntreprise}
                 onChange={(e) => update("nomEntreprise", e.target.value)}
               />
             </div>
             <div>
-              <label className={labelClass}>NÂ° RCCM (optionnel)</label>
+              <label className={labelClass}>N° RCCM (optionnel)</label>
               <input
                 type="text"
                 style={{ height: "52px", paddingLeft: "16px", paddingRight: "16px" }}
@@ -812,7 +812,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
               />
             </div>
             <div>
-              <label className={labelClass}>TÃ©lÃ©phone entreprise / GÃ©rant *</label>
+              <label className={labelClass}>Téléphone entreprise / Gérant *</label>
               <input
                 type="tel"
                 style={{ height: "52px", paddingLeft: "16px", paddingRight: "16px" }}
@@ -829,7 +829,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
                   type={showPass ? "text" : "password"}
                   style={{ height: "52px", paddingLeft: "16px", paddingRight: "48px" }}
                   className={inputClass}
-                  placeholder="Minimum 6 caractÃ¨res"
+                  placeholder="Minimum 6 caractères"
                   value={form.password}
                   onChange={(e) => update("password", e.target.value)}
                 />
@@ -841,17 +841,17 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
           </>
         )}
 
-        {/* Section PiÃ¨ce d'IdentitÃ© (CNIB / Passeport) */}
+        {/* Section Pièce d'Identité (CNIB / Passeport) */}
         <div className="pt-2">
           <label className={labelClass}>
-            PiÃ¨ce d'identitÃ© (CNIB / Passeport / Registre) *
+            Pièce d'identité (CNIB / Passeport / Registre) *
           </label>
           <p className="text-xs text-gray-500 mb-3">
-            SÃ©curisez vos ventes : prenez directement une photo de votre piÃ¨ce d'identitÃ© ou importez un fichier.
+            Sécurisez vos ventes : prenez directement une photo de votre pièce d'identité ou importez un fichier.
           </p>
 
           <div className="grid grid-cols-2 gap-3">
-            {/* Prise de photo directe (Appareil photo instantanÃ©) */}
+            {/* Prise de photo directe (Appareil photo instantané) */}
             <button
               type="button"
               onClick={() => startCamera()}
@@ -866,7 +866,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
               <span className="text-[10px] font-semibold text-orange-600 mt-0.5">ðŸ“¸ Appareil Photo</span>
             </button>
 
-            {/* Fallback natif cachÃ© */}
+            {/* Fallback natif caché */}
             <input
               ref={fallbackInputRef}
               type="file"
@@ -913,13 +913,13 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
             </label>
           </div>
 
-          {/* AperÃ§u visuel de la photo capturÃ©e */}
+          {/* Aperçu visuel de la photo capturée */}
           {cnibPreview && (
             <div className="mt-3 relative w-full h-40 rounded-2xl overflow-hidden border-2 border-green-400 shadow-md bg-gray-900">
-              <img loading="lazy" decoding="async" src={cnibPreview} alt="AperÃ§u CNIB" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={cnibPreview} alt="Aperçu CNIB" className="w-full h-full object-cover" />
               <div className="absolute bottom-2 left-2 bg-black/75 text-white text-xs px-3 py-1.5 rounded-xl font-bold flex items-center gap-2 backdrop-blur-md">
                 <CheckCircle size={15} className="text-green-400" />
-                <span>Photo CNIB prÃªte</span>
+                <span>Photo CNIB prête</span>
               </div>
               <button
                 type="button"
@@ -932,7 +932,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
             </div>
           )}
 
-          {/* Badge fichier ajoutÃ© (pour PDF) */}
+          {/* Badge fichier ajouté (pour PDF) */}
           {!cnibPreview && cnibFileName && (
             <div className="mt-3 p-3 rounded-xl bg-green-50 border border-green-200 flex items-center justify-between">
               <div className="flex items-center gap-2 overflow-hidden">
@@ -951,26 +951,26 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
             </div>
           )}
 
-          {/* Scanner laser IA d'analyse d'authenticitÃ© */}
+          {/* Scanner laser IA d'analyse d'authenticité */}
           {verifyingDoc && (
             <div className="mt-4 p-4 rounded-2xl bg-orange-50/90 border-2 border-[#E8541A]/30 flex flex-col items-center justify-center text-center animate-pulse shadow-sm">
               <div className="flex items-center gap-2 text-[#E8541A] font-extrabold text-sm mb-1">
                 <Sparkles className="w-5 h-5 animate-spin" />
-                <span>Analyse d'authenticitÃ© par IA en cours...</span>
+                <span>Analyse d'authenticité par IA en cours...</span>
               </div>
               <p className="text-xs text-gray-600 font-medium">
-                VÃ©rification de la clartÃ©, de l'intÃ©gritÃ© visuelle et des filigranes officiels.
+                Vérification de la clarté, de l'intégrité visuelle et des filigranes officiels.
               </p>
             </div>
           )}
 
-          {/* Rapport d'AuthenticitÃ© & de ConformitÃ© du Document */}
+          {/* Rapport d'Authenticité & de Conformité du Document */}
           {!verifyingDoc && docAnalysis && (
             <div className="mt-4 p-4 rounded-2xl bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 shadow-sm transition-all">
               <div className="flex items-center justify-between mb-3 border-b border-green-200/60 pb-2.5">
                 <div className="flex items-center gap-2 text-green-900 font-black text-sm">
                   <ShieldCheck size={20} className="text-green-600 shrink-0" />
-                  <span>Document AuthentifiÃ© ({docAnalysis.score}%)</span>
+                  <span>Document Authentifié ({docAnalysis.score}%)</span>
                 </div>
                 <span className="px-2.5 py-0.5 rounded-full bg-green-200 text-green-800 font-extrabold text-[11px]">
                   âœ“ Conforme
@@ -979,7 +979,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
 
               <div className="space-y-1.5 mb-3">
                 <div className="text-xs font-bold text-gray-700">
-                  <span className="text-gray-500 font-medium">Type identifiÃ© :</span> {docAnalysis.docType}
+                  <span className="text-gray-500 font-medium">Type identifié :</span> {docAnalysis.docType}
                 </div>
                 {docAnalysis.details.map((detail, idx) => (
                   <div key={idx} className="flex items-center gap-2 text-xs font-semibold text-gray-700">
@@ -991,7 +991,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
 
               <div className="text-[11px] font-medium text-green-800 bg-green-100/70 p-2.5 rounded-xl flex items-center gap-2">
                 <FileCheck size={16} className="text-green-600 shrink-0" />
-                <span>Votre document a Ã©tÃ© vÃ©rifiÃ© et certifiÃ© prÃªt pour la validation marchande.</span>
+                <span>Votre document a été vérifié et certifié prêt pour la validation marchande.</span>
               </div>
             </div>
           )}
@@ -1018,7 +1018,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
         <div className="fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-between p-4 md:p-6 backdrop-blur-md animate-in fade-in">
           <canvas ref={canvasRef} className="hidden" />
           
-          {/* EntÃªte Modal */}
+          {/* Entête Modal */}
           <div className="w-full max-w-md flex items-center justify-between pt-2">
             <div className="flex items-center gap-2 text-white">
               <Camera size={22} className="text-[#E8541A]" />
@@ -1033,7 +1033,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
             </button>
           </div>
 
-          {/* Viseur vidÃ©o en direct avec cadre CNIB */}
+          {/* Viseur vidéo en direct avec cadre CNIB */}
           <div className="relative w-full max-w-md aspect-[4/3] rounded-3xl overflow-hidden border-2 border-white/20 bg-black my-auto shadow-2xl flex items-center justify-center">
             <video
               ref={videoRef}
@@ -1045,23 +1045,23 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
             {/* Guide de cadrage de la carte */}
             <div className="absolute inset-5 border-2 border-dashed border-[#E8541A] rounded-2xl pointer-events-none flex flex-col justify-between p-3">
               <span className="text-[11px] font-bold text-white bg-[#E8541A] px-2.5 py-1 rounded-lg self-start shadow-sm">
-                ðŸ“· Placez la piÃ¨ce d'identitÃ© dans ce cadre
+                ðŸ“· Placez la pièce d'identité dans ce cadre
               </span>
             </div>
           </div>
 
-          {/* Boutons de contrÃ´le (Changer camÃ©ra + DÃ©clencheur photo) */}
+          {/* Boutons de contrôle (Changer caméra + Déclencheur photo) */}
           <div className="w-full max-w-md flex items-center justify-around pb-6">
             <button
               type="button"
               onClick={flipCamera}
               className="w-12 h-12 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer border border-white/20"
-              title="Changer de camÃ©ra"
+              title="Changer de caméra"
             >
               <RefreshCw size={22} />
             </button>
 
-            {/* Bouton DÃ©clencheur Grand Format */}
+            {/* Bouton Déclencheur Grand Format */}
             <button
               type="button"
               onClick={capturePhoto}
@@ -1083,13 +1083,13 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
     </div>
   );
 
-  // â”€â”€ STEP : CatÃ©gorie boutique â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // â”€â”€ STEP : Catégorie boutique â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   if (step === "categorie_boutique") return (
     <div className="w-full">
       <StepBack onBack={() => setStep("infos_commercant")} />
       <FormHeader
-        title="Secteur d'activitÃ©"
-        subtitle="Choisissez la catÃ©gorie principale de votre boutique"
+        title="Secteur d'activité"
+        subtitle="Choisissez la catégorie principale de votre boutique"
       />
       {errorBlock}
       <div className="grid grid-cols-2 gap-2">
@@ -1111,7 +1111,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
           style={{ height: "52px" }}
           className={btnClass}
         >
-          {loading ? <Loader2 size={20} className="animate-spin" /> : "CrÃ©er ma boutique & dÃ©marrer"}
+          {loading ? <Loader2 size={20} className="animate-spin" /> : "Créer ma boutique & démarrer"}
         </button>
       </div>
     </div>
@@ -1122,8 +1122,8 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
     <div className="w-full">
       <StepBack onBack={() => setStep(role === "commercant" ? "categorie_boutique" : "profil")} />
       <FormHeader
-        title={role === "commercant" ? "Vos identifiants de connexion" : "CrÃ©er mon compte"}
-        subtitle={role === "commercant" ? "DÃ©finissez votre adresse email et votre mot de passe de connexion" : "Vos informations personnelles"}
+        title={role === "commercant" ? "Vos identifiants de connexion" : "Créer mon compte"}
+        subtitle={role === "commercant" ? "Définissez votre adresse email et votre mot de passe de connexion" : "Vos informations personnelles"}
       />
       {errorBlock}
       <div className="space-y-4">
@@ -1135,13 +1135,13 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
                 type="text"
                 style={{ height: "52px", paddingLeft: "16px", paddingRight: "16px" }}
                 className={inputClass}
-                placeholder="Ex: Ibrahim TraorÃ©"
+                placeholder="Ex: Ibrahim Traoré"
                 value={form.nomComplet}
                 onChange={(e) => update("nomComplet", e.target.value)}
               />
             </div>
             <div>
-              <label className={labelClass}>TÃ©lÃ©phone *</label>
+              <label className={labelClass}>Téléphone *</label>
               <input
                 type="tel"
                 style={{ height: "52px", paddingLeft: "16px", paddingRight: "16px" }}
@@ -1173,7 +1173,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
               type={showPass ? "text" : "password"}
               style={{ height: "52px", paddingLeft: "16px", paddingRight: "48px" }}
               className={inputClass}
-              placeholder="Minimum 6 caractÃ¨res"
+              placeholder="Minimum 6 caractères"
               value={form.password}
               onChange={(e) => update("password", e.target.value)}
             />
@@ -1190,7 +1190,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
             style={{ height: "52px" }}
             className={btnClass}
           >
-            {loading ? <Loader2 size={20} className="animate-spin" /> : "CrÃ©er mon compte"}
+            {loading ? <Loader2 size={20} className="animate-spin" /> : "Créer mon compte"}
           </button>
         </div>
       </div>
@@ -1200,7 +1200,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
   return null;
 }
 
-// â”€â”€â”€ Composant MaÃ®tre AuthScreen â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// â”€â”€â”€ Composant Maître AuthScreen â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export function AuthScreen({ initialMode }: { initialMode: Mode }) {
   const [mode, setMode] = useState<Mode>(initialMode);
   const isLogin = mode === "login";
