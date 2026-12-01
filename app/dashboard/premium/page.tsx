@@ -7,7 +7,7 @@ import {
   CheckCircle2, Sparkles, ShieldCheck, Zap, 
   TrendingUp, ArrowLeft, Loader2, Award, Smartphone, Lock
 } from "lucide-react";
-import { paymentGateway } from "@/lib/payment/aggregator";
+import { ABONNEMENT_PRIX } from "@/lib/constants";
 
 export default function PremiumPage() {
   const router = useRouter();
@@ -28,31 +28,24 @@ export default function PremiumPage() {
     setLoading(true);
     
     try {
-      // Exécution via l'architecture professionnelle de passerelle d'agrégation
-      const result = await paymentGateway.processPayment({
-        amount: 15000,
-        currency: "XOF",
-        phoneNumber: phone,
-        operator: operator,
-        transactionReference: `VENDAM-VIP-${Date.now()}`,
-        description: "Souscription Vendam Premium 15 000 FCFA / mois",
+      // Appel serveur uniquement : les clés de l'agrégateur ne quittent jamais le backend.
+      const response = await fetch("/api/payments/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ operator, phoneNumber: phone }),
       });
+      const result = await response.json();
 
       setLoading(false);
-      if (result.success) {
-        setTxInfo({ id: result.transactionId, message: result.message });
+      if (response.ok && result.success) {
+        setTxInfo({ id: result.transactionId ?? result.reference, message: result.message });
         setActivated(true);
-        if (typeof window !== "undefined") {
-          localStorage.setItem("vendam_premium", "true");
-          localStorage.setItem("vendam_last_tx", result.transactionId);
-          window.dispatchEvent(new Event("storage"));
-        }
       } else {
-        setError(result.message || "Échec du traitement du paiement par l'opérateur.");
+        setError(result.error || result.message || "Échec du traitement du paiement.");
       }
-    } catch (err: any) {
+    } catch {
       setLoading(false);
-      setError("Erreur de connexion sécurisée avec la passerelle d'agrégation.");
+      setError("Erreur de connexion sécurisée avec la passerelle de paiement.");
     }
   };
 
@@ -64,17 +57,17 @@ export default function PremiumPage() {
             <Award size={48} className="text-white" />
           </div>
           <span className="badge badge-gold px-5 py-2 text-sm uppercase tracking-wider font-extrabold mx-auto inline-flex items-center gap-2 shadow-sm">
-            <Sparkles size={16} /> Statut VIP Certifié & Activé
+            <Sparkles size={16} /> Invitation de paiement envoyée
           </span>
           <h1 style={{ fontFamily: "var(--font-syne)" }} className="text-3xl md:text-4xl font-black text-[#1A1730] tracking-tight">
-            Félicitations 🎉 ! Vous êtes maintenant Vendeur Premium !
+            En attente de confirmation du paiement ⏳
           </h1>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
-            Votre transaction de <strong>15 000 FCFA</strong> (Réf: <code className="font-mono bg-gray-100 px-2 py-1 rounded text-orange-600">{txInfo.id}</code>) a été traitée avec succès. Tous vos avantages (stock illimité, commission à 10%, badge doré et IA VIP) sont immédiatement appliqués !
+            Finalisez le paiement de <strong>{ABONNEMENT_PRIX.toLocaleString("fr-BF")} FCFA</strong> (Réf&nbsp;: <code className="font-mono bg-gray-100 px-2 py-1 rounded text-orange-600">{txInfo.id}</code>). Votre statut Premium sera activé automatiquement dès confirmation par l'opérateur.
           </p>
           <div className="p-5 bg-amber-50 rounded-2xl border border-amber-200 text-amber-900 text-base font-semibold max-w-xl mx-auto flex items-center justify-center gap-3 shadow-inner">
             <ShieldCheck size={24} className="text-amber-600 flex-shrink-0" />
-            Badge de confiance appliqué et synchronisé sur la marketplace
+            Le statut VIP est lu depuis la base de données, jamais depuis votre navigateur.
           </div>
           <div className="pt-6 flex justify-center gap-4">
             <Link 

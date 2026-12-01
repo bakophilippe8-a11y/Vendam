@@ -95,7 +95,7 @@ function CatalogueContent() {
     const supabase = createClient();
 
     if (activeQuery || view === "produits") {
-      // ── Recherche globale produits (Full-Text Search PostgreSQL) ──
+      // â”€â”€ Recherche globale produits (Full-Text Search PostgreSQL) â”€â”€
       let req = supabase
         .from("produits")
         .select(`
@@ -130,7 +130,7 @@ function CatalogueContent() {
       setProduits(res);
       setView("produits");
     } else {
-      // ── Catalogue boutiques par catégorie ──
+      // â”€â”€ Catalogue boutiques par catÃ©gorie â”€â”€
       let req = supabase
         .from("boutiques")
         .select("id, nom, slug, logo_url, banniere_url, categorie, est_verifiee, note_moyenne, nombre_avis, adresse")
@@ -206,7 +206,7 @@ function CatalogueContent() {
       />
 
       <div className="container max-w-7xl mx-auto py-12 px-4 sm:px-6">
-        {/* ── Filtres catégories ─── */}
+        {/* â”€â”€ Filtres catÃ©gories â”€â”€â”€ */}
         <div className="flex flex-wrap items-center gap-3 mb-6">
           <button
             onClick={() => handleCategorie("")}
@@ -233,16 +233,16 @@ function CatalogueContent() {
           ))}
         </div>
 
-        {/* ── Header résultats ─── */}
+        {/* â”€â”€ Header rÃ©sultats â”€â”€â”€ */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
           <div>
             {activeQuery ? (
               <div>
                 <h1 style={{ fontFamily: "var(--font-syne)" }} className="text-xl font-bold text-[#1A1730]">
-                  Résultats pour "<span className="gradient-text">{activeQuery}</span>"
+                  RÃ©sultats pour "<span className="gradient-text">{activeQuery}</span>"
                 </h1>
                 {!loading && (
-                  <p className="text-gray-400 text-sm mt-0.5">{produits.length} produit(s) trouvé(s)</p>
+                  <p className="text-gray-400 text-sm mt-0.5">{produits.length} produit(s) trouvÃ©(s)</p>
                 )}
               </div>
             ) : (
@@ -288,7 +288,7 @@ function CatalogueContent() {
           </div>
         </div>
 
-        {/* Panneau filtres & tris avancés */}
+        {/* Panneau filtres & tris avancÃ©s */}
         {showFilters && (
           <div className="card p-6 mb-6 bg-white border border-gray-100 rounded-3xl shadow-lg space-y-5">
             <div className="flex flex-wrap items-center gap-6">
@@ -303,7 +303,7 @@ function CatalogueContent() {
                     value={prixMin}
                     onChange={(e) => setPrixMin(e.target.value)}
                   />
-                  <span className="text-gray-400 font-bold">‑</span>
+                  <span className="text-gray-400 font-bold">â€‘</span>
                   <input
                     type="number"
                     className="form-input text-xs rounded-xl"
@@ -322,13 +322,13 @@ function CatalogueContent() {
                   value={ville}
                   onChange={(e) => setVille(e.target.value)}
                 >
-                  <option value="">Toutes les villes / régions</option>
+                  <option value="">Toutes les villes / rÃ©gions</option>
                   <option value="Ouagadougou">Ouagadougou</option>
                   <option value="Bobo-Dioulasso">Bobo-Dioulasso</option>
                   <option value="Koudougou">Koudougou</option>
                   <option value="Ouahigouye">Ouahigouye</option>
                   <option value="Banfora">Banfora</option>
-                  <option value="Ziniaré">Ziniaré</option>
+                  <option value="ZiniarÃ©">ZiniarÃ©</option>
                 </select>
               </div>
 
@@ -341,8 +341,8 @@ function CatalogueContent() {
                     onChange={(e) => setNoteMin(e.target.value)}
                   >
                     <option value="">Tous les vendeurs</option>
-                    <option value="4">★★★★ 4★ et plus (Excellence)</option>
-                    <option value="3">★★★ 3★ et plus</option>
+                    <option value="4">â˜…â˜…â˜…â˜… 4â˜… et plus (Excellence)</option>
+                    <option value="3">â˜…â˜…â˜… 3â˜… et plus</option>
                   </select>
                 </div>
               )}
@@ -354,8 +354,8 @@ function CatalogueContent() {
                   value={tri}
                   onChange={(e) => setTri(e.target.value)}
                 >
-                  <option value="pertinence">Pertinence (Recommandé)</option>
-                  <option value="populaire">Popularité & Avis</option>
+                  <option value="pertinence">Pertinence (RecommandÃ©)</option>
+                  <option value="populaire">PopularitÃ© & Avis</option>
                   {view === "produits" && (
                     <>
                       <option value="prix_asc">Prix : moins cher au plus cher</option>
@@ -368,16 +368,16 @@ function CatalogueContent() {
 
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-gray-100">
               <button onClick={() => { setPrixMin(""); setPrixMax(""); setVille(""); setNoteMin(""); setTri("pertinence"); }} className="btn btn-ghost btn-sm px-5 rounded-xl text-xs font-bold text-gray-500">
-                Réinitialiser les filtres
+                RÃ©initialiser les filtres
               </button>
               <button onClick={fetchData} className="btn btn-primary btn-sm px-6 py-2 rounded-xl text-xs font-bold shadow-md">
-                ✓ Appliquer les critères
+                âœ“ Appliquer les critÃ¨res
               </button>
             </div>
           </div>
         )}
 
-        {/* ── Loading ─── */}
+        {/* â”€â”€ Loading â”€â”€â”€ */}
         {loading && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {Array.from({ length: 8 }).map((_, i) => (
@@ -393,16 +393,16 @@ function CatalogueContent() {
           </div>
         )}
 
-        {/* ── Résultats PRODUITS ─── */}
+        {/* â”€â”€ RÃ©sultats PRODUITS â”€â”€â”€ */}
         {!loading && view === "produits" && (
           <>
             {produits.length === 0 ? (
               <div className="text-center py-20">
-                <div className="text-5xl mb-4">🔍</div>
+                <div className="text-5xl mb-4">ðŸ”</div>
                 <h3 style={{ fontFamily: "var(--font-syne)" }} className="text-xl font-bold text-[#1A1730] mb-2">
-                  Aucun produit trouvé
+                  Aucun produit trouvÃ©
                 </h3>
-                <p className="text-gray-400">Essayez d'autres mots-clés ou explorez les boutiques</p>
+                <p className="text-gray-400">Essayez d'autres mots-clÃ©s ou explorez les boutiques</p>
                 <button onClick={clearSearch} className="btn btn-primary mt-4">
                   Voir toutes les boutiques
                 </button>
@@ -417,9 +417,9 @@ function CatalogueContent() {
                   >
                     <div className="h-48 bg-gray-100 relative overflow-hidden">
                       {prod.photos[0] ? (
-                        <img src={prod.photos[0]} alt={prod.titre} className="w-full h-full object-cover transition-transform duration-300 hover:scale-105" />
+                        <img loading="lazy" decoding="async" src={prod.photos[0]} alt={prod.titre} className="w-full h-full object-cover transition-transform duration-300 hover:scale-105" />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-4xl">📦</div>
+                        <div className="w-full h-full flex items-center justify-center text-4xl">ðŸ“¦</div>
                       )}
                       {prod.prix_promo && (
                         <span className="absolute top-2 left-2 badge badge-orange text-xs">Promo</span>
@@ -430,7 +430,7 @@ function CatalogueContent() {
                         <div className="product-card-boutique">
                           <Store size={11} />
                           {prod.boutiques.nom}
-                          {prod.boutiques.est_verifiee && <span className="text-green-500 text-xs">✓</span>}
+                          {prod.boutiques.est_verifiee && <span className="text-green-500 text-xs">âœ“</span>}
                         </div>
                       )}
                       <div className="product-card-title">{prod.titre}</div>
@@ -449,16 +449,16 @@ function CatalogueContent() {
           </>
         )}
 
-        {/* ── Résultats BOUTIQUES ─── */}
+        {/* â”€â”€ RÃ©sultats BOUTIQUES â”€â”€â”€ */}
         {!loading && view === "boutiques" && (
           <>
             {boutiques.length === 0 ? (
               <div className="text-center py-20">
-                <div className="text-5xl mb-4">🏪</div>
+                <div className="text-5xl mb-4">ðŸª</div>
                 <h3 style={{ fontFamily: "var(--font-syne)" }} className="text-xl font-bold text-[#1A1730] mb-2">
-                  Aucune boutique dans cette catégorie
+                  Aucune boutique dans cette catÃ©gorie
                 </h3>
-                <p className="text-gray-400 mb-4">Soyez le premier à ouvrir une boutique !</p>
+                <p className="text-gray-400 mb-4">Soyez le premier Ã  ouvrir une boutique !</p>
                 <Link href="/register?type=commercant" className="btn btn-primary no-underline">
                   Ouvrir ma boutique
                 </Link>
@@ -471,7 +471,7 @@ function CatalogueContent() {
                     href={`/boutique/${bout.slug}`}
                     className="shop-card no-underline block"
                   >
-                    {/* Bannière */}
+                    {/* BanniÃ¨re */}
                     <div
                       className="shop-card-banner relative"
                       style={{
@@ -481,7 +481,7 @@ function CatalogueContent() {
                       }}
                     >
                       {bout.logo_url ? (
-                        <img src={bout.logo_url} alt={bout.nom} className="shop-card-logo" />
+                        <img loading="lazy" decoding="async" src={bout.logo_url} alt={bout.nom} className="shop-card-logo" />
                       ) : (
                         <div className="shop-card-logo flex items-center justify-center text-2xl">
                           {getCategorieEmoji(bout.categorie)}
@@ -496,7 +496,7 @@ function CatalogueContent() {
                           <div className="shop-card-category">{getCategorieLabel(bout.categorie)}</div>
                         </div>
                         {bout.est_verifiee && (
-                          <span className="badge badge-green text-xs flex-shrink-0">✓ Vérifié</span>
+                          <span className="badge badge-green text-xs flex-shrink-0">âœ“ VÃ©rifiÃ©</span>
                         )}
                       </div>
 

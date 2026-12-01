@@ -40,7 +40,7 @@ export default function PublicUserProfilePage() {
       if (user) {
         setUserData(user);
 
-        // Si l'utilisateur est commerçant, charger sa boutique
+        // Si l'utilisateur est commerÃ§ant, charger sa boutique
         if (user.role === "commercant") {
           const { data: com } = await supabase
             .from("commercants")
@@ -81,7 +81,7 @@ export default function PublicUserProfilePage() {
           Utilisateur introuvable
         </h1>
         <p className="text-gray-500 mb-6 max-w-sm">
-          Ce profil n'existe pas ou a été désactivé.
+          Ce profil n'existe pas ou a Ã©tÃ© dÃ©sactivÃ©.
         </p>
         <button
           onClick={() => router.back()}
@@ -95,7 +95,7 @@ export default function PublicUserProfilePage() {
 
   const memberDate = userData.created_at
     ? new Date(userData.created_at).toLocaleDateString("fr-FR", { month: "long", year: "numeric" })
-    : "Récemment";
+    : "RÃ©cemment";
 
   return (
     <div className="min-h-screen bg-[#F5F5F7] py-10 px-4">
@@ -116,13 +116,13 @@ export default function PublicUserProfilePage() {
             {/* Avatar */}
             <div className="w-24 h-24 rounded-full mx-auto border-4 border-white shadow-md overflow-hidden bg-orange-100 flex items-center justify-center text-3xl font-black text-orange-700">
               {userData.photo_profil ? (
-                <img src={userData.photo_profil} alt="" className="w-full h-full object-cover" />
+                <img loading="lazy" decoding="async" src={userData.photo_profil} alt="" className="w-full h-full object-cover" />
               ) : (
                 (userData.nom_complet?.[0] || "U").toUpperCase()
               )}
             </div>
 
-            {/* Nom & Rôle */}
+            {/* Nom & RÃ´le */}
             <h1 style={{ fontFamily: "var(--font-syne)" }} className="text-2xl font-black text-[#1A1730] mt-4">
               {userData.nom_complet || "Utilisateur Vendam"}
             </h1>
@@ -133,14 +133,14 @@ export default function PublicUserProfilePage() {
                   ? "bg-orange-100 text-orange-700 border border-orange-200" 
                   : "bg-blue-100 text-blue-700 border border-blue-200"
               }`}>
-                {userData.role === "commercant" ? "🏪 Commerçant" : "🛒 Client Acheteur"}
+                {userData.role === "commercant" ? "ðŸª CommerÃ§ant" : "ðŸ›’ Client Acheteur"}
               </span>
               <span className="text-xs px-3 py-1 rounded-full bg-green-50 text-green-700 border border-green-200 font-semibold inline-flex items-center gap-1">
-                <CheckCircle2 size={12} /> Vérifié
+                <CheckCircle2 size={12} /> VÃ©rifiÃ©
               </span>
             </div>
 
-            {/* Détails : Ville & Date d'inscription */}
+            {/* DÃ©tails : Ville & Date d'inscription */}
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-500 mt-6 pt-6 border-t border-gray-100">
               <div className="flex items-center gap-1.5">
                 <MapPin size={16} className="text-orange-600" />
@@ -152,12 +152,12 @@ export default function PublicUserProfilePage() {
               </div>
             </div>
 
-            {/* Si commerçant : lien vers sa boutique */}
+            {/* Si commerÃ§ant : lien vers sa boutique */}
             {boutique && (
               <div className="mt-8 p-4 rounded-2xl bg-orange-50/60 border border-orange-200 flex items-center justify-between gap-4 text-left">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-xl bg-white border border-orange-200 flex items-center justify-center text-xl overflow-hidden flex-shrink-0">
-                    {boutique.logo_url ? <img src={boutique.logo_url} alt="" className="w-full h-full object-cover" /> : "🏪"}
+                    {boutique.logo_url ? <img loading="lazy" decoding="async" src={boutique.logo_url} alt="" className="w-full h-full object-cover" /> : "ðŸª"}
                   </div>
                   <div>
                     <h3 className="font-bold text-sm text-[#1A1730]">{boutique.nom}</h3>

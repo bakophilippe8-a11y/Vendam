@@ -21,7 +21,7 @@ export type Produit = {
   created_at: string;
 };
 
-// ─── Formulaire ajout/édition produit ───────────────────────
+// â”€â”€â”€ Formulaire ajout/Ã©dition produit â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export function ProduitForm({
   boutiqueId,
   produitEdite,
@@ -89,7 +89,7 @@ export function ProduitForm({
       const data = await res.json();
       if (data.description) setDescription(data.description);
     } catch {
-      setError("Erreur lors de la génération IA.");
+      setError("Erreur lors de la gÃ©nÃ©ration IA.");
     }
     setGeneratingDesc(false);
   };
@@ -122,7 +122,7 @@ export function ProduitForm({
 
       if (err) {
         console.error("Supabase Error:", err);
-        setError(err.message || "Erreur inconnue lors de l'enregistrement en base de données.");
+        setError(err.message || "Erreur inconnue lors de l'enregistrement en base de donnÃ©es.");
       } else {
         onSuccess();
       }
@@ -146,7 +146,7 @@ export function ProduitForm({
         {/* Titre */}
         <div className="form-group md:col-span-2">
           <label className="form-label">Nom du produit *</label>
-          <input className="form-input" placeholder="Ex: Robe en Wax imprimé fleuri" value={titre} onChange={(e) => setTitre(e.target.value)} />
+          <input className="form-input" placeholder="Ex: Robe en Wax imprimÃ© fleuri" value={titre} onChange={(e) => setTitre(e.target.value)} />
         </div>
 
         {/* Description avec IA */}
@@ -157,19 +157,19 @@ export function ProduitForm({
               <button type="button" onClick={() => handleGenerateDesc(false)} disabled={generatingDesc}
                 className="btn btn-secondary btn-sm gap-1 text-xs">
                 {generatingDesc ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} />}
-                Générer IA
+                GÃ©nÃ©rer IA
               </button>
               {description && (
                 <button type="button" onClick={() => handleGenerateDesc(true)} disabled={generatingDesc}
                   className="btn btn-ghost btn-sm gap-1 text-xs">
-                  <RefreshCw size={12} /> Améliorer
+                  <RefreshCw size={12} /> AmÃ©liorer
                 </button>
               )}
             </div>
           </div>
           <textarea
             className="form-input form-textarea"
-            placeholder="Décrivez votre produit ou laissez l'IA le faire pour vous..."
+            placeholder="DÃ©crivez votre produit ou laissez l'IA le faire pour vous..."
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             style={{ minHeight: 100 }}
@@ -200,11 +200,11 @@ export function ProduitForm({
           <div className="flex flex-wrap gap-2">
             {photos.map((url, i) => (
               <div key={i} className="relative w-16 h-16 rounded-xl overflow-hidden border border-gray-200">
-                <img src={url} alt="" className="w-full h-full object-cover" />
+                <img loading="lazy" decoding="async" src={url} alt="" className="w-full h-full object-cover" />
                 <button
                   onClick={() => setPhotos(photos.filter((_, j) => j !== i))}
                   className="absolute top-0.5 right-0.5 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs"
-                >×</button>
+                >Ã—</button>
               </div>
             ))}
             <button
@@ -237,7 +237,7 @@ export function ProduitForm({
   );
 }
 
-// ─── Page Produits ────────────────────────────────────────────
+// â”€â”€â”€ Page Produits â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export default function ProduitsPage() {
   const [boutique, setBoutique] = useState<{ id: string; nom: string } | null>(null);
   const [produits, setProduits] = useState<Produit[]>([]);
@@ -266,7 +266,7 @@ export default function ProduitsPage() {
 
       let { data: bout } = await supabase.from("boutiques").select("id, nom, est_verifiee").eq("commercant_id", com.id).single();
       
-      // Auto-réparation si la boutique n'existe pas (par ex. compte de test incomplet)
+      // Auto-rÃ©paration si la boutique n'existe pas (par ex. compte de test incomplet)
       if (!bout) {
         const { data: newBout, error: insertErr } = await supabase.from("boutiques").insert({
           commercant_id: com.id,
@@ -279,7 +279,7 @@ export default function ProduitsPage() {
         if (newBout) {
           bout = newBout;
         } else if (insertErr) {
-          setAutoRepairError(insertErr.message || "Erreur de création de boutique par défaut");
+          setAutoRepairError(insertErr.message || "Erreur de crÃ©ation de boutique par dÃ©faut");
         }
       }
 
@@ -344,7 +344,7 @@ export default function ProduitsPage() {
             Mes Produits
           </h1>
           <p className="text-gray-500 text-base md:text-lg mt-2">
-            Gérez et optimisez votre catalogue avec une présentation professionnelle haute définition
+            GÃ©rez et optimisez votre catalogue avec une prÃ©sentation professionnelle haute dÃ©finition
           </p>
         </div>
         <button
@@ -363,7 +363,7 @@ export default function ProduitsPage() {
             <div className="text-3xl font-extrabold text-[#1A1730] mt-2" style={{ fontFamily: "var(--font-syne)" }}>{produits.length}</div>
             {isPremium && (
               <span className="text-xs text-amber-700 font-bold mt-1 inline-flex items-center gap-1">
-                ⭐ Sceau Certifié Or actif sur vos fiches
+                â­ Sceau CertifiÃ© Or actif sur vos fiches
               </span>
             )}
           </div>
@@ -381,7 +381,7 @@ export default function ProduitsPage() {
             <span className="text-xs text-gray-400 font-medium mt-1 inline-block">Valeur marchande brute</span>
           </div>
           <div className="w-14 h-14 rounded-2xl bg-green-50 text-green-600 flex items-center justify-center font-bold text-xl shadow-inner flex-shrink-0">
-            💰
+            ðŸ’°
           </div>
         </div>
 
@@ -391,10 +391,10 @@ export default function ProduitsPage() {
             <div className="text-3xl font-extrabold text-[#1A1730] mt-2" style={{ fontFamily: "var(--font-syne)" }}>
               {produits.filter(p => p.prix_promo !== null).length}
             </div>
-            <span className="text-xs text-orange-500 font-semibold mt-1 inline-block">🔥 Attire +40% de conversion</span>
+            <span className="text-xs text-orange-500 font-semibold mt-1 inline-block">ðŸ”¥ Attire +40% de conversion</span>
           </div>
           <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-xl shadow-inner flex-shrink-0">
-            ⭐
+            â­
           </div>
         </div>
       </div>
@@ -411,7 +411,7 @@ export default function ProduitsPage() {
         ) : (
           <div className="alert alert-error mb-8">
             <h3 className="font-bold">Impossible de charger votre boutique</h3>
-            <p>Une erreur critique est survenue lors de la tentative de création automatique de votre boutique de test :</p>
+            <p>Une erreur critique est survenue lors de la tentative de crÃ©ation automatique de votre boutique de test :</p>
             <code className="block mt-2 p-2 bg-red-900/10 rounded">{autoRepairError || "Erreur inconnue"}</code>
             <p className="mt-2 text-sm">Veuillez me renvoyer ce code d'erreur rouge pour que je le corrige.</p>
           </div>
@@ -428,28 +428,28 @@ export default function ProduitsPage() {
 
             <div className="space-y-3">
               <span className="badge bg-orange-100 text-[#E8541A] border border-orange-200 font-extrabold uppercase tracking-wider px-4 py-1.5 text-xs inline-block shadow-sm">
-                🚀 INTÉGRATION MARCHAND VENDAM
+                ðŸš€ INTÃ‰GRATION MARCHAND VENDAM
               </span>
               <h2 style={{ fontFamily: "var(--font-syne)" }} className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">
-                Votre vitrine professionnelle est prête pour le lancement
+                Votre vitrine professionnelle est prÃªte pour le lancement
               </h2>
               <p className="text-gray-500 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
-                Ajoutez vos articles et transformez votre boutique en un canal de vente haute conversion connecté aux agrégateurs de paiement africains.
+                Ajoutez vos articles et transformez votre boutique en un canal de vente haute conversion connectÃ© aux agrÃ©gateurs de paiement africains.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-white/10 text-left">
               <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-                <div className="text-orange-400 font-bold text-lg mb-1 flex items-center gap-2"><span>📸</span> Photos HD</div>
-                <p className="text-sm text-white/60 leading-relaxed">Présentation visuelle valorisante en haute définition sur chaque appareil client.</p>
+                <div className="text-orange-400 font-bold text-lg mb-1 flex items-center gap-2"><span>ðŸ“¸</span> Photos HD</div>
+                <p className="text-sm text-white/60 leading-relaxed">PrÃ©sentation visuelle valorisante en haute dÃ©finition sur chaque appareil client.</p>
               </div>
               <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-                <div className="text-amber-400 font-bold text-lg mb-1 flex items-center gap-2"><span>⚡</span> IA Marketing</div>
-                <p className="text-sm text-white/60 leading-relaxed">Génération automatique d'arguments de vente persuasifs par intelligence artificielle.</p>
+                <div className="text-amber-400 font-bold text-lg mb-1 flex items-center gap-2"><span>âš¡</span> IA Marketing</div>
+                <p className="text-sm text-white/60 leading-relaxed">GÃ©nÃ©ration automatique d'arguments de vente persuasifs par intelligence artificielle.</p>
               </div>
               <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-                <div className="text-green-400 font-bold text-lg mb-1 flex items-center gap-2"><span>💳</span> Encaissement Direct</div>
-                <p className="text-sm text-white/60 leading-relaxed">Paiement instantané par Mobile Money (Orange, Moov, Coris Bank) & WhatsApp.</p>
+                <div className="text-green-400 font-bold text-lg mb-1 flex items-center gap-2"><span>ðŸ’³</span> Encaissement Direct</div>
+                <p className="text-sm text-white/60 leading-relaxed">Paiement instantanÃ© par Mobile Money (Orange, Moov, Coris Bank) & WhatsApp.</p>
               </div>
             </div>
 
@@ -458,7 +458,7 @@ export default function ProduitsPage() {
                 onClick={() => { setShowForm(true); setEditProduit(undefined); }} 
                 className="btn btn-primary px-10 py-5 rounded-2xl shadow-2xl font-extrabold text-lg active:scale-95 transition-all cursor-pointer inline-flex items-center gap-3"
               >
-                <Plus size={24} /> Créer mon premier produit maintenant
+                <Plus size={24} /> CrÃ©er mon premier produit maintenant
               </button>
             </div>
           </div>
@@ -470,14 +470,14 @@ export default function ProduitsPage() {
                 {/* Image */}
                 <div className="h-52 bg-gray-100 relative">
                   {prod.photos[0] ? (
-                    <img src={prod.photos[0]} alt={prod.titre} className="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src={prod.photos[0]} alt={prod.titre} className="w-full h-full object-cover" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
                       <ImageIcon size={32} className="text-gray-300" />
                     </div>
                   )}
                   <div className="absolute top-2 right-2 flex gap-1">
-                    {!prod.est_actif && <span className="badge badge-gray text-xs">Masqué</span>}
+                    {!prod.est_actif && <span className="badge badge-gray text-xs">MasquÃ©</span>}
                     {prod.prix_promo && <span className="badge badge-orange text-xs">Promo</span>}
                   </div>
                 </div>

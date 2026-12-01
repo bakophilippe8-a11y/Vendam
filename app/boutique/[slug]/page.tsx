@@ -186,7 +186,7 @@ export default function PublicBoutiquePage() {
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#FFFBF8] p-4 text-center">
         <Store size={64} className="text-gray-300 mb-4" />
         <h1 className="text-2xl font-bold text-[#1A1730] mb-2" style={{ fontFamily: "var(--font-syne)" }}>Boutique introuvable</h1>
-        <p className="text-gray-400 max-w-sm mb-6">Cette boutique n'existe pas ou a été désactivée temporairement.</p>
+        <p className="text-gray-400 max-w-sm mb-6">Cette boutique n'existe pas ou a Ã©tÃ© dÃ©sactivÃ©e temporairement.</p>
         <Link href="/catalogue" className="btn btn-primary no-underline">Retour au catalogue</Link>
       </div>
     );
@@ -214,8 +214,8 @@ export default function PublicBoutiquePage() {
           {/* Logo */}
           <div className="w-24 h-24 md:w-32 md:h-32 rounded-2xl border-4 border-white shadow-md bg-white overflow-hidden flex-shrink-0 flex items-center justify-center text-4xl">
             {boutique.logo_url ? (
-              <img src={boutique.logo_url} alt="" className="w-full h-full object-cover" />
-            ) : "🏪"}
+              <img loading="lazy" decoding="async" src={boutique.logo_url} alt="" className="w-full h-full object-cover" />
+            ) : "ðŸª"}
           </div>
 
           {/* Details */}
@@ -226,12 +226,12 @@ export default function PublicBoutiquePage() {
                   {boutique.nom}
                 </h1>
                 {boutique.est_verifiee && (
-                  <span className="badge badge-green text-xs">✓ Boutique Vérifiée</span>
+                  <span className="badge badge-green text-xs">âœ“ Boutique VÃ©rifiÃ©e</span>
                 )}
                 <span className="badge badge-orange text-xs">{getCategorieLabel(boutique.categorie)}</span>
               </div>
 
-              {/* Bouton S'abonner interactif connecté à la base réelle */}
+              {/* Bouton S'abonner interactif connectÃ© Ã  la base rÃ©elle */}
               <button
                 onClick={handleSubscribe}
                 disabled={subLoading}
@@ -242,7 +242,7 @@ export default function PublicBoutiquePage() {
                 }`}
               >
                 {isSubscribed ? <Check size={16} /> : <Users size={16} />}
-                <span>{isSubscribed ? "Abonné(e)" : "S'abonner"}</span>
+                <span>{isSubscribed ? "AbonnÃ©(e)" : "S'abonner"}</span>
                 <span className={`text-xs px-2 py-0.5 rounded-full ${isSubscribed ? "bg-gray-200 text-gray-700" : "bg-white/20 text-white"}`}>
                   {subCount}
                 </span>
@@ -250,7 +250,7 @@ export default function PublicBoutiquePage() {
             </div>
 
             <p className="text-gray-500 text-sm md:text-base leading-relaxed max-w-2xl">
-              {boutique.description || "Bienvenue dans notre boutique ! Retrouvez nos produits de qualité en vente directe."}
+              {boutique.description || "Bienvenue dans notre boutique ! Retrouvez nos produits de qualitÃ© en vente directe."}
             </p>
 
             <div className="flex flex-wrap gap-4 text-xs text-gray-400 font-semibold pt-1">
@@ -303,11 +303,11 @@ export default function PublicBoutiquePage() {
                 : "border-transparent text-gray-400 hover:text-gray-600"
             }`}
           >
-            À propos & Contact
+            Ã€ propos & Contact
           </button>
         </div>
 
-        {/* ── Tab: PRODUITS ── */}
+        {/* â”€â”€ Tab: PRODUITS â”€â”€ */}
         {activeTab === "produits" && (
           <div>
             {produits.length === 0 ? (
@@ -326,9 +326,9 @@ export default function PublicBoutiquePage() {
                   >
                     <div className="h-52 bg-gray-100 relative overflow-hidden">
                       {prod.photos[0] ? (
-                        <img src={prod.photos[0]} alt={prod.titre} className="w-full h-full object-cover transition-transform hover:scale-105 duration-300" />
+                        <img loading="lazy" decoding="async" src={prod.photos[0]} alt={prod.titre} className="w-full h-full object-cover transition-transform hover:scale-105 duration-300" />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-3xl">📦</div>
+                        <div className="w-full h-full flex items-center justify-center text-3xl">ðŸ“¦</div>
                       )}
                       {prod.prix_promo && (
                         <span className="absolute top-2 left-2 badge badge-orange text-xs">Promo</span>
@@ -348,20 +348,20 @@ export default function PublicBoutiquePage() {
           </div>
         )}
 
-        {/* ── Tab: GALERIE ── */}
+        {/* â”€â”€ Tab: GALERIE â”€â”€ */}
         {activeTab === "galerie" && (
           <div>
             {galerie.length === 0 ? (
               <div className="card p-12 text-center">
-                <div className="text-4xl mb-3">🖼️</div>
+                <div className="text-4xl mb-3">ðŸ–¼ï¸</div>
                 <h3 className="text-lg font-bold text-[#1A1730] mb-1" style={{ fontFamily: "var(--font-syne)" }}>Galerie vide</h3>
-                <p className="text-gray-400 text-sm">Le commerçant n'a pas encore ajouté de photos libres de son atelier ou magasin.</p>
+                <p className="text-gray-400 text-sm">Le commerÃ§ant n'a pas encore ajoutÃ© de photos libres de son atelier ou magasin.</p>
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                 {galerie.map((img) => (
                   <div key={img.id} className="card overflow-hidden group relative">
-                    <img src={img.url_photo} alt="" className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105" />
+                    <img loading="lazy" decoding="async" src={img.url_photo} alt="" className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105" />
                     {img.legende && (
                       <div className="absolute inset-x-0 bottom-0 bg-black/60 p-2 text-white text-xs backdrop-blur-sm truncate">
                         {img.legende}
@@ -374,16 +374,16 @@ export default function PublicBoutiquePage() {
           </div>
         )}
 
-        {/* ── Tab: INFOS ── */}
+        {/* â”€â”€ Tab: INFOS â”€â”€ */}
         {activeTab === "infos" && (
           <div className="grid md:grid-cols-3 gap-8">
             <div className="md:col-span-2 space-y-6">
               <div className="card p-6">
                 <h3 className="font-bold text-lg text-[#1A1730] mb-4" style={{ fontFamily: "var(--font-syne)" }}>
-                  Description de l'activité
+                  Description de l'activitÃ©
                 </h3>
                 <p className="text-gray-600 text-sm leading-relaxed whitespace-pre-wrap">
-                  {boutique.description || "Aucune description détaillée fournie."}
+                  {boutique.description || "Aucune description dÃ©taillÃ©e fournie."}
                 </p>
               </div>
 
@@ -409,7 +409,7 @@ export default function PublicBoutiquePage() {
                         <Phone size={16} />
                       </div>
                       <div>
-                        <div className="text-xs text-gray-400">Téléphone</div>
+                        <div className="text-xs text-gray-400">TÃ©lÃ©phone</div>
                         <a href={`tel:${boutique.commercants.telephone}`} className="text-[#1A1730] hover:text-orange-500 no-underline">
                           {boutique.commercants.telephone}
                         </a>
@@ -439,7 +439,7 @@ export default function PublicBoutiquePage() {
                     Garantie Vendam
                   </h4>
                   <p className="text-gray-400 text-xs leading-relaxed">
-                    Les transactions sur Vendam sont sécurisées. Les avis des clients sont 100% vérifiés et réels.
+                    Les transactions sur Vendam sont sÃ©curisÃ©es. Les avis des clients sont 100% vÃ©rifiÃ©s et rÃ©els.
                   </p>
                 </div>
               </div>

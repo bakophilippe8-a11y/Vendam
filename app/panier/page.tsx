@@ -25,8 +25,15 @@ type CartItem = {
 export default function CartPage() {
   const router = useRouter();
 
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      return JSON.parse(localStorage.getItem("vendam_cart") ?? "[]");
+    } catch {
+      return [];
+    }
+  });
+  const [loading, setLoading] = useState(false);
   const [placingOrder, setPlacingOrder] = useState(false);
   const [successOrder, setSuccessOrder] = useState<string | null>(null);
 
@@ -41,15 +48,6 @@ export default function CartPage() {
 
   const [moyenPaiement, setMoyenPaiement] = useState("orange_money");
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    const storedCart = JSON.parse(localStorage.getItem("vendam_cart") ?? "[]");
-    setCart(storedCart);
-    setLoading(false);
-
-    // Auto-fill form if user is logged in
-    loadUserProfile();
-  }, []);
 
   async function loadUserProfile() {
     const supabase = createClient();
@@ -72,6 +70,11 @@ export default function CartPage() {
       }
     }
   }
+
+  useEffect(() => {
+    // Pré-remplissage du formulaire si l'utilisateur est connecté.
+    void loadUserProfile();
+  }, []);
 
   const handleQuantity = (id: string, nextQty: number) => {
     if (nextQty < 1) return;
@@ -132,7 +135,7 @@ export default function CartPage() {
         .single();
 
       if (orderErr || !order) {
-        throw new Error(orderErr?.message ?? "Erreur lors de la création de la commande.");
+        throw new Error(orderErr?.message ?? "Erreur lors de la crÃ©ation de la commande.");
       }
 
       // 2. Create order items
@@ -188,12 +191,12 @@ export default function CartPage() {
           <div className="w-16 h-16 rounded-full bg-green-100 text-green-500 flex items-center justify-center mb-6">
             <CheckCircle2 size={36} />
           </div>
-          <h1 className="text-2xl font-bold text-[#1A1730] mb-2" style={{ fontFamily: "var(--font-syne)" }}>Commande validée !</h1>
+          <h1 className="text-2xl font-bold text-[#1A1730] mb-2" style={{ fontFamily: "var(--font-syne)" }}>Commande validÃ©e !</h1>
           <p className="text-gray-500 text-sm mb-4 leading-relaxed">
-            Votre commande numéro <strong className="text-gray-800 font-mono">#{successOrder.slice(0, 8)}</strong> a bien été enregistrée.
+            Votre commande numÃ©ro <strong className="text-gray-800 font-mono">#{successOrder.slice(0, 8)}</strong> a bien Ã©tÃ© enregistrÃ©e.
           </p>
           <div className="p-4 bg-orange-50 border border-orange-100 rounded-xl text-left text-xs text-orange-800 leading-relaxed mb-6">
-            💡 <strong>Prochaine étape :</strong> Le commerçant a été notifié de votre commande. Vous serez contacté(e) sous peu au numéro <strong>{form.telephone}</strong> pour organiser la livraison.
+            ðŸ’¡ <strong>Prochaine Ã©tape :</strong> Le commerÃ§ant a Ã©tÃ© notifiÃ© de votre commande. Vous serez contactÃ©(e) sous peu au numÃ©ro <strong>{form.telephone}</strong> pour organiser la livraison.
           </div>
           <div className="flex flex-col gap-2 w-full">
             <Link href="/catalogue" className="btn btn-primary no-underline justify-center">Retourner aux achats</Link>
@@ -212,7 +215,7 @@ export default function CartPage() {
           <div className="card p-16 text-center max-w-lg mx-auto">
             <ShoppingBag size={64} className="text-gray-300 mx-auto mb-4" />
             <h2 className="text-xl font-bold text-[#1A1730] mb-2" style={{ fontFamily: "var(--font-syne)" }}>Votre panier est vide</h2>
-            <p className="text-gray-400 mb-6 text-sm">Découvrez nos commerçants locaux et ajoutez des produits au panier pour commander.</p>
+            <p className="text-gray-400 mb-6 text-sm">DÃ©couvrez nos commerÃ§ants locaux et ajoutez des produits au panier pour commander.</p>
             <Link href="/catalogue" className="btn btn-primary no-underline">Explorer les boutiques</Link>
           </div>
         ) : (
@@ -220,14 +223,14 @@ export default function CartPage() {
             
             {/* Cart Items */}
             <div className="lg:col-span-2 space-y-4">
-              <h2 className="text-lg font-bold text-[#1A1730] mb-4" style={{ fontFamily: "var(--font-syne)" }}>Articles selectionnés</h2>
+              <h2 className="text-lg font-bold text-[#1A1730] mb-4" style={{ fontFamily: "var(--font-syne)" }}>Articles selectionnÃ©s</h2>
               {cart.map((item) => (
                 <div key={item.id} className="card p-6 sm:p-7 bg-white border border-gray-200/80 shadow-md rounded-2xl flex items-center gap-6">
                   {/* Photo */}
                   <div className="w-20 h-20 bg-gray-100 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center text-2xl">
                     {item.photo ? (
-                      <img src={item.photo} alt={item.titre} className="w-full h-full object-cover" />
-                    ) : "📦"}
+                      <img loading="lazy" decoding="async" src={item.photo} alt={item.titre} className="w-full h-full object-cover" />
+                    ) : "ðŸ“¦"}
                   </div>
 
                   {/* Details */}
@@ -259,7 +262,7 @@ export default function CartPage() {
 
             {/* Checkout Form */}
             <div className="space-y-6">
-              <h2 className="text-lg font-bold text-[#1A1730] mb-4" style={{ fontFamily: "var(--font-syne)" }}>Détails de livraison</h2>
+              <h2 className="text-lg font-bold text-[#1A1730] mb-4" style={{ fontFamily: "var(--font-syne)" }}>DÃ©tails de livraison</h2>
               
               <div className="card p-6 bg-white border-0 shadow-md">
                 {error && <div className="alert alert-error mb-4">{error}</div>}
@@ -267,11 +270,11 @@ export default function CartPage() {
                 <form onSubmit={handleSubmitOrder} className="space-y-4">
                   <div className="form-group mb-0">
                     <label className="form-label">Nom complet *</label>
-                    <input type="text" className="form-input" placeholder="Fatima Ouédraogo" value={form.nomComplet} onChange={(e) => updateForm("nomComplet", e.target.value)} required />
+                    <input type="text" className="form-input" placeholder="Fatima OuÃ©draogo" value={form.nomComplet} onChange={(e) => updateForm("nomComplet", e.target.value)} required />
                   </div>
                   
                   <div className="form-group mb-0">
-                    <label className="form-label">Téléphone de livraison *</label>
+                    <label className="form-label">TÃ©lÃ©phone de livraison *</label>
                     <input type="tel" className="form-input" placeholder="+226 70 00 00 00" value={form.telephone} onChange={(e) => updateForm("telephone", e.target.value)} required />
                   </div>
 
@@ -286,12 +289,12 @@ export default function CartPage() {
 
                   <div className="form-group mb-0">
                     <label className="form-label">Adresse / Secteur de livraison *</label>
-                    <input type="text" className="form-input" placeholder="Secteur 28, à côté de la pharmacie" value={form.adresse} onChange={(e) => updateForm("adresse", e.target.value)} required />
+                    <input type="text" className="form-input" placeholder="Secteur 28, Ã  cÃ´tÃ© de la pharmacie" value={form.adresse} onChange={(e) => updateForm("adresse", e.target.value)} required />
                   </div>
 
                   <div className="form-group mb-0">
                     <label className="form-label">Notes pour le livreur <span className="text-gray-400">(optionnel)</span></label>
-                    <textarea className="form-input" style={{ minHeight: 60 }} placeholder="Ex: Livraison l'après-midi uniquement..." value={form.notes} onChange={(e) => updateForm("notes", e.target.value)} />
+                    <textarea className="form-input" style={{ minHeight: 60 }} placeholder="Ex: Livraison l'aprÃ¨s-midi uniquement..." value={form.notes} onChange={(e) => updateForm("notes", e.target.value)} />
                   </div>
 
                   {/* Moyen de paiement */}
@@ -316,10 +319,10 @@ export default function CartPage() {
                     </div>
                     <div className="flex justify-between text-sm text-gray-500 font-medium">
                       <span>Livraison</span>
-                      <span className="text-green-500">À régler au livreur</span>
+                      <span className="text-green-500">Ã€ rÃ©gler au livreur</span>
                     </div>
                     <div className="flex justify-between text-base font-extrabold text-[#1A1730] pt-2 border-t border-dashed border-gray-100">
-                      <span>Total à payer</span>
+                      <span>Total Ã  payer</span>
                       <span className="text-orange-500 font-display text-lg">{formatPrix(subtotal)}</span>
                     </div>
                   </div>
@@ -340,11 +343,11 @@ export default function CartPage() {
               <div className="p-4 rounded-xl border border-orange-50 bg-orange-50/10 space-y-2.5 text-xs leading-relaxed text-gray-500">
                 <div className="flex gap-2">
                   <ShieldCheck size={16} className="text-orange-500 flex-shrink-0" />
-                  <p><strong>Paiement Mobile Money :</strong> Le commerçant vous contactera pour organiser le paiement et la livraison.</p>
+                  <p><strong>Paiement Mobile Money :</strong> Le commerÃ§ant vous contactera pour organiser le paiement et la livraison.</p>
                 </div>
                 <div className="flex gap-2">
                   <MapPin size={16} className="text-orange-500 flex-shrink-0" />
-                  <p><strong>Achat Local :</strong> Vous achetez directement auprès d'un entrepreneur vérifié au Burkina Faso.</p>
+                  <p><strong>Achat Local :</strong> Vous achetez directement auprÃ¨s d'un entrepreneur vÃ©rifiÃ© au Burkina Faso.</p>
                 </div>
               </div>
             </div>

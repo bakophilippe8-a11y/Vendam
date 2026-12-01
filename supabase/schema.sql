@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS boutiques (
     'restauration_food',
     'mode & vetements',
     'maison & decoration',
-    'location de voiture'
+    'location de voiture',
     'autre'
   )),
   adresse TEXT,
@@ -147,7 +147,7 @@ CREATE TABLE IF NOT EXISTS commande_items (
   boutique_id UUID REFERENCES boutiques(id) NOT NULL,
   quantite INTEGER NOT NULL DEFAULT 1,
   prix_unitaire DECIMAL(12, 0) NOT NULL,
-  montant_commercant DECIMAL(12, 0) NOT NULL,  -- 90% du prix
+  montant_commercant DECIMAL(12, 0) NOT NULL,  -- montant net selon le taux de commission du plan du vendeur
   variante_choisie JSONB DEFAULT '{}'
 );
 
@@ -241,63 +241,246 @@ CREATE TABLE IF NOT EXISTS liens_affiliation (
 -- ROW LEVEL SECURITY (RLS)
 -- ============================================================
 
--- Activer RLS sur toutes les tables sensibles
+-- Table des administrateurs. Aucune policy n'est définie volontairement :
+-- seul le rôle service_role (côté serveur) peut y lire/écrire.
+CREATE TABLE IF NOT EXISTS public.admins (
+  utilisateur_id UUID PRIMARY KEY REFERENCES public.utilisateurs(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+ALTER TABLE public.admins ENABLE ROW LEVEL SECURITY;
+
+-- Vérification du rôle admin, utilisable depuis les politiques RLS.
+CREATE OR REPLACE FUNCTION public.is_admin()
+RETURNS BOOLEAN
+LANGUAGE sql
+SECURITY DEFINER
+SET search_path = public
+STABLE
+AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.admins WHERE utilisateur_id = auth.uid()
+  );
+$$;
+
+-- Empêche un vendeur de modifier lui-même son abonnement ou sa date d'expiration.
+CREATE OR REPLACE FUNCTION public.guard_commercant_privileged_fields()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  IF NOT public.is_admin() AND (
+    NEW.type_abonnement IS DISTINCT FROM OLD.type_abonnement OR
+    NEW.date_expiration_premium IS DISTINCT FROM OLD.date_expiration_premium OR
+    NEW.kyc_verifie IS DISTINCT FROM OLD.kyc_verifie
+  ) THEN
+    RAISE EXCEPTION 'Modification non autorisée de l abonnement ou du statut KYC';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS commercants_privileged_fields_guard ON public.commercants;
+CREATE TRIGGER commercants_privileged_fields_guard
+  BEFORE UPDATE ON public.commercants
+  FOR EACH ROW EXECUTE FUNCTION public.guard_commercant_privileged_fields();
+
+-- Empêche la modification des montants d'une commande après sa création.
+CREATE OR REPLACE FUNCTION public.guard_order_amounts()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  IF NOT public.is_admin() AND (
+    NEW.client_id IS DISTINCT FROM OLD.client_id OR
+    NEW.montant_total IS DISTINCT FROM OLD.montant_total OR
+    NEW.commission_vendam IS DISTINCT FROM OLD.commission_vendam
+  ) THEN
+    RAISE EXCEPTION 'Les montants d une commande ne peuvent pas être modifiés';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS commandes_amounts_guard ON public.commandes;
+CREATE TRIGGER commandes_amounts_guard
+  BEFORE UPDATE ON public.commandes
+  FOR EACH ROW EXECUTE FUNCTION public.guard_order_amounts();
+
+-- Activer RLS sur TOUTES les tables (y compris celles qui n'en avaient pas).
 ALTER TABLE utilisateurs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE commercants ENABLE ROW LEVEL SECURITY;
 ALTER TABLE boutiques ENABLE ROW LEVEL SECURITY;
+ALTER TABLE galerie_boutique ENABLE ROW LEVEL SECURITY;
 ALTER TABLE produits ENABLE ROW LEVEL SECURITY;
 ALTER TABLE commandes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE commande_items ENABLE ROW LEVEL SECURITY;
+ALTER TABLE transactions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE avis ENABLE ROW LEVEL SECURITY;
 ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
+ALTER TABLE campagnes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE retraits ENABLE ROW LEVEL SECURITY;
+ALTER TABLE liens_affiliation ENABLE ROW LEVEL SECURITY;
 
--- Utilisateurs : lecture de son propre profil
+-- Utilisateurs
+DROP POLICY IF EXISTS "utilisateurs_select_own" ON utilisateurs;
 CREATE POLICY "utilisateurs_select_own" ON utilisateurs
-  FOR SELECT USING (auth.uid() = id);
+  FOR SELECT USING (auth.uid() = id OR public.is_admin());
+DROP POLICY IF EXISTS "utilisateurs_update_own" ON utilisateurs;
 CREATE POLICY "utilisateurs_update_own" ON utilisateurs
-  FOR UPDATE USING (auth.uid() = id);
+  FOR UPDATE USING (auth.uid() = id OR public.is_admin())
+  WITH CHECK (auth.uid() = id OR public.is_admin());
+DROP POLICY IF EXISTS "utilisateurs_insert_own" ON utilisateurs;
 CREATE POLICY "utilisateurs_insert_own" ON utilisateurs
   FOR INSERT WITH CHECK (auth.uid() = id);
 
--- Commerçants : lecture publique, écriture par le propriétaire
-CREATE POLICY "commercants_select_public" ON commercants
-  FOR SELECT USING (TRUE);
+-- Commerçants
+DROP POLICY IF EXISTS "commercants_select_public" ON commercants;
+CREATE POLICY "commercants_select_public" ON commercants FOR SELECT USING (TRUE);
+DROP POLICY IF EXISTS "commercants_insert_own" ON commercants;
 CREATE POLICY "commercants_insert_own" ON commercants
   FOR INSERT WITH CHECK (utilisateur_id = auth.uid());
+DROP POLICY IF EXISTS "commercants_update_own" ON commercants;
 CREATE POLICY "commercants_update_own" ON commercants
-  FOR UPDATE USING (utilisateur_id = auth.uid());
+  FOR UPDATE USING (utilisateur_id = auth.uid() OR public.is_admin())
+  WITH CHECK (utilisateur_id = auth.uid() OR public.is_admin());
+DROP POLICY IF EXISTS "commercants_delete_own" ON commercants;
 CREATE POLICY "commercants_delete_own" ON commercants
   FOR DELETE USING (utilisateur_id = auth.uid());
 
--- Boutiques : lecture publique, écriture par le commerçant propriétaire
+-- Boutiques et galerie
+DROP POLICY IF EXISTS "boutiques_select_public" ON boutiques;
 CREATE POLICY "boutiques_select_public" ON boutiques
-  FOR SELECT USING (est_active = TRUE);
+  FOR SELECT USING (est_active = TRUE OR public.is_admin());
+DROP POLICY IF EXISTS "boutiques_manage_own" ON boutiques;
 CREATE POLICY "boutiques_manage_own" ON boutiques
   FOR ALL USING (
-    commercant_id IN (
+    public.is_admin() OR commercant_id IN (
+      SELECT id FROM commercants WHERE utilisateur_id = auth.uid()
+    )
+  )
+  WITH CHECK (
+    public.is_admin() OR commercant_id IN (
       SELECT id FROM commercants WHERE utilisateur_id = auth.uid()
     )
   );
-
--- Produits : lecture publique, écriture par le commerçant propriétaire
-CREATE POLICY "produits_select_public" ON produits
-  FOR SELECT USING (est_actif = TRUE);
-CREATE POLICY "produits_manage_own" ON produits
+DROP POLICY IF EXISTS "galerie_select_public" ON galerie_boutique;
+CREATE POLICY "galerie_select_public" ON galerie_boutique FOR SELECT USING (TRUE);
+DROP POLICY IF EXISTS "galerie_manage_own" ON galerie_boutique;
+CREATE POLICY "galerie_manage_own" ON galerie_boutique
   FOR ALL USING (
-    boutique_id IN (
-      SELECT b.id FROM boutiques b
-      JOIN commercants c ON b.commercant_id = c.id
+    public.is_admin() OR boutique_id IN (
+      SELECT b.id FROM boutiques b JOIN commercants c ON b.commercant_id = c.id
+      WHERE c.utilisateur_id = auth.uid()
+    )
+  )
+  WITH CHECK (
+    public.is_admin() OR boutique_id IN (
+      SELECT b.id FROM boutiques b JOIN commercants c ON b.commercant_id = c.id
       WHERE c.utilisateur_id = auth.uid()
     )
   );
 
--- Commandes : lecture par le client ou le commerçant concerné
-CREATE POLICY "commandes_select_own" ON commandes
-  FOR SELECT USING (client_id = auth.uid());
+-- Produits
+DROP POLICY IF EXISTS "produits_select_public" ON produits;
+CREATE POLICY "produits_select_public" ON produits
+  FOR SELECT USING (est_actif = TRUE OR public.is_admin());
+DROP POLICY IF EXISTS "produits_manage_own" ON produits;
+CREATE POLICY "produits_manage_own" ON produits
+  FOR ALL USING (
+    public.is_admin() OR boutique_id IN (
+      SELECT b.id FROM boutiques b JOIN commercants c ON b.commercant_id = c.id
+      WHERE c.utilisateur_id = auth.uid()
+    )
+  )
+  WITH CHECK (
+    public.is_admin() OR boutique_id IN (
+      SELECT b.id FROM boutiques b JOIN commercants c ON b.commercant_id = c.id
+      WHERE c.utilisateur_id = auth.uid()
+    )
+  );
 
--- Messages : lecture par expéditeur ou destinataire
+-- Commandes, lignes et transactions
+DROP POLICY IF EXISTS "commandes_select_own" ON commandes;
+CREATE POLICY "commandes_select_own" ON commandes
+  FOR SELECT USING (
+    public.is_admin() OR client_id = auth.uid() OR id IN (
+      SELECT ci.commande_id FROM commande_items ci
+      JOIN boutiques b ON ci.boutique_id = b.id
+      JOIN commercants c ON b.commercant_id = c.id
+      WHERE c.utilisateur_id = auth.uid()
+    )
+  );
+DROP POLICY IF EXISTS "commandes_insert_own" ON commandes;
+CREATE POLICY "commandes_insert_own" ON commandes
+  FOR INSERT WITH CHECK (client_id = auth.uid());
+DROP POLICY IF EXISTS "commandes_update_merchant" ON commandes;
+CREATE POLICY "commandes_update_merchant" ON commandes
+  FOR UPDATE USING (
+    public.is_admin() OR id IN (
+      SELECT ci.commande_id FROM commande_items ci
+      JOIN boutiques b ON ci.boutique_id = b.id
+      JOIN commercants c ON b.commercant_id = c.id
+      WHERE c.utilisateur_id = auth.uid()
+    )
+  );
+DROP POLICY IF EXISTS "commande_items_select_own" ON commande_items;
+CREATE POLICY "commande_items_select_own" ON commande_items
+  FOR SELECT USING (
+    public.is_admin() OR commande_id IN (SELECT id FROM commandes WHERE client_id = auth.uid())
+    OR boutique_id IN (
+      SELECT b.id FROM boutiques b JOIN commercants c ON b.commercant_id = c.id
+      WHERE c.utilisateur_id = auth.uid()
+    )
+  );
+DROP POLICY IF EXISTS "commande_items_insert_own" ON commande_items;
+CREATE POLICY "commande_items_insert_own" ON commande_items
+  FOR INSERT WITH CHECK (
+    commande_id IN (SELECT id FROM commandes WHERE client_id = auth.uid())
+  );
+DROP POLICY IF EXISTS "transactions_select_own" ON transactions;
+CREATE POLICY "transactions_select_own" ON transactions
+  FOR SELECT USING (
+    public.is_admin() OR commande_id IN (SELECT id FROM commandes WHERE client_id = auth.uid())
+  );
+DROP POLICY IF EXISTS "transactions_insert_own" ON transactions;
+CREATE POLICY "transactions_insert_own" ON transactions
+  FOR INSERT WITH CHECK (
+    commande_id IN (SELECT id FROM commandes WHERE client_id = auth.uid())
+  );
+
+-- Avis, messages, retraits, affiliation
+DROP POLICY IF EXISTS "avis_select_public" ON avis;
+CREATE POLICY "avis_select_public" ON avis FOR SELECT USING (TRUE);
+DROP POLICY IF EXISTS "avis_insert_own" ON avis;
+CREATE POLICY "avis_insert_own" ON avis FOR INSERT WITH CHECK (client_id = auth.uid());
+DROP POLICY IF EXISTS "messages_select_own" ON messages;
 CREATE POLICY "messages_select_own" ON messages
-  FOR SELECT USING (expediteur_id = auth.uid() OR destinataire_id = auth.uid());
+  FOR SELECT USING (expediteur_id = auth.uid() OR destinataire_id = auth.uid() OR public.is_admin());
+DROP POLICY IF EXISTS "messages_insert_own" ON messages;
 CREATE POLICY "messages_insert_own" ON messages
   FOR INSERT WITH CHECK (expediteur_id = auth.uid());
+DROP POLICY IF EXISTS "messages_update_own" ON messages;
+CREATE POLICY "messages_update_own" ON messages
+  FOR UPDATE USING (destinataire_id = auth.uid());
+DROP POLICY IF EXISTS "retraits_select_own" ON retraits;
+CREATE POLICY "retraits_select_own" ON retraits
+  FOR SELECT USING (
+    public.is_admin() OR commercant_id IN (
+      SELECT id FROM commercants WHERE utilisateur_id = auth.uid()
+    )
+  );
+DROP POLICY IF EXISTS "retraits_insert_own" ON retraits;
+CREATE POLICY "retraits_insert_own" ON retraits
+  FOR INSERT WITH CHECK (
+    commercant_id IN (SELECT id FROM commercants WHERE utilisateur_id = auth.uid())
+  );
+DROP POLICY IF EXISTS "affiliation_select_public" ON liens_affiliation;
+CREATE POLICY "affiliation_select_public" ON liens_affiliation FOR SELECT USING (TRUE);
+DROP POLICY IF EXISTS "affiliation_insert_own" ON liens_affiliation;
+CREATE POLICY "affiliation_insert_own" ON liens_affiliation
+  FOR INSERT WITH CHECK (affilie_id = auth.uid());
 
 -- ============================================================
 -- FONCTION TRIGGER : mise à jour du timestamp updated_at
@@ -354,6 +537,32 @@ CREATE TRIGGER on_auth_user_created
 ALTER TABLE utilisateurs ADD COLUMN IF NOT EXISTS statut_compte TEXT DEFAULT 'actif' CHECK (statut_compte IN ('actif', 'suspendu'));
 ALTER TABLE utilisateurs ADD COLUMN IF NOT EXISTS niveau_confiance TEXT DEFAULT 'nouveau' CHECK (niveau_confiance IN ('nouveau', 'etabli', 'suspect'));
 ALTER TABLE utilisateurs ADD COLUMN IF NOT EXISTS revue_manuelle_obligatoire BOOLEAN DEFAULT FALSE;
+ALTER TABLE utilisateurs ADD COLUMN IF NOT EXISTS notif_email BOOLEAN DEFAULT TRUE;
+ALTER TABLE utilisateurs ADD COLUMN IF NOT EXISTS notif_sms BOOLEAN DEFAULT TRUE;
+
+-- Un utilisateur ne peut pas s'auto-déclarer admin ni modifier son statut.
+CREATE OR REPLACE FUNCTION public.guard_user_privileged_fields()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  IF NOT public.is_admin() AND (
+    NEW.role IS DISTINCT FROM OLD.role OR
+    NEW.statut_compte IS DISTINCT FROM OLD.statut_compte OR
+    NEW.niveau_confiance IS DISTINCT FROM OLD.niveau_confiance OR
+    NEW.revue_manuelle_obligatoire IS DISTINCT FROM OLD.revue_manuelle_obligatoire
+  ) THEN
+    RAISE EXCEPTION 'Modification non autorisée d un champ privilégié';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS utilisateurs_privileged_fields_guard ON public.utilisateurs;
+CREATE TRIGGER utilisateurs_privileged_fields_guard
+  BEFORE UPDATE ON public.utilisateurs
+  FOR EACH ROW EXECUTE FUNCTION public.guard_user_privileged_fields();
 
 -- Enrichissement de la table retraits
 ALTER TABLE retraits ADD COLUMN IF NOT EXISTS moyen_paiement TEXT DEFAULT 'Orange Money' CHECK (moyen_paiement IN ('Orange Money', 'Moov Money', 'Ligdi Cash', 'FedaPay'));
@@ -361,6 +570,10 @@ ALTER TABLE retraits ADD COLUMN IF NOT EXISTS frais_pourcentage DECIMAL(5, 2) DE
 ALTER TABLE retraits ADD COLUMN IF NOT EXISTS est_suspect BOOLEAN DEFAULT FALSE;
 ALTER TABLE retraits ADD COLUMN IF NOT EXISTS valide_par TEXT;
 ALTER TABLE retraits ADD COLUMN IF NOT EXISTS solde_au_moment_retrait DECIMAL(12, 0) DEFAULT 0;
+ALTER TABLE retraits ADD COLUMN IF NOT EXISTS numero_compte_mobile TEXT;
+ALTER TABLE retraits ADD COLUMN IF NOT EXISTS date_traitement TIMESTAMPTZ;
+ALTER TABLE retraits ADD COLUMN IF NOT EXISTS type_solde TEXT NOT NULL DEFAULT 'ventes' CHECK (type_solde IN ('ventes', 'parrainage'));
+ALTER TABLE retraits ADD COLUMN IF NOT EXISTS est_alerte_elevee BOOLEAN DEFAULT FALSE;
 
 -- Table des paramètres dynamiques de l'administration
 CREATE TABLE IF NOT EXISTS parametres_admin (
@@ -397,7 +610,8 @@ CREATE TABLE IF NOT EXISTS litiges (
 -- Table du journal d'audit infalsifiable ("Qui a fait quoi et quand")
 CREATE TABLE IF NOT EXISTS journal_audit (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  admin_username TEXT NOT NULL DEFAULT 'Philippe',
+  admin_id UUID REFERENCES public.admins(utilisateur_id),
+  admin_username TEXT NOT NULL,
   action TEXT NOT NULL,
   target_type TEXT NOT NULL,
   target_id TEXT,
@@ -410,9 +624,33 @@ ALTER TABLE parametres_admin ENABLE ROW LEVEL SECURITY;
 ALTER TABLE litiges ENABLE ROW LEVEL SECURITY;
 ALTER TABLE journal_audit ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "admin_all_access_parametres" ON parametres_admin FOR ALL USING (TRUE);
-CREATE POLICY "admin_all_access_litiges" ON litiges FOR ALL USING (TRUE);
-CREATE POLICY "admin_all_access_audit" ON journal_audit FOR ALL USING (TRUE);
+-- Ces tables sont critiques : aucun accès public. Seuls les administrateurs
+-- (table public.admins) ou le rôle service_role peuvent y accéder.
+DROP POLICY IF EXISTS "admin_all_access_parametres" ON parametres_admin;
+CREATE POLICY "admin_all_access_parametres" ON parametres_admin
+  FOR ALL USING (public.is_admin()) WITH CHECK (public.is_admin());
+DROP POLICY IF EXISTS "admin_all_access_litiges" ON litiges;
+CREATE POLICY "admin_all_access_litiges" ON litiges
+  FOR ALL USING (public.is_admin()) WITH CHECK (public.is_admin());
+DROP POLICY IF EXISTS "admin_all_access_audit" ON journal_audit;
+CREATE POLICY "admin_all_access_audit" ON journal_audit
+  FOR ALL USING (public.is_admin()) WITH CHECK (public.is_admin());
+
+-- Abonnements aux boutiques (utilisés par le lecteur vidéo)
+CREATE TABLE IF NOT EXISTS public.abonnements_boutique (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  boutique_id UUID REFERENCES public.boutiques(id) ON DELETE CASCADE NOT NULL,
+  utilisateur_id UUID REFERENCES public.utilisateurs(id) ON DELETE CASCADE NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE (boutique_id, utilisateur_id)
+);
+ALTER TABLE public.abonnements_boutique ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "abonnements_select_own" ON public.abonnements_boutique;
+CREATE POLICY "abonnements_select_own" ON public.abonnements_boutique
+  FOR SELECT USING (utilisateur_id = auth.uid() OR public.is_admin());
+DROP POLICY IF EXISTS "abonnements_manage_own" ON public.abonnements_boutique;
+CREATE POLICY "abonnements_manage_own" ON public.abonnements_boutique
+  FOR ALL USING (utilisateur_id = auth.uid()) WITH CHECK (utilisateur_id = auth.uid());
 
 -- ============================================================
 -- MODULE VIDÉOS COURTES (TikTok / Reels Style)
@@ -427,7 +665,7 @@ CREATE TABLE IF NOT EXISTS videos (
   url_video TEXT NOT NULL,
   legende TEXT,
   categorie TEXT,
-  statut_moderation TEXT NOT NULL DEFAULT 'valide' CHECK (statut_moderation IN ('en_attente', 'valide', 'rejete')),
+  statut_moderation TEXT NOT NULL DEFAULT 'en_attente' CHECK (statut_moderation IN ('en_attente', 'valide', 'rejete')),
   vues INTEGER DEFAULT 0,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW(),
@@ -465,19 +703,85 @@ ALTER TABLE video_likes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE video_enregistrements ENABLE ROW LEVEL SECURITY;
 ALTER TABLE video_commentaires ENABLE ROW LEVEL SECURITY;
 
--- Lecture : Les vidéos valides sont publiques, le vendeur peut voir toutes ses vidéos
+-- Lecture : les vidéos validées sont publiques ; le vendeur voit toutes les siennes
+DROP POLICY IF EXISTS "videos_select_public" ON videos;
 CREATE POLICY "videos_select_public" ON videos
-  FOR SELECT USING (statut_moderation = 'valide' OR commercant_id IN (SELECT id FROM commercants WHERE utilisateur_id = auth.uid()));
-
--- Insertion : Le vendeur peut insérer ses propres vidéos
+  FOR SELECT USING (
+    public.is_admin() OR statut_moderation = 'valide'
+    OR commercant_id IN (SELECT id FROM commercants WHERE utilisateur_id = auth.uid())
+  );
+DROP POLICY IF EXISTS "videos_insert_own" ON videos;
 CREATE POLICY "videos_insert_own" ON videos
   FOR INSERT WITH CHECK (commercant_id IN (SELECT id FROM commercants WHERE utilisateur_id = auth.uid()));
-
--- Update : Le vendeur peut modifier ses propres vidéos
+DROP POLICY IF EXISTS "videos_update_own" ON videos;
 CREATE POLICY "videos_update_own" ON videos
-  FOR UPDATE USING (commercant_id IN (SELECT id FROM commercants WHERE utilisateur_id = auth.uid()));
+  FOR UPDATE USING (
+    public.is_admin() OR commercant_id IN (SELECT id FROM commercants WHERE utilisateur_id = auth.uid())
+  );
+-- La modération est réservée aux administrateurs
+DROP POLICY IF EXISTS "videos_moderate_admin" ON videos;
+CREATE POLICY "videos_moderate_admin" ON videos
+  FOR UPDATE USING (public.is_admin()) WITH CHECK (public.is_admin());
+
+-- Interactions vidéo : lecture publique, écriture par l'utilisateur concerné
+DROP POLICY IF EXISTS "video_likes_select" ON video_likes;
+CREATE POLICY "video_likes_select" ON video_likes FOR SELECT USING (TRUE);
+DROP POLICY IF EXISTS "video_likes_manage_own" ON video_likes;
+CREATE POLICY "video_likes_manage_own" ON video_likes
+  FOR ALL USING (utilisateur_id = auth.uid()) WITH CHECK (utilisateur_id = auth.uid());
+DROP POLICY IF EXISTS "video_saves_select" ON video_enregistrements;
+CREATE POLICY "video_saves_select" ON video_enregistrements FOR SELECT USING (utilisateur_id = auth.uid());
+DROP POLICY IF EXISTS "video_saves_manage_own" ON video_enregistrements;
+CREATE POLICY "video_saves_manage_own" ON video_enregistrements
+  FOR ALL USING (utilisateur_id = auth.uid()) WITH CHECK (utilisateur_id = auth.uid());
+DROP POLICY IF EXISTS "video_comments_select" ON video_commentaires;
+CREATE POLICY "video_comments_select" ON video_commentaires FOR SELECT USING (TRUE);
+DROP POLICY IF EXISTS "video_comments_insert_own" ON video_commentaires;
+CREATE POLICY "video_comments_insert_own" ON video_commentaires
+  FOR INSERT WITH CHECK (utilisateur_id = auth.uid());
+DROP POLICY IF EXISTS "video_comments_delete_own" ON video_commentaires;
+CREATE POLICY "video_comments_delete_own" ON video_commentaires
+  FOR DELETE USING (utilisateur_id = auth.uid() OR public.is_admin());
+
+-- Un seul avis par produit (ou boutique) et par client
+CREATE UNIQUE INDEX IF NOT EXISTS avis_produit_client_unique
+  ON public.avis (client_id, produit_id) WHERE produit_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS avis_boutique_client_unique
+  ON public.avis (client_id, boutique_id) WHERE boutique_id IS NOT NULL;
 
 -- Trigger update_updated_at
+DROP TRIGGER IF EXISTS videos_updated_at ON videos;
 CREATE TRIGGER videos_updated_at BEFORE UPDATE ON videos
   FOR EACH ROW EXECUTE FUNCTION update_updated_at();
+
+-- ============================================================
+-- VÉRIFICATION DES DOCUMENTS (KYC) — intégrée au schéma de référence
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.documents_verification (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  commercant_id UUID REFERENCES public.commercants(id) ON DELETE CASCADE NOT NULL,
+  type_document TEXT NOT NULL CHECK (type_document IN ('cnib', 'rccm_cnib', 'passeport', 'autre')),
+  fichiers_urls TEXT[] DEFAULT '{}',
+  statut TEXT NOT NULL DEFAULT 'en_attente' CHECK (statut IN ('en_attente', 'valide', 'rejete')),
+  motif_rejet TEXT,
+  date_soumission TIMESTAMPTZ DEFAULT NOW(),
+  date_traitement TIMESTAMPTZ,
+  traite_par TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_docs_commercant ON public.documents_verification(commercant_id);
+CREATE INDEX IF NOT EXISTS idx_docs_statut ON public.documents_verification(statut);
+ALTER TABLE public.documents_verification ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "docs_verification_select_own" ON public.documents_verification;
+CREATE POLICY "docs_verification_select_own" ON public.documents_verification
+  FOR SELECT USING (
+    public.is_admin() OR commercant_id IN (SELECT id FROM commercants WHERE utilisateur_id = auth.uid())
+  );
+DROP POLICY IF EXISTS "docs_verification_insert_own" ON public.documents_verification;
+CREATE POLICY "docs_verification_insert_own" ON public.documents_verification
+  FOR INSERT WITH CHECK (commercant_id IN (SELECT id FROM commercants WHERE utilisateur_id = auth.uid()));
+DROP POLICY IF EXISTS "docs_verification_admin_all" ON public.documents_verification;
+CREATE POLICY "docs_verification_admin_all" ON public.documents_verification
+  FOR ALL USING (public.is_admin()) WITH CHECK (public.is_admin());
 

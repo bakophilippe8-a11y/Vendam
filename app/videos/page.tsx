@@ -14,10 +14,6 @@ export default function VideosFeedPage() {
   
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    fetchPublicVideos();
-  }, []);
-
   const fetchPublicVideos = async () => {
     try {
       setLoading(true);
@@ -54,7 +50,7 @@ export default function VideosFeedPage() {
 
       if (error) throw error;
       
-      let fetchedVideos = data || [];
+      const fetchedVideos = data || [];
       
       // Si une vidéo spécifique est demandée, on s'assure qu'elle est en premier
       if (requestedVideoId && fetchedVideos.length > 0) {
@@ -102,6 +98,10 @@ export default function VideosFeedPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    void fetchPublicVideos();
+  }, []);
 
   // Intersection Observer for detecting which video is on screen
   useEffect(() => {

@@ -1,23 +1,36 @@
 /* ====================================================================
- * ⚠️ FICHIER DUPLIQUÉ (Vendam & Admin Vendam) ⚠️
- * Ce fichier est partagé entre le projet public et le projet admin.
- * Toute modification ici DOIT être reportée manuellement dans l'autre projet.
+ * ⚠️ FICHIER PARTAGÉ (Vendam & Admin Vendam) — garder les deux en sync.
+ * Ce client navigateur utilise uniquement la clé anonyme : la sécurité
+ * des données est assurée par les politiques RLS de Supabase.
  * ==================================================================== */
-import { createBrowserClient } from '@supabase/ssr'
+import { createBrowserClient } from "@supabase/ssr";
 
 export function isSupabaseConfigured(): boolean {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  return Boolean(url && !url.includes("your-project.supabase.co") && url.startsWith("https://"));
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  return Boolean(
+    url &&
+      key &&
+      url.startsWith("https://") &&
+      !url.includes("your-project.supabase.co") &&
+      !key.includes("your-anon-key")
+  );
 }
 
 export function createClient() {
-  const url = isSupabaseConfigured()
-    ? process.env.NEXT_PUBLIC_SUPABASE_URL!
-    : 'https://placeholder-project.supabase.co';
-
-  const anonKey = isSupabaseConfigured()
-    ? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-    : 'placeholder-anon-key';
-
-  return createBrowserClient(url, anonKey);
+  if (!isSupabaseConfigured()) {
+    // Pendant le prerender (sans variables d'environnement), on fournit un
+    // client inerte pour que le build puisse aboutir. Dans le navigateur, on
+    // échoue vite : une config manquante doit être visible immédiatement.
+    if (typeof window === "undefined") {
+      return createBrowserClient("https://placeholder.supabase.co", "placeholder-anon-key");
+    }
+    throw new Error(
+      "Supabase n'est pas configuré. Définissez NEXT_PUBLIC_SUPABASE_URL et NEXT_PUBLIC_SUPABASE_ANON_KEY dans .env.local."
+    );
+  }
+  return createBrowserClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  );
 }

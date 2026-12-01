@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { createClient } from "@/lib/supabase/client";
 import { Settings, Shield, Bell, CreditCard, User, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
 export default function ParametresPage() {
@@ -11,17 +12,71 @@ export default function ParametresPage() {
   const [saving, setSaving] = useState(false);
   const [newPass, setNewPass] = useState("");
   const [confirmPass, setConfirmPass] = useState("");
+  const [error, setError] = useState("");
 
-  const handleSave = () => {
-    setSaving(true);
+  useEffect(() => {
+    async function loadPreferences() {
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) return;
+      const { data } = await supabase
+        .from("utilisateurs")
+        .select("notif_email, notif_sms")
+        .eq("id", user.id)
+        .single();
+      if (data) {
+        setNotifEmail(data.notif_email !== false);
+        setNotifSms(data.notif_sms !== false);
+      }
+    }
+    loadPreferences();
+  }, []);
+
+  const handleSave = async () => {
+    setError("");
     setSaved(false);
-    setTimeout(() => {
-      setSaving(false);
-      setSaved(true);
+
+    if (newPass || confirmPass) {
+      if (newPass.length < 8) {
+        setError("Le mot de passe doit contenir au moins 8 caractères.");
+        return;
+      }
+      if (newPass !== confirmPass) {
+        setError("Les mots de passe ne correspondent pas.");
+        return;
+      }
+    }
+
+    setSaving(true);
+    try {
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) throw new Error("Session expirée.");
+
+      const { error: profileError } = await supabase
+        .from("utilisateurs")
+        .update({ notif_email: notifEmail, notif_sms: notifSms })
+        .eq("id", user.id);
+      if (profileError) throw profileError;
+
+      if (newPass) {
+        const { error: passwordError } = await supabase.auth.updateUser({ password: newPass });
+        if (passwordError) throw passwordError;
+      }
+
       setNewPass("");
       setConfirmPass("");
+      setSaved(true);
       setTimeout(() => setSaved(false), 4000);
-    }, 800);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Enregistrement impossible.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -36,6 +91,12 @@ export default function ParametresPage() {
         </p>
       </div>
 
+      {error && (
+        <div className="alert p-4 rounded-2xl flex items-center gap-3 bg-red-50 text-red-800 border border-red-200 shadow-sm">
+          <AlertCircle size={20} className="text-red-600 flex-shrink-0" />
+          <span className="font-semibold text-sm">{error}</span>
+        </div>
+      )}
       {saved && (
         <div className="alert alert-success p-4 rounded-2xl flex items-center gap-3 bg-green-50 text-green-800 border border-green-200 shadow-sm animate-fade-in">
           <CheckCircle2 size={20} className="text-green-600 flex-shrink-0" />

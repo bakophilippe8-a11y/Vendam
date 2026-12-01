@@ -81,16 +81,6 @@ export default function DashboardPage() {
   const [isPremium, setIsPremium] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadDashboard();
-    const checkStore = () => {
-      if (typeof window !== "undefined") {
-        setIsPremium(localStorage.getItem("vendam_premium") === "true");
-      }
-    };
-    checkStore();
-  }, []);
-
   async function loadDashboard() {
     const supabase = createClient();
     const { data: { user } } = await supabase.auth.getUser();
@@ -99,7 +89,7 @@ export default function DashboardPage() {
     // Charger boutique du commerçant
     const { data: commercantData } = await supabase
       .from("commercants")
-      .select("id")
+      .select("id, type_abonnement, date_expiration_premium")
       .eq("utilisateur_id", user.id)
       .single();
 
@@ -112,9 +102,11 @@ export default function DashboardPage() {
 
       if (boutiqueData) {
         setBoutique(boutiqueData);
-        if (boutiqueData.est_verifiee || (typeof window !== "undefined" && localStorage.getItem("vendam_premium") === "true")) {
-          setIsPremium(true);
-        }
+        setIsPremium(
+          commercantData.type_abonnement === "premium" &&
+            Boolean(commercantData.date_expiration_premium) &&
+            new Date(commercantData.date_expiration_premium).getTime() > Date.now()
+        );
       }
 
       // Charger commandes récentes
@@ -160,6 +152,10 @@ export default function DashboardPage() {
     }
     setLoading(false);
   }
+
+  useEffect(() => {
+    void loadDashboard();
+  }, []);
 
   const STATUT_COLORS: Record<string, string> = {
     en_attente: "badge-gold",

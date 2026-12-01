@@ -21,9 +21,11 @@
   --vendam-border:    rgba(255,255,255,0.12);
   --vendam-border-light: #E8E0D8;
 
-  /* Typographie - Raccordé aux polices auto-hébergées Next.js (zéro requête externe bloquante) */
-  --font-display: var(--font-syne, 'Syne', sans-serif);
-  --font-body:    var(--font-jakarta, 'Plus Jakarta Sans', sans-serif);
+  /* Typographie : pile système (aucune requête réseau au build ni à l'affichage) */
+  --font-jakarta: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-syne: 'Outfit', 'Syne', 'Segoe UI', system-ui, sans-serif;
+  --font-display: var(--font-syne);
+  --font-body: var(--font-jakarta);
 
   /* Ombres */
   --shadow-sm:  0 1px 3px rgba(0,0,0,0.08);

@@ -36,7 +36,7 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   
-  // États d'interactions
+  // Ã‰tats d'interactions
   const [userId, setUserId] = useState<string | null>(null);
   const [likesCount, setLikesCount] = useState(0);
   const [isLiked, setIsLiked] = useState(false);
@@ -45,15 +45,11 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
   const [commentsCount, setCommentsCount] = useState(0);
   const [isSubscribed, setIsSubscribed] = useState(false);
   
-  // États du panneau de commentaires
+  // Ã‰tats du panneau de commentaires
   const [showComments, setShowComments] = useState(false);
   const [comments, setComments] = useState<any[]>([]);
   const [newComment, setNewComment] = useState("");
   const [loadingComments, setLoadingComments] = useState(false);
-
-  useEffect(() => {
-    fetchInteractionData();
-  }, [video.id]);
 
   useEffect(() => {
     if (isActive) {
@@ -104,6 +100,10 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
       setIsSubscribed(!!sub);
     }
   };
+
+  useEffect(() => {
+    void fetchInteractionData();
+  }, [video.id]);
 
   const handleSubscribe = async (e: React.MouseEvent) => {
     e.preventDefault(); // Prevent navigating to boutique
@@ -203,8 +203,8 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `Vidéo de ${video.boutiques.nom}`,
-          text: video.legende || "Découvrez ce produit sur Vendam !",
+          title: `VidÃ©o de ${video.boutiques.nom}`,
+          text: video.legende || "DÃ©couvrez ce produit sur Vendam !",
           url: url,
         });
       } catch (err) {
@@ -213,7 +213,7 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
     } else {
       // Fallback
       navigator.clipboard.writeText(url);
-      alert("Lien copié dans le presse-papier !");
+      alert("Lien copiÃ© dans le presse-papier !");
     }
   };
 
@@ -265,7 +265,7 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
         <Link href={`/boutique/${video.boutiques.slug}`} className="flex items-center gap-2 text-white no-underline w-fit">
           <div className="w-10 h-10 rounded-full bg-gray-200 overflow-hidden border border-white/50">
             {video.boutiques.logo_url ? (
-              <img src={video.boutiques.logo_url} alt={video.boutiques.nom} className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={video.boutiques.logo_url} alt={video.boutiques.nom} className="w-full h-full object-cover" />
             ) : (
               <div className="w-full h-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center">
                 <Store size={16} className="text-white" />
@@ -283,11 +283,11 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
               isSubscribed ? "bg-white/20 text-white border border-white/40" : "bg-orange-500 text-white"
             }`}
           >
-            {isSubscribed ? "Abonné" : "S'abonner"}
+            {isSubscribed ? "AbonnÃ©" : "S'abonner"}
           </button>
         </div>
 
-        {/* Légende */}
+        {/* LÃ©gende */}
         {video.legende && (
           <p className="text-white text-sm drop-shadow-md line-clamp-3">
             {video.legende}
@@ -363,7 +363,7 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
         <div className="mt-4 w-12 h-12 rounded-full border-2 border-gray-600 bg-[#222] flex items-center justify-center animate-[spin_4s_linear_infinite] shadow-lg pointer-events-none">
           <div className="w-8 h-8 rounded-full overflow-hidden">
              {video.boutiques.logo_url ? (
-              <img src={video.boutiques.logo_url} alt="audio" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={video.boutiques.logo_url} alt="audio" className="w-full h-full object-cover" />
             ) : (
               <div className="w-full h-full bg-gradient-to-br from-gray-700 to-gray-900" />
             )}
@@ -387,7 +387,7 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
           {loadingComments ? (
             <div className="text-center text-gray-500 text-sm py-4">Chargement des commentaires...</div>
           ) : comments.length === 0 ? (
-            <div className="text-center text-gray-500 text-sm py-8">Soyez le premier à commenter !</div>
+            <div className="text-center text-gray-500 text-sm py-8">Soyez le premier Ã  commenter !</div>
           ) : (
             comments.map((comment) => (
               <div key={comment.id} className="flex gap-3">
