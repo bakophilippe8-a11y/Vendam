@@ -17,17 +17,20 @@ export function isSupabaseConfigured(): boolean {
   );
 }
 
+let warned = false;
+
 export function createClient() {
   if (!isSupabaseConfigured()) {
-    // Pendant le prerender (sans variables d'environnement), on fournit un
-    // client inerte pour que le build puisse aboutir. Dans le navigateur, on
-    // échoue vite : une config manquante doit être visible immédiatement.
-    if (typeof window === "undefined") {
-      return createBrowserClient("https://placeholder.supabase.co", "placeholder-anon-key");
+    // Mode « démo » : l'interface reste visible sans credentials (utile pour
+    // prévisualiser le site). Les appels réseau échouent simplement et un
+    // avertissement explicite est affiché une seule fois dans la console.
+    if (!warned && typeof window !== "undefined") {
+      warned = true;
+      console.warn(
+        "Vendam : Supabase n'est pas configuré. Copiez .env.example vers .env.local et renseignez NEXT_PUBLIC_SUPABASE_URL + NEXT_PUBLIC_SUPABASE_ANON_KEY pour charger les données."
+      );
     }
-    throw new Error(
-      "Supabase n'est pas configuré. Définissez NEXT_PUBLIC_SUPABASE_URL et NEXT_PUBLIC_SUPABASE_ANON_KEY dans .env.local."
-    );
+    return createBrowserClient("https://placeholder.supabase.co", "placeholder-anon-key");
   }
   return createBrowserClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
