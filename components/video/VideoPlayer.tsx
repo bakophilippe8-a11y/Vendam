@@ -52,10 +52,6 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
   const [loadingComments, setLoadingComments] = useState(false);
 
   useEffect(() => {
-    fetchInteractionData();
-  }, [video.id]);
-
-  useEffect(() => {
     if (isActive) {
       setTimeout(() => {
         if (videoRef.current) {
@@ -104,6 +100,10 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
       setIsSubscribed(!!sub);
     }
   };
+
+  useEffect(() => {
+    void fetchInteractionData();
+  }, [video.id]);
 
   const handleSubscribe = async (e: React.MouseEvent) => {
     e.preventDefault(); // Prevent navigating to boutique
@@ -265,7 +265,7 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
         <Link href={`/boutique/${video.boutiques.slug}`} className="flex items-center gap-2 text-white no-underline w-fit">
           <div className="w-10 h-10 rounded-full bg-gray-200 overflow-hidden border border-white/50">
             {video.boutiques.logo_url ? (
-              <img src={video.boutiques.logo_url} alt={video.boutiques.nom} className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={video.boutiques.logo_url} alt={video.boutiques.nom} className="w-full h-full object-cover" />
             ) : (
               <div className="w-full h-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center">
                 <Store size={16} className="text-white" />
@@ -363,7 +363,7 @@ export default function VideoPlayer({ video, isActive }: VideoProps) {
         <div className="mt-4 w-12 h-12 rounded-full border-2 border-gray-600 bg-[#222] flex items-center justify-center animate-[spin_4s_linear_infinite] shadow-lg pointer-events-none">
           <div className="w-8 h-8 rounded-full overflow-hidden">
              {video.boutiques.logo_url ? (
-              <img src={video.boutiques.logo_url} alt="audio" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={video.boutiques.logo_url} alt="audio" className="w-full h-full object-cover" />
             ) : (
               <div className="w-full h-full bg-gradient-to-br from-gray-700 to-gray-900" />
             )}

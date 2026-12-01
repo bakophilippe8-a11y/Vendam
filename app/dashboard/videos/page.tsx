@@ -18,10 +18,6 @@ export default function VideosDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [showActivity, setShowActivity] = useState(false);
 
-  useEffect(() => {
-    fetchVideos();
-  }, []);
-
   const fetchVideos = async () => {
     try {
       setLoading(true);
@@ -86,7 +82,7 @@ export default function VideosDashboardPage() {
       setStats({ abonnés: totalAbonnes, likes: totalLikes, vues: totalVues });
 
       // 3. Get Recent Activities
-      let recentActivities = [];
+      const recentActivities: any[] = [];
       
       // Recent Comments
       if (videoIds.length > 0) {
@@ -149,6 +145,10 @@ export default function VideosDashboardPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    void fetchVideos();
+  }, []);
 
   const getStatusBadge = (status: string) => {
     switch (status) {

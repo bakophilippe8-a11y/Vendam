@@ -200,7 +200,7 @@ export function ProduitForm({
           <div className="flex flex-wrap gap-2">
             {photos.map((url, i) => (
               <div key={i} className="relative w-16 h-16 rounded-xl overflow-hidden border border-gray-200">
-                <img src={url} alt="" className="w-full h-full object-cover" />
+                <img loading="lazy" decoding="async" src={url} alt="" className="w-full h-full object-cover" />
                 <button
                   onClick={() => setPhotos(photos.filter((_, j) => j !== i))}
                   className="absolute top-0.5 right-0.5 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs"
@@ -470,7 +470,7 @@ export default function ProduitsPage() {
                 {/* Image */}
                 <div className="h-52 bg-gray-100 relative">
                   {prod.photos[0] ? (
-                    <img src={prod.photos[0]} alt={prod.titre} className="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src={prod.photos[0]} alt={prod.titre} className="w-full h-full object-cover" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
                       <ImageIcon size={32} className="text-gray-300" />

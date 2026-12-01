@@ -56,7 +56,7 @@ function Sidebar({ boutique, isPremium }: { boutique: { nom: string; logo_url?: 
                 isPremium ? "bg-amber-400/30 ring-2 ring-amber-400/50" : "bg-orange-500/20"
               }`}>
                 {boutique.logo_url ? (
-                  <img src={boutique.logo_url} alt="" className="w-full h-full object-cover rounded-xl" />
+                  <img loading="lazy" decoding="async" src={boutique.logo_url} alt="" className="w-full h-full object-cover rounded-xl" />
                 ) : (isPremium ? "👑" : "🏪")}
               </div>
               <div className="overflow-hidden">
@@ -150,44 +150,33 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }, [pathname]);
 
   useEffect(() => {
-    const checkPremiumState = () => {
-      if (typeof window !== "undefined") {
-        const stored = localStorage.getItem("vendam_premium") === "true";
-        setIsPremium(stored);
-      }
-    };
-    checkPremiumState();
-
-    const interval = setInterval(checkPremiumState, 1500);
-    return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
     async function loadBoutiqueInfo() {
       const supabase = createClient();
-      const { data: { user } } = await supabase.auth.getUser();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
       if (!user) return;
 
       const { data: commercant } = await supabase
         .from("commercants")
-        .select("id")
+        .select("id, type_abonnement, date_expiration_premium")
         .eq("utilisateur_id", user.id)
         .single();
 
       if (commercant) {
+        // Seule la base de données fait foi pour le statut Premium.
+        setIsPremium(
+          commercant.type_abonnement === "premium" &&
+            Boolean(commercant.date_expiration_premium) &&
+            new Date(commercant.date_expiration_premium).getTime() > Date.now()
+        );
+
         const { data: bout } = await supabase
           .from("boutiques")
           .select("nom, logo_url, categorie, est_verifiee")
           .eq("commercant_id", commercant.id)
           .single();
-
-        if (bout) {
-          setBoutique(bout);
-          if (bout.est_verifiee || localStorage.getItem("vendam_premium") === "true") {
-            setIsPremium(true);
-            localStorage.setItem("vendam_premium", "true");
-          }
-        }
+        if (bout) setBoutique(bout);
       }
     }
     loadBoutiqueInfo();

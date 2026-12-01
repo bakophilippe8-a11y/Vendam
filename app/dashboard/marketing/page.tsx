@@ -311,7 +311,7 @@ export default function MarketingPage() {
                         </div>
                         <div className="w-32 h-32 bg-white/20 backdrop-blur-sm rounded-2xl mx-auto my-3 p-2">
                           {selectedProduct.photos[0] ? (
-                            <img src={selectedProduct.photos[0]} alt="" className="w-full h-full object-cover rounded-xl" />
+                            <img loading="lazy" decoding="async" src={selectedProduct.photos[0]} alt="" className="w-full h-full object-cover rounded-xl" />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center text-4xl">📦</div>
                           )}

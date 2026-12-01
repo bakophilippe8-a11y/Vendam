@@ -556,7 +556,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
 
       if (commercantId) {
         // Enregistrement dans la table documents_verification pour validation admin
-        let fileUrls: string[] = [];
+        const fileUrls: string[] = [];
         if (cnibFile) {
           try {
             const pathName = `${commercantId}/${Date.now()}_${cnibFile.name}`;
@@ -916,7 +916,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
           {/* Aperçu visuel de la photo capturée */}
           {cnibPreview && (
             <div className="mt-3 relative w-full h-40 rounded-2xl overflow-hidden border-2 border-green-400 shadow-md bg-gray-900">
-              <img src={cnibPreview} alt="Aperçu CNIB" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={cnibPreview} alt="Aperçu CNIB" className="w-full h-full object-cover" />
               <div className="absolute bottom-2 left-2 bg-black/75 text-white text-xs px-3 py-1.5 rounded-xl font-bold flex items-center gap-2 backdrop-blur-md">
                 <CheckCircle size={15} className="text-green-400" />
                 <span>Photo CNIB prête</span>

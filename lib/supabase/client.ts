@@ -1,23 +1,39 @@
 /* ====================================================================
- * ⚠️ FICHIER DUPLIQUÉ (Vendam & Admin Vendam) ⚠️
- * Ce fichier est partagé entre le projet public et le projet admin.
- * Toute modification ici DOIT être reportée manuellement dans l'autre projet.
+ * ⚠️ FICHIER PARTAGÉ (Vendam & Admin Vendam) — garder les deux en sync.
+ * Ce client navigateur utilise uniquement la clé anonyme : la sécurité
+ * des données est assurée par les politiques RLS de Supabase.
  * ==================================================================== */
-import { createBrowserClient } from '@supabase/ssr'
+import { createBrowserClient } from "@supabase/ssr";
 
 export function isSupabaseConfigured(): boolean {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  return Boolean(url && !url.includes("your-project.supabase.co") && url.startsWith("https://"));
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  return Boolean(
+    url &&
+      key &&
+      url.startsWith("https://") &&
+      !url.includes("your-project.supabase.co") &&
+      !key.includes("your-anon-key")
+  );
 }
 
+let warned = false;
+
 export function createClient() {
-  const url = isSupabaseConfigured()
-    ? process.env.NEXT_PUBLIC_SUPABASE_URL!
-    : 'https://placeholder-project.supabase.co';
-
-  const anonKey = isSupabaseConfigured()
-    ? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-    : 'placeholder-anon-key';
-
-  return createBrowserClient(url, anonKey);
+  if (!isSupabaseConfigured()) {
+    // Mode « démo » : l'interface reste visible sans credentials (utile pour
+    // prévisualiser le site). Les appels réseau échouent simplement et un
+    // avertissement explicite est affiché une seule fois dans la console.
+    if (!warned && typeof window !== "undefined") {
+      warned = true;
+      console.warn(
+        "Vendam : Supabase n'est pas configuré. Copiez .env.example vers .env.local et renseignez NEXT_PUBLIC_SUPABASE_URL + NEXT_PUBLIC_SUPABASE_ANON_KEY pour charger les données."
+      );
+    }
+    return createBrowserClient("https://placeholder.supabase.co", "placeholder-anon-key");
+  }
+  return createBrowserClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  );
 }

@@ -25,8 +25,15 @@ type CartItem = {
 export default function CartPage() {
   const router = useRouter();
 
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      return JSON.parse(localStorage.getItem("vendam_cart") ?? "[]");
+    } catch {
+      return [];
+    }
+  });
+  const [loading, setLoading] = useState(false);
   const [placingOrder, setPlacingOrder] = useState(false);
   const [successOrder, setSuccessOrder] = useState<string | null>(null);
 
@@ -41,15 +48,6 @@ export default function CartPage() {
 
   const [moyenPaiement, setMoyenPaiement] = useState("orange_money");
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    const storedCart = JSON.parse(localStorage.getItem("vendam_cart") ?? "[]");
-    setCart(storedCart);
-    setLoading(false);
-
-    // Auto-fill form if user is logged in
-    loadUserProfile();
-  }, []);
 
   async function loadUserProfile() {
     const supabase = createClient();
@@ -72,6 +70,11 @@ export default function CartPage() {
       }
     }
   }
+
+  useEffect(() => {
+    // Pré-remplissage du formulaire si l'utilisateur est connecté.
+    void loadUserProfile();
+  }, []);
 
   const handleQuantity = (id: string, nextQty: number) => {
     if (nextQty < 1) return;
@@ -226,7 +229,7 @@ export default function CartPage() {
                   {/* Photo */}
                   <div className="w-20 h-20 bg-gray-100 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center text-2xl">
                     {item.photo ? (
-                      <img src={item.photo} alt={item.titre} className="w-full h-full object-cover" />
+                      <img loading="lazy" decoding="async" src={item.photo} alt={item.titre} className="w-full h-full object-cover" />
                     ) : "📦"}
                   </div>
 

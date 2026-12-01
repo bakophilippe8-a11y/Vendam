@@ -322,7 +322,7 @@ export default function DashboardCommandesPage() {
                       <div key={item.id} className="flex gap-3 items-center">
                         <div className="w-12 h-12 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center text-xl">
                           {item.produits.photos[0] ? (
-                            <img src={item.produits.photos[0]} alt="" className="w-full h-full object-cover" />
+                            <img loading="lazy" decoding="async" src={item.produits.photos[0]} alt="" className="w-full h-full object-cover" />
                           ) : "📦"}
                         </div>
                         <div className="min-w-0 flex-1">

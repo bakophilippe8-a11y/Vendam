@@ -53,8 +53,12 @@ export const CATEGORIES = [
 
 export type CategorieId = (typeof CATEGORIES)[number]["id"];
 
-export const COMMISSION_TAUX = 0.10; // 10%
-export const ABONNEMENT_PRIX = 5000; // 5000 FCFA/mois
+// Source unique de vérité pour la tarification (alignée avec les CGU et /tarifs)
+export const COMMISSION_TAUX_STANDARD = 0.15; // 15 % par vente, plan gratuit
+export const COMMISSION_TAUX_VIP = 0.10; // 10 % par vente, plan Premium
+export const ABONNEMENT_PRIX = 15000; // FCFA / mois
+export const BUDGET_PUBLICITE_MIN = 15000; // FCFA, minimum campagne publicitaire
+export const TAUX_FRAIS_RETRAIT = 0.05; // 5 % sur la tranche au-delà du seuil d'alerte
 
 // Parrainage & Affiliation
 export const PARRAINAGE_BONUS = {

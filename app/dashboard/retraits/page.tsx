@@ -6,7 +6,7 @@ import {
   CheckCircle2, Zap, ArrowRight, Loader2, Globe, ShieldCheck, Gift
 } from "lucide-react";
 import { formatPrix, SEUILS_RETRAIT } from "@/lib/constants";
-import { paymentGateway, PaymentOperator } from "@/lib/payment/aggregator";
+import type { PaymentOperator } from "@/lib/payment/aggregator";
 import { createClient } from "@/lib/supabase/client";
 
 export default function RetraitsPage() {
@@ -20,6 +20,7 @@ export default function RetraitsPage() {
   const [express, setExpress] = useState(false);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState("");
   const [lastTx, setLastTx] = useState("");
   
   const seuilActuel = typeSolde === "ventes" ? SEUILS_RETRAIT.VENTES_MIN : SEUILS_RETRAIT.PARRAINAGE_MIN;
@@ -63,7 +64,8 @@ export default function RetraitsPage() {
         .from("retraits")
         .select("montant")
         .eq("commercant_id", commercantData.id)
-        .eq("type_solde", "ventes"); // Ne déduire que les retraits de type ventes pour ce calcul (ou tous si non différencié)
+        .eq("type_solde", "ventes")
+        .neq("statut", "rejete");
 
       let totalRetire = 0;
       if (retraits) {
@@ -81,41 +83,36 @@ export default function RetraitsPage() {
     e.preventDefault();
     const montantDemande = Number(montant);
     if (montantDemande < seuilActuel || montantDemande > soldeActuel) return;
-    
+
     setLoading(true);
-
-    // TODO: Insérer dans la base de données la demande de retrait (table retraits ou transactions_parrainage)
-    // avec le type_solde, le statut (en_attente si > 100k, valide sinon)
-    
-    if (montantDemande < 100000) {
-      // Retrait automatique
-      const res = await paymentGateway.processPayout({
-        amount: net,
-        recipientPhone: phone || "07 00 00 00",
-        operator: operator,
-        reference: `PAYOUT-${Date.now()}`,
-        description: `Retrait ${typeSolde} Vendam`,
+    setError("");
+    try {
+      // Aucun décaissement depuis le navigateur : la route serveur vérifie le
+      // solde, enregistre la demande et le versement est validé ensuite.
+      const response = await fetch("/api/payments/withdraw", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          montant: montantDemande,
+          operator,
+          phoneNumber: phone,
+          typeSolde,
+        }),
       });
-
-      if (res.success) {
-        setSuccess(true);
-        setLastTx(res.payoutId);
-        
-        if (typeSolde === "ventes") setSoldeVentes(s => s - montantDemande);
-        else setSoldeParrainage(s => s - montantDemande);
-        
-        setMontant("");
-        setTimeout(() => setSuccess(false), 5000);
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        setError(result.error || "Impossible d'enregistrer le retrait.");
+        return;
       }
-    } else {
-      // Retrait manuel (Alerte Rouge)
       setSuccess(true);
-      if (typeSolde === "ventes") setSoldeVentes(s => s - montantDemande);
-      else setSoldeParrainage(s => s - montantDemande);
+      setLastTx(result.retrait?.id);
       setMontant("");
       setTimeout(() => setSuccess(false), 5000);
+    } catch {
+      setError("Erreur de connexion au serveur.");
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
   
   const montantNum = Number(montant);
@@ -299,16 +296,19 @@ export default function RetraitsPage() {
               }`}
             >
               {loading ? <Loader2 size={18} className="animate-spin" /> : 
-                montantNum >= SEUILS_RETRAIT.RETRAIT_MANUEL_ALERTE ? "Soumettre à validation" : "Déclencher le virement auto"
+                "Soumettre la demande de retrait"
               }
             </button>
             
+            {error && (
+              <p className="text-sm text-red-600 text-center font-medium bg-red-50 p-3 rounded-lg">
+                {error}
+              </p>
+            )}
             {success && (
               <p className="text-sm text-green-600 text-center font-medium bg-green-50 p-3 rounded-lg flex items-center justify-center gap-2">
-                <CheckCircle2 size={16} /> 
-                {montantNum >= SEUILS_RETRAIT.RETRAIT_MANUEL_ALERTE 
-                  ? "Demande envoyée pour validation manuelle !" 
-                  : "Virement déclenché avec succès !"}
+                <CheckCircle2 size={16} />
+                Demande de retrait enregistrée (réf. {lastTx}). Le versement sera effectué après validation.
               </p>
             )}
           </form>

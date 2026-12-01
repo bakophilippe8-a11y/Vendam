@@ -116,7 +116,7 @@ export default function PublicUserProfilePage() {
             {/* Avatar */}
             <div className="w-24 h-24 rounded-full mx-auto border-4 border-white shadow-md overflow-hidden bg-orange-100 flex items-center justify-center text-3xl font-black text-orange-700">
               {userData.photo_profil ? (
-                <img src={userData.photo_profil} alt="" className="w-full h-full object-cover" />
+                <img loading="lazy" decoding="async" src={userData.photo_profil} alt="" className="w-full h-full object-cover" />
               ) : (
                 (userData.nom_complet?.[0] || "U").toUpperCase()
               )}
@@ -157,7 +157,7 @@ export default function PublicUserProfilePage() {
               <div className="mt-8 p-4 rounded-2xl bg-orange-50/60 border border-orange-200 flex items-center justify-between gap-4 text-left">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-xl bg-white border border-orange-200 flex items-center justify-center text-xl overflow-hidden flex-shrink-0">
-                    {boutique.logo_url ? <img src={boutique.logo_url} alt="" className="w-full h-full object-cover" /> : "🏪"}
+                    {boutique.logo_url ? <img loading="lazy" decoding="async" src={boutique.logo_url} alt="" className="w-full h-full object-cover" /> : "🏪"}
                   </div>
                   <div>
                     <h3 className="font-bold text-sm text-[#1A1730]">{boutique.nom}</h3>

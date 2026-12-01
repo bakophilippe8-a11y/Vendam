@@ -214,7 +214,7 @@ export default function PublicBoutiquePage() {
           {/* Logo */}
           <div className="w-24 h-24 md:w-32 md:h-32 rounded-2xl border-4 border-white shadow-md bg-white overflow-hidden flex-shrink-0 flex items-center justify-center text-4xl">
             {boutique.logo_url ? (
-              <img src={boutique.logo_url} alt="" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={boutique.logo_url} alt="" className="w-full h-full object-cover" />
             ) : "🏪"}
           </div>
 
@@ -326,7 +326,7 @@ export default function PublicBoutiquePage() {
                   >
                     <div className="h-52 bg-gray-100 relative overflow-hidden">
                       {prod.photos[0] ? (
-                        <img src={prod.photos[0]} alt={prod.titre} className="w-full h-full object-cover transition-transform hover:scale-105 duration-300" />
+                        <img loading="lazy" decoding="async" src={prod.photos[0]} alt={prod.titre} className="w-full h-full object-cover transition-transform hover:scale-105 duration-300" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-3xl">📦</div>
                       )}
@@ -361,7 +361,7 @@ export default function PublicBoutiquePage() {
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                 {galerie.map((img) => (
                   <div key={img.id} className="card overflow-hidden group relative">
-                    <img src={img.url_photo} alt="" className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105" />
+                    <img loading="lazy" decoding="async" src={img.url_photo} alt="" className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105" />
                     {img.legende && (
                       <div className="absolute inset-x-0 bottom-0 bg-black/60 p-2 text-white text-xs backdrop-blur-sm truncate">
                         {img.legende}

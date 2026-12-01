@@ -340,7 +340,7 @@ export default function BoutiqueManagementPage() {
                 <span className="form-label text-xs">Logo / Photo de profil</span>
                 <div className="flex items-center gap-4 mt-2">
                   <div className="w-16 h-16 rounded-xl border border-gray-200 bg-gray-50 overflow-hidden flex items-center justify-center text-2xl flex-shrink-0">
-                    {boutique.logo_url ? <img src={boutique.logo_url} alt="" className="w-full h-full object-cover" /> : "🏪"}
+                    {boutique.logo_url ? <img loading="lazy" decoding="async" src={boutique.logo_url} alt="" className="w-full h-full object-cover" /> : "🏪"}
                   </div>
                   <button
                     onClick={() => logoRef.current?.click()}
@@ -400,7 +400,7 @@ export default function BoutiqueManagementPage() {
                 <div className="grid grid-cols-3 gap-2">
                   {galerie.map((photo) => (
                     <div key={photo.id} className="relative aspect-square rounded-lg overflow-hidden border border-gray-200 group">
-                      <img src={photo.url_photo} alt="" className="w-full h-full object-cover" />
+                      <img loading="lazy" decoding="async" src={photo.url_photo} alt="" className="w-full h-full object-cover" />
                       <button
                         onClick={() => deletePhoto(photo.id)}
                         className="absolute top-1 right-1 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-white text-xs opacity-0 group-hover:opacity-100 transition-opacity shadow-md"

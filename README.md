@@ -1,41 +1,57 @@
-<<<<<<< HEAD
+# Vendam
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Marketplace e-commerce dédiée aux entrepreneurs du Burkina Faso et d'Afrique de l'Ouest. Les commerçants créent leur boutique, publient leurs produits et utilisent l'IA pour rédiger descriptions et contenus marketing. La plateforme gère également les abonnements Premium, l'affiliation, les retraits Mobile Money et un back-office d'administration.
 
-## Getting Started
+## Stack
 
-First, run the development server:
+- **Next.js 16** (App Router) + **React 19**
+- **TypeScript**, **Tailwind CSS 4**
+- **Supabase** (auth, base de données PostgreSQL, RLS)
+- **Google Gemini** (`@google/genai`) pour la génération de texte
+- Passerelle de paiement Mobile Money / cartes via agrégateur (LigdiCash, FedaPay, Orange, Moov, Coris)
+
+## Démarrage
 
 ```bash
+npm install
+cp .env.example .env.local
+# renseigner les variables dans .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Application disponible sur [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variables d'environnement
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Voir `.env.example`. Les clés serveur (`SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, `AGGREGATOR_API_KEY`, `AGGREGATOR_API_SECRET`, `AGGREGATOR_WEBHOOK_SECRET`) ne doivent **jamais** être préfixées `NEXT_PUBLIC_` et ne sont utilisées que dans des routes serveur.
 
-## Learn More
+## Base de données
 
-To learn more about Next.js, take a look at the following resources:
+Le schéma de référence est `supabase/schema.sql`. Pour une base existante, appliquer la migration `supabase/migrations/20261130_audit_fixes.sql` via le Supabase SQL Editor ou la CLI Supabase.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> ⚠️ Les tables administratives sont protégées par RLS : seuls les comptes présents dans la table `admins` peuvent y accéder. Ajouter un administrateur :
+>
+> ```sql
+> INSERT INTO public.admins (utilisateur_id)
+> SELECT id FROM public.utilisateurs WHERE email = 'admin@example.com';
+> ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
+| Commande | Description |
+| --- | --- |
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Build de production |
+| `npm run start` | Serveur de production |
+| `npm run lint` | ESLint |
+| `npm test` | Tests unitaires (Vitest) |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Modèle économique
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-=======
-# Vendam
->>>>>>> origin/main
+- Plan gratuit : **15 %** de commission par vente
+- Plan Premium : **15 000 FCFA/mois**, **10 %** de commission
+- Parrainage : bonus inscription et premières commandes (voir `lib/constants.ts`)
+
+## Sécurité
+
+Les appels à la passerelle de paiement et les actions d'administration sont effectués exclusivement côté serveur. Le statut Premium est lu depuis la base de données (`commercants.date_expiration_premium`), jamais depuis le navigateur.

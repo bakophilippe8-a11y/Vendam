@@ -303,7 +303,7 @@ function CatalogueContent() {
                     value={prixMin}
                     onChange={(e) => setPrixMin(e.target.value)}
                   />
-                  <span className="text-gray-400 font-bold">‑</span>
+                  <span className="text-gray-400 font-bold">–</span>
                   <input
                     type="number"
                     className="form-input text-xs rounded-xl"
@@ -417,7 +417,7 @@ function CatalogueContent() {
                   >
                     <div className="h-48 bg-gray-100 relative overflow-hidden">
                       {prod.photos[0] ? (
-                        <img src={prod.photos[0]} alt={prod.titre} className="w-full h-full object-cover transition-transform duration-300 hover:scale-105" />
+                        <img loading="lazy" decoding="async" src={prod.photos[0]} alt={prod.titre} className="w-full h-full object-cover transition-transform duration-300 hover:scale-105" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-4xl">📦</div>
                       )}
@@ -481,7 +481,7 @@ function CatalogueContent() {
                       }}
                     >
                       {bout.logo_url ? (
-                        <img src={bout.logo_url} alt={bout.nom} className="shop-card-logo" />
+                        <img loading="lazy" decoding="async" src={bout.logo_url} alt={bout.nom} className="shop-card-logo" />
                       ) : (
                         <div className="shop-card-logo flex items-center justify-center text-2xl">
                           {getCategorieEmoji(bout.categorie)}

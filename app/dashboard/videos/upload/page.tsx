@@ -26,10 +26,6 @@ export default function UploadVideoPage() {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchBoutiqueData();
-  }, []);
-
   const fetchBoutiqueData = async () => {
     try {
       const { data: userData } = await supabase.auth.getUser();
@@ -66,6 +62,10 @@ export default function UploadVideoPage() {
       console.error(err);
     }
   };
+
+  useEffect(() => {
+    void fetchBoutiqueData();
+  }, []);
 
   const handleVideoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

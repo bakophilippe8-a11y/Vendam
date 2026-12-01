@@ -216,7 +216,7 @@ export default function ProductDetailPage() {
           <div className="space-y-4">
             <div className="card overflow-hidden bg-white border-0 shadow-md h-96 md:h-[480px] flex items-center justify-center relative">
               {selectedPhoto ? (
-                <img src={selectedPhoto} alt={product.titre} className="w-full h-full object-contain p-4" />
+                <img loading="lazy" decoding="async" src={selectedPhoto} alt={product.titre} className="w-full h-full object-contain p-4" />
               ) : (
                 <div className="text-6xl">📦</div>
               )}
@@ -233,7 +233,7 @@ export default function ProductDetailPage() {
                       selectedPhoto === url ? "border-orange-500" : "border-gray-200 hover:border-gray-300"
                     }`}
                   >
-                    <img src={url} alt="" className="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src={url} alt="" className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>
