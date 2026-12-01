@@ -21,7 +21,7 @@ export type Produit = {
   created_at: string;
 };
 
-// â”€â”€â”€ Formulaire ajout/édition produit â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Formulaire ajout/édition produit ───────────────────────
 export function ProduitForm({
   boutiqueId,
   produitEdite,
@@ -237,7 +237,7 @@ export function ProduitForm({
   );
 }
 
-// â”€â”€â”€ Page Produits â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Page Produits ────────────────────────────────────────────
 export default function ProduitsPage() {
   const [boutique, setBoutique] = useState<{ id: string; nom: string } | null>(null);
   const [produits, setProduits] = useState<Produit[]>([]);

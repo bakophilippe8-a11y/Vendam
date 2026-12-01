@@ -8,11 +8,11 @@ import { Eye, EyeOff, Loader2, Store, Camera, Upload, CheckCircle, FileText, X, 
 import { createClient } from "@/lib/supabase/client";
 import { CATEGORIES, slugify } from "@/lib/constants";
 
-// â”€â”€â”€ Types â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Types ────────────────────────────────────────────────────
 type Mode = "login" | "register";
 type Step = "profil" | "type_commercant" | "infos_commercant" | "categorie_boutique" | "infos_client";
 
-// â”€â”€â”€ Panneau Visuel â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Panneau Visuel ───────────────────────────────────────────
 function VisualPanel({ mode }: { mode: Mode }) {
   const isLogin = mode === "login";
   return (
@@ -88,7 +88,7 @@ function VisualPanel({ mode }: { mode: Mode }) {
   );
 }
 
-// â”€â”€â”€ Formulaire de Connexion â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Formulaire de Connexion ──────────────────────────────────
 function LoginFormContent({ onSwitchToRegister }: { onSwitchToRegister: () => void }) {
   const router = useRouter();
   const params = useSearchParams();
@@ -254,7 +254,7 @@ function LoginFormContent({ onSwitchToRegister }: { onSwitchToRegister: () => vo
   );
 }
 
-// â”€â”€â”€ Formulaire d'Inscription (version simplifiée multi-étapes) â”€
+// ─── Formulaire d'Inscription (version simplifiée multi-étapes) ─
 type RegStep = "profil" | "type_commercant" | "infos_commercant" | "categorie_boutique" | "infos_client";
 
 function StepBack({ onBack, label = "Retour" }: { onBack: () => void; label?: string }) {
@@ -613,7 +613,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
     </div>
   );
 
-  // â”€â”€ STEP : Profil â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── STEP : Profil ────────────────────────────────────────────
   if (step === "profil") return (
     <div className="w-full">
       <StepBack onBack={() => router.push("/")} label="Accueil" />
@@ -685,7 +685,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
     </div>
   );
 
-  // â”€â”€ STEP : Type commerçant â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── STEP : Type commerçant ────────────────────────────────────
   if (step === "type_commercant") return (
     <div className="w-full">
       <StepBack onBack={() => setStep("profil")} />
@@ -714,7 +714,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
     </div>
   );
 
-  // â”€â”€ STEP : Infos commerçant â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── STEP : Infos commerçant ───────────────────────────────────
   if (step === "infos_commercant") return (
     <div className="w-full">
       <StepBack onBack={() => setStep("type_commercant")} />
@@ -1083,7 +1083,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
     </div>
   );
 
-  // â”€â”€ STEP : Catégorie boutique â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── STEP : Catégorie boutique ──────────────────────────────────
   if (step === "categorie_boutique") return (
     <div className="w-full">
       <StepBack onBack={() => setStep("infos_commercant")} />
@@ -1117,7 +1117,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
     </div>
   );
 
-  // â”€â”€ STEP : Infos client / Compte â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── STEP : Infos client / Compte ──────────────────────────────
   if (step === "infos_client") return (
     <div className="w-full">
       <StepBack onBack={() => setStep(role === "commercant" ? "categorie_boutique" : "profil")} />
@@ -1200,7 +1200,7 @@ function RegisterFormContent({ onSwitchToLogin }: { onSwitchToLogin: () => void 
   return null;
 }
 
-// â”€â”€â”€ Composant Maître AuthScreen â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Composant Maître AuthScreen ──────────────────────────────
 export function AuthScreen({ initialMode }: { initialMode: Mode }) {
   const [mode, setMode] = useState<Mode>(initialMode);
   const isLogin = mode === "login";

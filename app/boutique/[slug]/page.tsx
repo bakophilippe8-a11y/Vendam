@@ -307,7 +307,7 @@ export default function PublicBoutiquePage() {
           </button>
         </div>
 
-        {/* â”€â”€ Tab: PRODUITS â”€â”€ */}
+        {/* ── Tab: PRODUITS ── */}
         {activeTab === "produits" && (
           <div>
             {produits.length === 0 ? (
@@ -348,7 +348,7 @@ export default function PublicBoutiquePage() {
           </div>
         )}
 
-        {/* â”€â”€ Tab: GALERIE â”€â”€ */}
+        {/* ── Tab: GALERIE ── */}
         {activeTab === "galerie" && (
           <div>
             {galerie.length === 0 ? (
@@ -374,7 +374,7 @@ export default function PublicBoutiquePage() {
           </div>
         )}
 
-        {/* â”€â”€ Tab: INFOS â”€â”€ */}
+        {/* ── Tab: INFOS ── */}
         {activeTab === "infos" && (
           <div className="grid md:grid-cols-3 gap-8">
             <div className="md:col-span-2 space-y-6">

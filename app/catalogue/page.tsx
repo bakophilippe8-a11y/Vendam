@@ -95,7 +95,7 @@ function CatalogueContent() {
     const supabase = createClient();
 
     if (activeQuery || view === "produits") {
-      // â”€â”€ Recherche globale produits (Full-Text Search PostgreSQL) â”€â”€
+      // ── Recherche globale produits (Full-Text Search PostgreSQL) ──
       let req = supabase
         .from("produits")
         .select(`
@@ -130,7 +130,7 @@ function CatalogueContent() {
       setProduits(res);
       setView("produits");
     } else {
-      // â”€â”€ Catalogue boutiques par catégorie â”€â”€
+      // ── Catalogue boutiques par catégorie ──
       let req = supabase
         .from("boutiques")
         .select("id, nom, slug, logo_url, banniere_url, categorie, est_verifiee, note_moyenne, nombre_avis, adresse")
@@ -206,7 +206,7 @@ function CatalogueContent() {
       />
 
       <div className="container max-w-7xl mx-auto py-12 px-4 sm:px-6">
-        {/* â”€â”€ Filtres catégories â”€â”€â”€ */}
+        {/* ── Filtres catégories ─── */}
         <div className="flex flex-wrap items-center gap-3 mb-6">
           <button
             onClick={() => handleCategorie("")}
@@ -233,7 +233,7 @@ function CatalogueContent() {
           ))}
         </div>
 
-        {/* â”€â”€ Header résultats â”€â”€â”€ */}
+        {/* ── Header résultats ─── */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
           <div>
             {activeQuery ? (
@@ -377,7 +377,7 @@ function CatalogueContent() {
           </div>
         )}
 
-        {/* â”€â”€ Loading â”€â”€â”€ */}
+        {/* ── Loading ─── */}
         {loading && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {Array.from({ length: 8 }).map((_, i) => (
@@ -393,7 +393,7 @@ function CatalogueContent() {
           </div>
         )}
 
-        {/* â”€â”€ Résultats PRODUITS â”€â”€â”€ */}
+        {/* ── Résultats PRODUITS ─── */}
         {!loading && view === "produits" && (
           <>
             {produits.length === 0 ? (
@@ -449,7 +449,7 @@ function CatalogueContent() {
           </>
         )}
 
-        {/* â”€â”€ Résultats BOUTIQUES â”€â”€â”€ */}
+        {/* ── Résultats BOUTIQUES ─── */}
         {!loading && view === "boutiques" && (
           <>
             {boutiques.length === 0 ? (
