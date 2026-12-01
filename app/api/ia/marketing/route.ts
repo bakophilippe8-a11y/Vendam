@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
     const results = await Promise.all(
       prompts.map((prompt) =>
         getGenAI().models.generateContent({
-          model: "gemini-2.5-flash",
+          model: process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite",
           contents: `${prompt}\n\n<donnees_produit>\n${userData}\n</donnees_produit>`,
         })
       )
