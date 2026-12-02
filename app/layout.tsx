@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import PwaRegister from "@/components/ui/PwaRegister";
 
 // Les polices sont définies dans globals.css (pile système) pour éviter
 // une dépendance réseau au moment du build avec next/font/google.
@@ -30,7 +31,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className="overflow-x-hidden">
-      <body className="min-h-screen antialiased overflow-x-hidden">{children}</body>
+      <body className="min-h-screen antialiased overflow-x-hidden">
+        <PwaRegister />
+        {children}
+      </body>
     </html>
   );
 }

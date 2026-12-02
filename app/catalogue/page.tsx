@@ -7,6 +7,7 @@ import { Search, Filter, X, Store, Star, MapPin, ShoppingCart, SlidersHorizontal
 import { CATEGORIES, formatPrix, getCategorieLabel, getCategorieEmoji } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/client";
 import PublicHeader from "@/components/layout/PublicHeader";
+import RemoteImage from "@/components/ui/RemoteImage";
 
 type ProduitResult = {
   id: string;
@@ -417,7 +418,7 @@ function CatalogueContent() {
                   >
                     <div className="h-48 bg-gray-100 relative overflow-hidden">
                       {prod.photos[0] ? (
-                        <img loading="lazy" decoding="async" src={prod.photos[0]} alt={prod.titre} className="w-full h-full object-cover transition-transform duration-300 hover:scale-105" />
+                        <RemoteImage src={prod.photos[0]} alt={prod.titre} className="object-cover transition-transform duration-300 hover:scale-105" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-4xl">📦</div>
                       )}
