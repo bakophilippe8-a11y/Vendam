@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { paymentGateway, type PaymentOperator } from "@/lib/payment/aggregator";
 import { rateLimit } from "@/lib/rate-limit";
+import { netVendeur, tauxCommission } from "@/lib/commission";
 
 const OPERATORS: PaymentOperator[] = ["orange", "moov", "coris", "card", "ligdicash", "fedapay"];
 
@@ -61,7 +62,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: `Stock insuffisant pour ${p.titre}.` }, { status: 400 });
       }
       const premium = p.boutiques?.commercants?.type_abonnement === "premium";
-      const taux = Number(premium ? config?.commission_premium ?? 10 : config?.commission_gratuite ?? 15);
+      const taux = tauxCommission(premium, config);
       const brut = Number(p.prix) * it.quantite;
       total += brut;
       lines.push({
@@ -69,7 +70,7 @@ export async function POST(req: Request) {
         boutique_id: p.boutique_id,
         quantite: it.quantite,
         prix_unitaire: Number(p.prix),
-        montant_commercant: Math.round(brut * (1 - taux / 100)),
+        montant_commercant: netVendeur(brut, taux),
       });
     }
 
