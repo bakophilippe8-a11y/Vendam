@@ -119,13 +119,12 @@ export default function ProfilClientPage() {
 
   const updateStatutCommande = async (commandeId: string, nouveauStatut: "livree" | "litige") => {
     setUpdatingId(commandeId);
-    const supabase = createClient();
-    const { error } = await supabase
-      .from("commandes")
-      .update({ statut: nouveauStatut })
-      .eq("id", commandeId);
+    const endpoint = nouveauStatut === "livree" ? "confirm" : "dispute";
+    const response = await fetch(`/api/orders/${commandeId}/${endpoint}`, { method: "POST" });
+    const data = await response.json();
+    const ok = response.ok && data.success;
 
-    if (!error) {
+    if (ok) {
       setCommandes((prev) =>
         prev.map((c) => (c.id === commandeId ? { ...c, statut: nouveauStatut } : c))
       );
@@ -134,6 +133,9 @@ export default function ProfilClientPage() {
       } else {
         setNotification("⚠️ Votre contestation a été enregistrée et transmise au module Litiges & Modération de Vendam. Les fonds restent gelés en sécurité.");
       }
+      setTimeout(() => setNotification(null), 8000);
+    } else {
+      setNotification(`⚠️ ${data.error ?? "Action impossible"}`);
       setTimeout(() => setNotification(null), 8000);
     }
     setUpdatingId(null);
