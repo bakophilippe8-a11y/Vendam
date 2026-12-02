@@ -52,7 +52,7 @@ function DecorativeLines() {
 
       {/* Arc décoratif droit — très subtil */}
       <path
-        d="M 110% 50% A 55% 55% 0 0 0 55% -10%"
+        d="M 1100 500 A 550 550 0 0 0 550 -100"
         fill="none"
         stroke="#E8541A"
         strokeWidth="1"
@@ -62,7 +62,7 @@ function DecorativeLines() {
 
       {/* Arc décoratif gauche */}
       <path
-        d="M -10% 50% A 55% 55% 0 0 1 45% 110%"
+        d="M -100 500 A 550 550 0 0 1 450 1100"
         fill="none"
         stroke="#E8541A"
         strokeWidth="1"
