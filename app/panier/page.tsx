@@ -102,71 +102,39 @@ export default function CartPage() {
     setError("");
 
     const supabase = createClient();
-    let userId: string | null = null;
-
-    // Check if user is logged in, else sign up anonymously or return error
-    const { data: { user } } = await supabase.auth.getUser();
-    if (user) {
-      userId = user.id;
-    } else {
-      // For anonymous orders, we ask them to login/register or we create a guest order
-      // Let's create an anonymous auth or just ask them to login. To make checkout conversion high:
-      // We will sign them up as a guest or just create the order (for simplicity, we enforce login)
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
       setError("Veuillez vous connecter pour valider votre commande.");
       setPlacingOrder(false);
       return;
     }
 
-    const subtotal = cart.reduce((acc, item) => acc + item.prix * item.quantity, 0);
-    const commission = subtotal * 0.10; // 10% commission
-
     try {
-      // 1. Create order
-      const { data: order, error: orderErr } = await supabase
-        .from("commandes")
-        .insert({
-          client_id: userId,
-          montant_total: subtotal,
-          commission_vendam: commission,
+      // Tout est vérifié côté serveur : prix réels, stock, commission selon le plan,
+      // création de la commande et blocage des fonds (séquestre).
+      const response = await fetch("/api/orders/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: cart.map((item) => ({ produit_id: item.id, quantite: item.quantity })),
           adresse_livraison: `${form.ville}, ${form.adresse}`,
           notes: form.notes,
-        })
-        .select("id")
-        .single();
-
-      if (orderErr || !order) {
-        throw new Error(orderErr?.message ?? "Erreur lors de la création de la commande.");
-      }
-
-      // 2. Create order items
-      const orderItems = cart.map((item) => ({
-        commande_id: order.id,
-        produit_id: item.id,
-        boutique_id: item.boutiqueId,
-        quantite: item.quantity,
-        prix_unitaire: item.prix,
-        montant_commercant: Math.round(item.prix * 0.90), // 90% of price goes to seller
-      }));
-
-      const { error: itemsErr } = await supabase.from("commande_items").insert(orderItems);
-
-      if (itemsErr) {
-        throw new Error(itemsErr.message);
-      }
-
-      // 3. Create simulated transaction
-      await supabase.from("transactions").insert({
-        commande_id: order.id,
-        provider: "cinetpay",
-        reference_externe: moyenPaiement, // orange_money ou moov_money
-        statut: "complete",
-        montant: subtotal,
+          operator: moyenPaiement === "moov_money" ? "moov" : "orange",
+          phoneNumber: form.telephone,
+        }),
       });
+      const result = await response.json();
 
-      // Clear cart
+      if (!response.ok || !result.success) {
+        setError(result.error ?? result.message ?? "Échec du paiement.");
+        return;
+      }
+
       localStorage.removeItem("vendam_cart");
       setCart([]);
-      setSuccessOrder(order.id);
+      setSuccessOrder(result.orderId);
     } catch (err: any) {
       setError(err.message ?? "Une erreur est survenue.");
     } finally {
@@ -196,7 +164,7 @@ export default function CartPage() {
             Votre commande numéro <strong className="text-gray-800 font-mono">#{successOrder.slice(0, 8)}</strong> a bien été enregistrée.
           </p>
           <div className="p-4 bg-orange-50 border border-orange-100 rounded-xl text-left text-xs text-orange-800 leading-relaxed mb-6">
-            💡 <strong>Prochaine étape :</strong> Le commerçant a été notifié de votre commande. Vous serez contacté(e) sous peu au numéro <strong>{form.telephone}</strong> pour organiser la livraison.
+            🔒 <strong>Fonds sécurisés :</strong> votre paiement est bloqué jusqu'à la confirmation de la livraison. Le commerçant a été notifié et vous serez contacté(e) au numéro <strong>{form.telephone}</strong>.
           </div>
           <div className="flex flex-col gap-2 w-full">
             <Link href="/catalogue" className="btn btn-primary no-underline justify-center">Retourner aux achats</Link>
