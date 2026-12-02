@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import PageTitle from "@/components/ui/PageTitle";
+import EmptyState from "@/components/ui/EmptyState";
 
 type Doc = {
   id: string;
@@ -44,10 +46,7 @@ export default function AdminKycPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-black text-[#1A1730]">Vérifications KYC</h1>
-        <p className="text-gray-500 mt-1">{rows.filter((d) => d.statut === "en_attente").length} dossier(s) en attente</p>
-      </div>
+      <PageTitle title="Vérifications KYC" subtitle={`${rows.filter((d) => d.statut === "en_attente").length} dossier(s) en attente`} />
       {error && <div className="bg-red-50 text-red-700 border border-red-200 rounded-xl p-3 text-sm">{error}</div>}
       <div className="space-y-4">
         {rows.map((doc) => (
@@ -97,7 +96,7 @@ export default function AdminKycPage() {
             )}
           </div>
         ))}
-        {rows.length === 0 && <div className="card bg-white rounded-2xl border border-gray-200 p-8 text-center text-gray-500">Aucun dossier soumis</div>}
+        {rows.length === 0 && <EmptyState message="Aucun dossier soumis" />}
       </div>
     </div>
   );

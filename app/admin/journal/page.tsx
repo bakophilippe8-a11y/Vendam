@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import PageTitle from "@/components/ui/PageTitle";
 
 type Log = {
   id: string;
@@ -26,10 +27,7 @@ export default function AdminAuditPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-black text-[#1A1730]">Journal d'audit</h1>
-        <p className="text-gray-500 mt-1">100 dernières actions administratives</p>
-      </div>
+      <PageTitle title="Journal d'audit" subtitle="100 dernières actions administratives" />
       {error && <div className="bg-red-50 text-red-700 border border-red-200 rounded-xl p-3 text-sm">{error}</div>}
       <div className="card bg-white rounded-2xl border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import PageTitle from "@/components/ui/PageTitle";
+import EmptyState from "@/components/ui/EmptyState";
 
 type Litige = {
   id: string;
@@ -40,10 +42,7 @@ export default function AdminLitigesPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-black text-[#1A1730]">Litiges</h1>
-        <p className="text-gray-500 mt-1">{rows.filter((r) => r.statut === "en_cours").length} litige(s) ouvert(s)</p>
-      </div>
+      <PageTitle title="Litiges" subtitle={`${rows.filter((r) => r.statut === "en_cours").length} litige(s) ouvert(s)`} />
       {error && <div className="bg-red-50 text-red-700 border border-red-200 rounded-xl p-3 text-sm">{error}</div>}
       <div className="space-y-4">
         {rows.map((r) => (
@@ -69,7 +68,7 @@ export default function AdminLitigesPage() {
             )}
           </div>
         ))}
-        {rows.length === 0 && <div className="card bg-white rounded-2xl border border-gray-200 p-8 text-center text-gray-500">Aucun litige</div>}
+        {rows.length === 0 && <EmptyState message="Aucun litige" />}
       </div>
     </div>
   );

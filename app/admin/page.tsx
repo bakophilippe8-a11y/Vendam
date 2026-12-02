@@ -1,6 +1,7 @@
-import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { Users, Store, ShoppingBag, Package, ScanFace, Wallet, Scale } from "lucide-react";
+import PageTitle from "@/components/ui/PageTitle";
+import StatCard from "@/components/ui/StatCard";
 
 export const dynamic = "force-dynamic";
 
@@ -21,33 +22,20 @@ export default async function AdminHome() {
   ]);
 
   const cards = [
-    { label: "Utilisateurs", value: utilisateurs, icon: Users, href: "/admin/utilisateurs" },
-    { label: "Boutiques", value: boutiques, icon: Store, href: "/admin/utilisateurs" },
-    { label: "Commandes", value: commandes, icon: ShoppingBag, href: "/admin/litiges" },
-    { label: "Produits", value: produits, icon: Package, href: "/admin/utilisateurs" },
-    { label: "KYC à traiter", value: kyc, icon: ScanFace, href: "/admin/kyc", alerte: kyc > 0 },
-    { label: "Retraits à traiter", value: retraits, icon: Wallet, href: "/admin/retraits", alerte: retraits > 0 },
-    { label: "Litiges ouverts", value: litiges, icon: Scale, href: "/admin/litiges", alerte: litiges > 0 },
+    { label: "Utilisateurs", value: utilisateurs, icon: <Users size={20} />, href: "/admin/utilisateurs" },
+    { label: "Boutiques", value: boutiques, icon: <Store size={20} />, href: "/admin/utilisateurs" },
+    { label: "Commandes", value: commandes, icon: <ShoppingBag size={20} />, href: "/admin/litiges" },
+    { label: "Produits", value: produits, icon: <Package size={20} />, href: "/admin/utilisateurs" },
+    { label: "KYC à traiter", value: kyc, icon: <ScanFace size={20} />, href: "/admin/kyc", alerte: kyc > 0 },
+    { label: "Retraits à traiter", value: retraits, icon: <Wallet size={20} />, href: "/admin/retraits", alerte: retraits > 0 },
+    { label: "Litiges ouverts", value: litiges, icon: <Scale size={20} />, href: "/admin/litiges", alerte: litiges > 0 },
   ];
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-black text-[#1A1730]">Vue d'ensemble</h1>
-        <p className="text-gray-500 mt-1">Pilotage de la marketplace Vendam</p>
-      </div>
+      <PageTitle title="Vue d'ensemble" subtitle="Pilotage de la marketplace Vendam" />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {cards.map(({ label, value, icon: Icon, href, alerte }) => (
-          <Link
-            key={label}
-            href={href}
-            className={`card p-5 rounded-2xl border shadow-sm transition hover:shadow-md ${alerte ? "border-amber-300 bg-amber-50" : "border-gray-200 bg-white"}`}
-          >
-            <Icon size={20} className={alerte ? "text-amber-600" : "text-orange-600"} />
-            <div className="text-3xl font-black text-[#1A1730] mt-3">{value}</div>
-            <div className="text-sm font-semibold text-gray-600 mt-1">{label}</div>
-          </Link>
-        ))}
+        {cards.map((c) => <StatCard key={c.label} {...c} />)}
       </div>
     </div>
   );

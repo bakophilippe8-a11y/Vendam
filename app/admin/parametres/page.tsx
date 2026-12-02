@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import PageTitle from "@/components/ui/PageTitle";
 
 type Settings = {
   seuil_retrait_min: number;
@@ -49,10 +50,7 @@ export default function AdminParametresPage() {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      <div>
-        <h1 className="text-3xl font-black text-[#1A1730]">Paramètres</h1>
-        <p className="text-gray-500 mt-1">Règles financières et de confiance</p>
-      </div>
+      <PageTitle title="Paramètres" subtitle="Règles financières et de confiance" />
       {error && <div className="bg-red-50 text-red-700 border border-red-200 rounded-xl p-3 text-sm">{error}</div>}
       {message && <div className="bg-green-50 text-green-700 border border-green-200 rounded-xl p-3 text-sm">{message}</div>}
       <div className="card bg-white rounded-2xl border border-gray-200 p-6 space-y-5">
