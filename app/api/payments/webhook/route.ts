@@ -48,6 +48,20 @@ export async function POST(req: Request) {
     }
   }
 
+  // Commande : VENDAM-ORDER-<orderId>-<uuid>
+  const orderMatch = /^VENDAM-ORDER-([0-9a-f-]{36})-/.exec(reference);
+  if (orderMatch) {
+    const orderId = orderMatch[1];
+    const { error } = await admin
+      .from("commandes")
+      .update({ statut_paiement: succeeded ? "bloque_escrow" : "en_attente" })
+      .eq("id", orderId);
+    if (error) {
+      console.error("Mise à jour séquestre impossible:", error);
+      return NextResponse.json({ error: "Erreur base de données" }, { status: 500 });
+    }
+  }
+
   // Traçabilité de la transaction (si elle existe).
   await admin
     .from("transactions")
@@ -58,5 +72,9 @@ export async function POST(req: Request) {
     })
     .eq("reference_externe", reference);
 
-  return NextResponse.json({ received: true, activated: Boolean(vipMatch && succeeded) });
+  return NextResponse.json({
+    received: true,
+    activated: Boolean(vipMatch && succeeded),
+    escrowUpdated: Boolean(orderMatch),
+  });
 }

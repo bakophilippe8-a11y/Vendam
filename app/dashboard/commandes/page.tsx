@@ -117,13 +117,27 @@ export default function DashboardCommandesPage() {
 
   const updateStatut = async (id: string, nextStatut: string) => {
     setUpdatingId(id);
-    const supabase = createClient();
-    const { error } = await supabase.from("commandes").update({ statut: nextStatut }).eq("id", id);
-    if (!error) {
-      setCommandes((prev) =>
-        prev.map((c) => (c.id === id ? { ...c, statut: nextStatut as any } : c))
-      );
+    if (nextStatut === "expediee") {
+      // Expédition vérifiée côté serveur : seul le vendeur propriétaire peut le faire.
+      const response = await fetch(`/api/orders/${id}/ship`, { method: "POST" });
+      const data = await response.json();
+      if (!response.ok) {
+        window.alert(data.error ?? "Expédition impossible");
+        setUpdatingId(null);
+        return;
+      }
+    } else {
+      const supabase = createClient();
+      const { error } = await supabase.from("commandes").update({ statut: nextStatut }).eq("id", id);
+      if (error) {
+        window.alert(error.message);
+        setUpdatingId(null);
+        return;
+      }
     }
+    setCommandes((prev) =>
+      prev.map((c) => (c.id === id ? { ...c, statut: nextStatut as any } : c))
+    );
     setUpdatingId(null);
   };
 
