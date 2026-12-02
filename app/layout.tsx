@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import JsonLd from "@/components/seo/JsonLd";
 import PwaRegister from "@/components/ui/PwaRegister";
 
 // Les polices sont définies dans globals.css (pile système) pour éviter
@@ -32,6 +33,13 @@ export default function RootLayout({
   return (
     <html lang="fr" className="overflow-x-hidden">
       <body className="min-h-screen antialiased overflow-x-hidden">
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Vendam",
+          url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vendam.africa",
+          description: "Marketplace e-commerce dédiée aux entrepreneurs africains.",
+        }} />
         <PwaRegister />
         {children}
       </body>
