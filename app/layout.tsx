@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import JsonLd from "@/components/seo/JsonLd";
+import PwaRegister from "@/components/ui/PwaRegister";
 
 // Les polices sont définies dans globals.css (pile système) pour éviter
 // une dépendance réseau au moment du build avec next/font/google.
@@ -39,6 +40,7 @@ export default function RootLayout({
           url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vendam.africa",
           description: "Marketplace e-commerce dédiée aux entrepreneurs africains.",
         }} />
+        <PwaRegister />
         {children}
       </body>
     </html>
