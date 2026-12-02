@@ -10,6 +10,7 @@ import {
 import { createClient } from "@/lib/supabase/client";
 import { formatPrix } from "@/lib/constants";
 import PublicHeader from "@/components/layout/PublicHeader";
+import JsonLd from "@/components/seo/JsonLd";
 
 type Product = {
   id: string;
@@ -208,6 +209,23 @@ export default function ProductDetailPage() {
   return (
     <div className="min-h-screen bg-[#FAFAF9] pb-16">
       <PublicHeader />
+
+      {product && (
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: product.titre,
+          description: product.description || "",
+          image: product.photos ?? [],
+          brand: { "@type": "Brand", name: product.boutiques?.nom || "Vendam" },
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "XOF",
+            price: product.prix_promo || product.prix,
+            availability: product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+          },
+        }} />
+      )}
 
       <main className="container mt-8">
         <div className="grid md:grid-cols-2 gap-8 items-start">
