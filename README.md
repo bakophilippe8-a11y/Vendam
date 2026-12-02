@@ -46,6 +46,10 @@ Le schéma de référence est `supabase/schema.sql`. Pour une base existante, ap
 | `npm run lint` | ESLint |
 | `npm test` | Tests unitaires (Vitest) |
 
+## Back-office
+
+Accessible sur **`/admin`** (réservé aux comptes présents dans `public.admins` ou `public.admin_roles`). Interface de traitement des vérifications KYC, des demandes de retrait, des litiges, des utilisateurs, des paramètres financiers et du journal d'audit. Toutes les actions passent par des routes serveur qui vérifient le rôle administrateur et écrivent dans le journal d'audit.
+
 ## Modèle économique
 
 - Plan gratuit : **15 %** de commission par vente
