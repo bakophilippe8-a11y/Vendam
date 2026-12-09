@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { formatPrix } from "@/lib/constants";
+import StatCard from "@/components/ui/StatCard";
 
 // (Sidebar est désormais géré automatiquement par app/dashboard/layout.tsx)
 
@@ -18,57 +19,39 @@ function DashboardOverview({ stats, isPremium }: {
   stats: { commandes: number; revenus: number; produits: number; vues: number };
   isPremium: boolean;
 }) {
-  const cards = [
-    { 
-      label: "Revenus (Marge Nette)", 
-      value: formatPrix(stats.revenus), 
-      icon: <DollarSign size={20} />, 
-      color: "text-green-600", 
-      bg: "#DCFCE7",
-      sub: isPremium ? "💎 Commission réduite 10% (VIP)" : "⚠️ Commission 15% (Plan Standard)"
-    },
-    { 
-      label: "Commandes Reçues", 
-      value: stats.commandes, 
-      icon: <ShoppingBag size={20} />, 
-      color: "text-orange-600", 
-      bg: "var(--vendam-orange-light)",
-      sub: isPremium ? "⚡ Priorité de traitement VIP" : "⏳ Flux de commande standard"
-    },
-    { 
-      label: "Produits en Ligne", 
-      value: stats.produits, 
-      icon: <Package size={20} />, 
-      color: "text-blue-600", 
-      bg: "#EFF6FF",
-      sub: isPremium ? "♾️ Capacité stock illimitée ∞" : "📦 Capacité limitée au plan standard"
-    },
-    { 
-      label: "Visibilité Vitrine", 
-      value: stats.vues, 
-      icon: <Eye size={20} />, 
-      color: "text-purple-600", 
-      bg: "#F5F3FF",
-      sub: isPremium ? "⭐ Sceau Or de confiance actif" : "👁️ Référencement standard"
-    },
-  ];
-
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      {cards.map((card) => (
-        <div key={card.label} className={`stat-card transition-all ${isPremium && card.label.includes("Revenus") ? "border-amber-300 ring-2 ring-amber-500/10 shadow-md" : "hover:shadow-lg"}`}>
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-gray-600 text-sm font-bold">{card.label}</span>
-            <div className="w-11 h-11 rounded-2xl flex items-center justify-center shadow-sm" style={{ background: card.bg }}>
-              <span className={card.color}>{card.icon}</span>
-            </div>
-          </div>
-          <div className="stat-value tracking-tight mt-2">{card.value}</div>
-          <div className="text-xs font-semibold text-gray-500 mt-2 pt-2 border-t border-gray-100 flex items-center gap-1">
-            {card.sub}
-          </div>
-        </div>
-      ))}
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <StatCard
+        label="Revenus (marge nette)"
+        value={formatPrix(stats.revenus)}
+        icon={<DollarSign size={20} />}
+        tone="green"
+        highlight={isPremium}
+        sub={isPremium ? "Commission réduite à 10 % (VIP)" : "Commission de 15 % (plan standard)"}
+      />
+      <StatCard
+        label="Commandes reçues"
+        value={stats.commandes}
+        icon={<ShoppingBag size={20} />}
+        tone="orange"
+        href="/dashboard/commandes"
+        sub={isPremium ? "Traitement prioritaire VIP" : "Flux de commande standard"}
+      />
+      <StatCard
+        label="Produits en ligne"
+        value={stats.produits}
+        icon={<Package size={20} />}
+        tone="blue"
+        href="/dashboard/produits"
+        sub={isPremium ? "Stock illimité" : "Capacité limitée au plan standard"}
+      />
+      <StatCard
+        label="Visibilité vitrine"
+        value={stats.vues}
+        icon={<Eye size={20} />}
+        tone="violet"
+        sub={isPremium ? "Sceau Or de confiance actif" : "Référencement standard"}
+      />
     </div>
   );
 }
