@@ -8,7 +8,7 @@ export async function GET() {
   try {
     return NextResponse.json(await adminService.getSettings(user.id));
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Erreur" }, { status: 500 });
+    return NextResponse.json({ error: "Erreur interne" }, { status: 500 });
   }
 }
 
@@ -30,6 +30,6 @@ export async function PUT(req: Request) {
     await adminService.saveSettings(settings, user.id);
     return NextResponse.json({ success: true });
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Erreur" }, { status: 500 });
+    return NextResponse.json({ error: "Erreur interne" }, { status: 500 });
   }
 }

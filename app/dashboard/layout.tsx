@@ -126,7 +126,9 @@ function Sidebar({
                 <NavLink
                   key={item.href}
                   {...item}
-                  active={pathname === item.href || pathname.startsWith(item.href + "/")}
+                  active={item.href === "/dashboard"
+                    ? pathname === "/dashboard"
+                    : pathname === item.href || pathname.startsWith(item.href + "/")}
                   premium={isPremium}
                   onNavigate={onNavigate}
                 />
@@ -231,7 +233,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           onClick={() => setMobileMenuOpen((v) => !v)}
           aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={mobileMenuOpen}
-          className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-100 px-3 py-2.5 text-sm font-bold text-gray-800 transition hover:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+          aria-controls="dashboard-sidebar"
+          className="flex min-h-[44px] items-center gap-2 rounded-xl border border-gray-200 bg-gray-100 px-3 py-2.5 text-sm font-bold text-gray-800 transition hover:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
         >
           {mobileMenuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           <span className="hidden sm:inline">{mobileMenuOpen ? "Fermer" : "Menu"}</span>
@@ -248,8 +251,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       )}
 
       <div
-        className={`fixed inset-y-0 left-0 z-50 w-[280px] transform transition-transform duration-300 md:sticky md:top-0 md:h-screen md:w-64 md:translate-x-0 ${
-          mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+        id="dashboard-sidebar"
+        className={`fixed inset-y-0 left-0 z-50 w-[280px] transform transition-transform duration-300 md:visible md:sticky md:top-0 md:h-screen md:w-64 md:translate-x-0 ${
+          mobileMenuOpen ? "visible translate-x-0" : "invisible -translate-x-full"
         }`}
       >
         <Sidebar

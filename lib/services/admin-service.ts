@@ -1,8 +1,15 @@
 import "server-only";
 
 import { createAdminClient, isCurrentUserAdmin } from "@/lib/supabase/admin";
-import { paymentGateway } from "@/lib/payment/aggregator";
-import { DEFAULT_ADMIN_SETTINGS, calculerFraisRetrait } from "@/lib/mock-admin";
+import { paymentGateway, type PaymentOperator } from "@/lib/payment/aggregator";
+import { DEFAULT_ADMIN_SETTINGS } from "@/lib/mock-admin";
+
+const OPERATOR_MAP: Record<string, PaymentOperator> = {
+  "Orange Money": "orange",
+  "Moov Money": "moov",
+  "Ligdi Cash": "ligdicash",
+  "FedaPay": "fedapay",
+};
 import type {
   AdminSettings,
   AdminUser,
@@ -44,12 +51,16 @@ class AdminDataService {
       .select("email, nom_complet")
       .eq("id", adminUserId)
       .maybeSingle();
-    await admin.from("journal_audit").insert({
+    const { error: auditError } = await admin.from("journal_audit").insert({
       ...entry,
       admin_id: adminRow?.utilisateur_id ?? null,
       admin_username: profile?.nom_complet ?? profile?.email ?? adminUserId,
       timestamp: new Date().toISOString(),
     });
+    if (auditError) {
+      console.error("Écriture journal d'audit impossible:", auditError);
+      throw new Error("Écriture du journal d'audit impossible");
+    }
   }
 
   async getSettings(adminUserId: string): Promise<AdminSettings> {
@@ -194,10 +205,14 @@ class AdminDataService {
       .single();
     if (error) throw error;
     if (doc?.commercant_id) {
-      await admin
+      const { error: kycError } = await admin
         .from("commercants")
         .update({ kyc_verifie: statut === "valide" })
         .eq("id", doc.commercant_id);
+      if (kycError) {
+        console.error("Mise à jour KYC commerçant impossible:", kycError);
+        throw new Error("Mise à jour du statut KYC impossible");
+      }
     }
     await this.log(admin, adminUserId, {
       action: statut === "valide" ? "DOCUMENT_KYC_VALIDE" : "DOCUMENT_KYC_REJETE",
@@ -240,39 +255,52 @@ class AdminDataService {
     adminUserId: string
   ): Promise<{ retraits: WithdrawalRequest[]; message: string }> {
     const admin = await this.assertAdmin(adminUserId);
-    const settings = await this.getSettings(adminUserId);
-    const retraits = await this.getWithdrawalRequests(adminUserId);
-    const target = retraits.find((r) => r.id === id);
-    if (!target) throw new Error("Demande de retrait introuvable.");
+    const now = new Date().toISOString();
 
-    const calc = calculerFraisRetrait(target.montant_demande, settings);
-    if (newStatus === "valide") {
-      const payout = await paymentGateway.processPayout({
-        amount: calc.net,
-        recipientPhone: target.numero_compte_mobile,
-        operator: "orange",
-        reference: `PAYOUT-${id}`,
-        description: `Reversement gains Vendam - retrait ${id}`,
-      });
-      if (!payout.success) throw new Error(payout.message);
-    }
-
-    const { error } = await admin
+    // Réservation atomique : un seul appel peut passer de en_attente -> traite/rejete.
+    const { data: claimed, error: claimError } = await admin
       .from("retraits")
       .update({
         statut: newStatus === "valide" ? "traite" : "rejete",
-        frais: calc.frais,
         valide_par: adminUserId,
-        date_traitement: new Date().toISOString(),
+        date_traitement: now,
       })
-      .eq("id", id);
-    if (error) throw error;
+      .eq("id", id)
+      .eq("statut", "en_attente")
+      .select("*")
+      .maybeSingle();
+    if (claimError) throw claimError;
+    if (!claimed) throw new Error("Retrait déjà traité ou introuvable.");
+
+    const montant = Number(claimed.montant);
+    const frais = Number(claimed.frais ?? 0); // frais figés à la création de la demande
+    const net = Math.max(0, montant - frais);
+
+    if (newStatus === "valide") {
+      const operator = OPERATOR_MAP[String(claimed.moyen_paiement)] ?? "orange";
+      const payout = await paymentGateway.processPayout({
+        amount: net,
+        recipientPhone: String(claimed.numero_compte_mobile ?? ""),
+        operator,
+        reference: `PAYOUT-${id}`,
+        description: `Reversement gains Vendam - retrait ${id}`,
+      });
+      if (!payout.success) {
+        // Restauration atomique pour permettre une nouvelle tentative.
+        await admin
+          .from("retraits")
+          .update({ statut: "en_attente", valide_par: null, date_traitement: null })
+          .eq("id", id)
+          .eq("statut", "traite");
+        throw new Error(payout.message || "Échec du décaissement");
+      }
+    }
 
     await this.log(admin, adminUserId, {
       action: newStatus === "valide" ? "DECAISSEMENT_VALIDE" : "DECAISSEMENT_REJETE",
       target_type: "retrait",
       target_id: id,
-      details: `Montant ${target.montant_demande} FCFA, frais ${calc.frais} FCFA, net ${calc.net} FCFA.`,
+      details: `Montant ${montant} FCFA, frais ${frais} FCFA, net ${net} FCFA, opérateur ${claimed.moyen_paiement}.`,
     });
 
     return {

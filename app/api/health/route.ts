@@ -14,7 +14,7 @@ export async function GET() {
       {
         status: "error",
         database: "unavailable",
-        message: error instanceof Error ? error.message : "Erreur inconnue",
+        message: "Base de données indisponible",
       },
       { status: 503 }
     );

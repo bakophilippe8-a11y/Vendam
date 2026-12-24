@@ -124,7 +124,7 @@ export default function UploadVideoPage() {
           url_video: videoUrl,
           legende,
           categorie,
-          statut_moderation: "valide",
+          // statut_moderation reste 'en_attente' : publication après modération admin.
         });
 
       if (dbError) throw new Error("Erreur lors de l'enregistrement en base de données : " + dbError.message);

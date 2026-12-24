@@ -248,11 +248,8 @@ export default function ProduitsPage() {
   const [isPremium, setIsPremium] = useState(false);
   const [autoRepairError, setAutoRepairError] = useState<string | null>(null);
 
-  useEffect(() => { 
-    loadData(); 
-    if (typeof window !== "undefined") {
-      setIsPremium(localStorage.getItem("vendam_premium") === "true");
-    }
+  useEffect(() => {
+    loadData();
   }, []);
 
   async function loadData() {
@@ -261,33 +258,31 @@ export default function ProduitsPage() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return;
 
-      const { data: com } = await supabase.from("commercants").select("id").eq("utilisateur_id", user.id).single();
+      const { data: com } = await supabase
+        .from("commercants")
+        .select("id, type_abonnement, date_expiration_premium")
+        .eq("utilisateur_id", user.id)
+        .single();
       if (!com) return;
 
-      let { data: bout } = await supabase.from("boutiques").select("id, nom, est_verifiee").eq("commercant_id", com.id).single();
-      
-      // Auto-réparation si la boutique n'existe pas (par ex. compte de test incomplet)
+      setIsPremium(
+        com.type_abonnement === "premium" &&
+          Boolean(com.date_expiration_premium) &&
+          new Date(com.date_expiration_premium).getTime() > Date.now()
+      );
+
+      const { data: bout } = await supabase
+        .from("boutiques")
+        .select("id, nom, est_verifiee")
+        .eq("commercant_id", com.id)
+        .single();
+
       if (!bout) {
-        const { data: newBout, error: insertErr } = await supabase.from("boutiques").insert({
-          commercant_id: com.id,
-          nom: "Ma Boutique " + Math.floor(Math.random() * 1000),
-          slug: "boutique-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
-          categorie: "restauration_food",
-          est_active: true
-        }).select("id, nom, est_verifiee").single();
-        
-        if (newBout) {
-          bout = newBout;
-        } else if (insertErr) {
-          setAutoRepairError(insertErr.message || "Erreur de création de boutique par défaut");
-        }
+        setAutoRepairError("Aucune boutique associée à votre compte. Créez votre boutique depuis « Ma boutique ».");
       }
 
       if (bout) {
         setBoutique(bout);
-        if (bout.est_verifiee || (typeof window !== "undefined" && localStorage.getItem("vendam_premium") === "true")) {
-          setIsPremium(true);
-        }
         const { data: prods } = await supabase
           .from("produits")
           .select("*")
@@ -413,7 +408,7 @@ export default function ProduitsPage() {
             <h3 className="font-bold">Impossible de charger votre boutique</h3>
             <p>Une erreur critique est survenue lors de la tentative de création automatique de votre boutique de test :</p>
             <code className="block mt-2 p-2 bg-red-900/10 rounded">{autoRepairError || "Erreur inconnue"}</code>
-            <p className="mt-2 text-sm">Veuillez me renvoyer ce code d'erreur rouge pour que je le corrige.</p>
+            <p className="mt-2 text-sm">Vérifiez les informations saisies puis réessayez. Si le problème persiste, contactez le support Vendam.</p>
           </div>
         )
       )}

@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const db = createClient(url, key);
     const [{ data: boutiques }, { data: produits }] = await Promise.all([
-      db.from("boutiques").select("slug, updated_at").eq("est_active", true),
+      db.from("boutiques").select("id, slug, updated_at").eq("est_active", true),
       db.from("produits").select("id, boutique_id, updated_at").eq("est_actif", true),
     ]);
     const slugs = new Map((boutiques ?? []).map((b: any) => [b.id, b.slug]));

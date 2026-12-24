@@ -11,10 +11,14 @@ describe("tauxCommission", () => {
     expect(tauxCommission(true, { commission_premium: "12.5" })).toBe(12.5);
   });
 
-  it("retombe sur les valeur par défaut si la config est absente ou invalide", () => {
+  it("retombe sur les valeurs par défaut si la config est absente, nulle ou invalide", () => {
     expect(tauxCommission(false)).toBe(15);
     expect(tauxCommission(true)).toBe(10);
+    expect(tauxCommission(true, { commission_premium: null })).toBe(10);
+    expect(tauxCommission(false, { commission_gratuite: null })).toBe(15);
     expect(tauxCommission(true, { commission_premium: "abc" })).toBe(10);
+    expect(tauxCommission(true, { commission_premium: -5 })).toBe(10);
+    expect(tauxCommission(true, { commission_premium: 120 })).toBe(10);
   });
 });
 

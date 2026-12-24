@@ -154,6 +154,7 @@ export default function DashboardPage() {
     confirmee: "Confirmée",
     en_preparation: "En préparation",
     expediee: "Expédiée",
+    livree: "Livrée",
     annulee: "Annulée",
   };
 
@@ -339,8 +340,8 @@ export default function DashboardPage() {
                         {new Date(cmd.created_at).toLocaleDateString("fr-BF")}
                       </td>
                       <td className="p-4">
-                        <Link href={`/dashboard/commandes/${cmd.id}`} className="btn btn-ghost btn-sm no-underline">
-                          Voir
+                        <Link href="/dashboard/commandes" className="btn btn-ghost btn-sm no-underline">
+                          Gérer
                         </Link>
                       </td>
                     </tr>

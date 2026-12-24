@@ -1,19 +1,10 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAdminUser } from "@/lib/auth/admin";
-import { ShieldCheck, LayoutDashboard, Users, ScanFace, Wallet, Scale, Settings, History, Store } from "lucide-react";
+import { ShieldCheck, Store } from "lucide-react";
+import AdminNav from "@/components/ui/AdminNav";
 
 export const dynamic = "force-dynamic";
-
-const nav = [
-  { href: "/admin", label: "Vue d'ensemble", icon: LayoutDashboard },
-  { href: "/admin/utilisateurs", label: "Utilisateurs", icon: Users },
-  { href: "/admin/kyc", label: "Vérifications KYC", icon: ScanFace },
-  { href: "/admin/retraits", label: "Retraits", icon: Wallet },
-  { href: "/admin/litiges", label: "Litiges", icon: Scale },
-  { href: "/admin/parametres", label: "Paramètres", icon: Settings },
-  { href: "/admin/journal", label: "Journal d'audit", icon: History },
-];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const user = await getAdminUser();
@@ -29,17 +20,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <div className="text-[11px] text-white/60 uppercase tracking-widest">Back-office</div>
           </div>
         </div>
-        <nav className="flex md:flex-col gap-1 overflow-x-auto">
-          {nav.map(({ href, label, icon: Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              className="flex items-center gap-3 whitespace-nowrap px-3 py-2.5 rounded-xl text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white transition"
-            >
-              <Icon size={17} /> {label}
-            </Link>
-          ))}
-        </nav>
+        <AdminNav />
         <div className="mt-8 pt-4 border-t border-white/10 hidden md:block">
           <Link href="/" className="flex items-center gap-2 text-xs text-white/60 hover:text-white">
             <Store size={14} /> Retour au site

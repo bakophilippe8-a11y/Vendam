@@ -43,14 +43,21 @@ export default function MarketingPage() {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
 
-    const { data: com } = await supabase.from("commercants").select("id").eq("utilisateur_id", user.id).single();
+    const { data: com } = await supabase
+      .from("commercants")
+      .select("id, type_abonnement, date_expiration_premium")
+      .eq("utilisateur_id", user.id)
+      .single();
     if (!com) return;
+
+    setIsPremium(
+      com.type_abonnement === "premium" &&
+        Boolean(com.date_expiration_premium) &&
+        new Date(com.date_expiration_premium).getTime() > Date.now()
+    );
 
     const { data: bout } = await supabase.from("boutiques").select("id, est_verifiee").eq("commercant_id", com.id).single();
     if (bout) {
-      if (bout.est_verifiee || (typeof window !== "undefined" && localStorage.getItem("vendam_premium") === "true")) {
-        setIsPremium(true);
-      }
       const { data: prods } = await supabase
         .from("produits")
         .select("id, titre, description, prix, prix_promo, photos")
@@ -68,9 +75,6 @@ export default function MarketingPage() {
 
   useEffect(() => {
     loadProducts();
-    if (typeof window !== "undefined") {
-      setIsPremium(localStorage.getItem("vendam_premium") === "true");
-    }
   }, [loadProducts]);
 
   const handleGenerateCampaign = async () => {

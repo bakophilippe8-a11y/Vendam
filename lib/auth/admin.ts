@@ -4,8 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 /**
- * Vérifie que l'utilisateur courant est authentifié et administrateur.
- * La table admins et la table admin_roles sont toutes deux reconnues (RLS is_admin()).
+ * Vérifie que l'utilisateur courant est authentifié et administrateur
+ * (table public.admins, seule source de vérité alignée sur is_admin() et assertAdmin()).
  * À utiliser uniquement dans des routes serveur ou Server Components.
  */
 export async function getAdminUser() {
@@ -16,10 +16,14 @@ export async function getAdminUser() {
   if (!user) return null;
 
   const admin = createAdminClient();
-  const [{ data: primary }, { data: legacy }] = await Promise.all([
-    admin.from("admins").select("utilisateur_id").eq("utilisateur_id", user.id).maybeSingle(),
-    admin.from("admin_roles").select("utilisateur_id").eq("utilisateur_id", user.id).maybeSingle(),
-  ]);
-  if (!primary && !legacy) return null;
-  return user;
+  const { data, error } = await admin
+    .from("admins")
+    .select("utilisateur_id")
+    .eq("utilisateur_id", user.id)
+    .maybeSingle();
+  if (error) {
+    console.error("getAdminUser: lecture admins impossible", error);
+    throw new Error("Service d'administration indisponible");
+  }
+  return data ? user : null;
 }

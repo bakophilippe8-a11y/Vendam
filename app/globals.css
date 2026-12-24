@@ -806,3 +806,85 @@ h1, h2, h3, h4, h5 {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ============================================================
+   ACCESSIBILITÉ WCAG 2.2 AA & COMPATIBILITÉ DES UTILITAIRES
+   ============================================================ */
+
+@theme {
+  --font-display: var(--font-syne);
+  --font-body: var(--font-jakarta);
+}
+
+/* Contrastes renforcés (WCAG 1.4.3) */
+.btn-primary {
+  background: linear-gradient(135deg, #D2470F 0%, #A93208 100%);
+}
+.badge-orange { color: #B8370A; }
+.badge-green { color: #15803D; }
+.badge-gold { color: #785704; }
+.badge-gray { color: #475569; }
+.badge-red { background: #FEE2E2; color: #991B1B; }
+.badge-blue { background: #DBEAFE; color: #1D4ED8; }
+
+/* Alias de compatibilité pour les pages plus anciennes */
+.input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #E5E7EB;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: #1A1730;
+  background: white;
+  outline: none;
+}
+.input:focus { border-color: #B8370A; box-shadow: 0 0 0 4px rgba(184, 55, 10, 0.10); }
+.label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 8px;
+}
+.font-display { font-family: var(--font-syne); }
+.scrollbar-hide { scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.animate-fade-in { animation: fadeInUp .4s ease both; }
+
+/* Focus visible global */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #B8370A;
+  outline-offset: 2px;
+}
+aside :focus-visible {
+  outline-color: #FCD34D;
+}
+
+/* Cibles tactiles minimales (WCAG 2.2 2.5.8) */
+@media (pointer: coarse) {
+  .btn-sm, table button, table a.action {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 12px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Respect de la préférence de mouvement réduit (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Éviter les effets de survol « collés » sur écran tactile */
+@media (hover: none) {
+  .card:hover, .category-card:hover, .product-card:hover, .shop-card:hover {
+    transform: none !important;
+  }
+}

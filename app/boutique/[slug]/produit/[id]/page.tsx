@@ -128,7 +128,7 @@ export default function ProductDetailPage() {
     const { error } = await supabase.from("avis").insert({
       produit_id: product.id,
       boutique_id: product.boutique_id,
-      utilisateur_id: user.id,
+      client_id: user.id,
       note,
       commentaire: comment,
     });

@@ -37,7 +37,7 @@ export async function POST(
     return NextResponse.json({ success: true, message: "Commande expédiée." });
   } catch (error) {
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Erreur" },
+      { error: "Erreur interne" },
       { status: 500 }
     );
   }

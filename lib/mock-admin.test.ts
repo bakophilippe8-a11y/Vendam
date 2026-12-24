@@ -8,10 +8,10 @@ describe("calculerFraisRetrait", () => {
     expect(result.net).toBe(100000);
   });
 
-  it("applique 5 % au-delà du seuil et arrondit", () => {
+  it("applique 5 % uniquement sur la tranche au-delà du seuil", () => {
     const result = calculerFraisRetrait(250000);
-    expect(result.frais).toBe(12500);
-    expect(result.net).toBe(237500);
+    expect(result.frais).toBe(7500); // (250000 - 100000) * 5%
+    expect(result.net).toBe(242500);
     expect(result.taux).toBe(DEFAULT_ADMIN_SETTINGS.taux_frais_retrait);
   });
 

@@ -8,7 +8,7 @@ export async function GET() {
   try {
     return NextResponse.json(await adminService.getWithdrawalRequests(user.id));
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Erreur" }, { status: 500 });
+    return NextResponse.json({ error: "Erreur interne" }, { status: 500 });
   }
 }
 
@@ -23,6 +23,6 @@ export async function PATCH(req: Request) {
     const result = await adminService.processWithdrawal(id, statut, user.id);
     return NextResponse.json({ success: true, message: result.message });
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Erreur" }, { status: 500 });
+    return NextResponse.json({ error: "Erreur interne" }, { status: 500 });
   }
 }

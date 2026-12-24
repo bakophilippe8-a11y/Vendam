@@ -8,6 +8,6 @@ export async function GET() {
   try {
     return NextResponse.json(await adminService.getAuditLogs(user.id));
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Erreur" }, { status: 500 });
+    return NextResponse.json({ error: "Erreur interne" }, { status: 500 });
   }
 }
